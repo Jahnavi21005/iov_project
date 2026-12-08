@@ -1,0 +1,32 @@
+{
+  "dataset_lineage": {
+    "dataset_origin": "HCRL Car-Hacking CAN Intrusion Dataset (Korea University)",
+    "vehicle_platform": "Single physical vehicle (YFR Kia Soul)",
+    "logging_interface": "OBD-II port connected via CANoe / VN1610 interface",
+    "scenario_files_used": [
+      "DoS_dataset.csv",
+      "Fuzzy_dataset.csv",
+      "gear_dataset.csv",
+      "RPM_dataset.csv",
+      "normal_run_data/normal_run_data.txt"
+    ]
+  },
+  "leakage_vectors_evaluated": {
+    "scenario_label_leakage": {
+      "status": "PREVENTED",
+      "evidence": "Source filenames and scenario indicators are strictly excluded from feature matrices in src/preprocess.py."
+    },
+    "temporal_interval_leakage": {
+      "status": "PREVENTED",
+      "evidence": "Timestamps are strictly dropped from feature vectors in all models."
+    },
+    "periodic_broadcast_signature_overlap": {
+      "status": "HIGH_IN_RANDOM_SPLIT",
+      "evidence": "In the random 80:20 split, 89.34% of test records have an exact identical 10-feature match in train. In the chronological split, 80.99% overlap persists because vehicle ECUs broadcast messages at 10-100ms clock intervals. This repetition is inherent to vehicular CAN buses and does not represent an implementation bug, but does mean random splits act as lookup memorization."
+    },
+    "single_vehicle_domain_shift": {
+      "status": "OPEN_RESEARCH_LIMITATION",
+      "evidence": "Both training and test partitions originate from the same physical Kia Soul vehicle. The model has never been evaluated against CAN DBC configurations or ECU firmware from other manufacturers (e.g., Hyundai, Toyota, Ford), which utilize different arbitration IDs and message layouts."
+    }
+  }
+}

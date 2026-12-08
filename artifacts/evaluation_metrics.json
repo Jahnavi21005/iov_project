@@ -1,0 +1,66 @@
+{
+  "test_samples": 180000,
+  "class_distribution_test": {
+    "0": 157420,
+    "1": 22580
+  },
+  "models": {
+    "centralized_rf": {
+      "model_name": "Centralized_RandomForest",
+      "status": "EVALUATED",
+      "accuracy": 0.9999833333333333,
+      "precision": 0.9999557110589485,
+      "recall": 0.999911426040744,
+      "f1_score": 0.999933568059523,
+      "roc_auc": 0.9999967174407426,
+      "confusion_matrix": [
+        [
+          157419,
+          1
+        ],
+        [
+          2,
+          22578
+        ]
+      ]
+    },
+    "centralized_sgd": {
+      "model_name": "Centralized_SGDClassifier",
+      "status": "EVALUATED",
+      "accuracy": 0.9358111111111111,
+      "precision": 0.9507767784137368,
+      "recall": 0.5149689991142604,
+      "f1_score": 0.6680838839413962,
+      "roc_auc": 0.8325375488431201,
+      "confusion_matrix": [
+        [
+          156818,
+          602
+        ],
+        [
+          10952,
+          11628
+        ]
+      ]
+    },
+    "federated_sgd": {
+      "model_name": "Federated_SGDClassifier",
+      "status": "EVALUATED",
+      "accuracy": 0.9354555555555556,
+      "precision": 0.9637840582162802,
+      "recall": 0.504428697962799,
+      "f1_score": 0.662247805104948,
+      "roc_auc": 0.812862034664591,
+      "confusion_matrix": [
+        [
+          156992,
+          428
+        ],
+        [
+          11190,
+          11390
+        ]
+      ]
+    }
+  }
+}

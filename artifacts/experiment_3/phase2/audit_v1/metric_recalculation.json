@@ -1,0 +1,1878 @@
+{
+  "protocol_1_full_training": {
+    "Variant_A_Standard_FedAvg": {
+      "IID": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8948442166767312,
+            "precision": 0.9967087218869994,
+            "recall": 0.29755991047546265,
+            "f1_score": 0.4582983016647049,
+            "false_positive_rate": 0.00017270660027057368
+          },
+          "reported": {
+            "accuracy": 0.8948442166767312,
+            "precision": 0.9967087218869994,
+            "recall": 0.29755991047546265,
+            "f1_score": 0.45829830166470487,
+            "false_positive_rate": 0.00017270660027057368,
+            "roc_auc": 0.7096603847124764
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8550090136492403,
+            "precision": 0.8524590163934426,
+            "recall": 0.03002309468822171,
+            "f1_score": 0.05800334634690463,
+            "false_positive_rate": 0.000907532519915297
+          },
+          "reported": {
+            "accuracy": 0.8550090136492403,
+            "precision": 0.8524590163934426,
+            "recall": 0.03002309468822171,
+            "f1_score": 0.05800334634690463,
+            "false_positive_rate": 0.000907532519915297,
+            "roc_auc": 0.777322358718239
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.1": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0
+          },
+          "reported": {
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.8282735961853919
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0
+          },
+          "reported": {
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.5020968641339748
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.5": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.9296241288701017,
+            "precision": 0.9441949967928159,
+            "recall": 0.5624761176920138,
+            "f1_score": 0.7049808429118775,
+            "false_positive_rate": 0.005843239975821076
+          },
+          "reported": {
+            "accuracy": 0.9296241288701017,
+            "precision": 0.9441949967928159,
+            "recall": 0.5624761176920138,
+            "f1_score": 0.7049808429118773,
+            "false_positive_rate": 0.005843239975821076,
+            "roc_auc": 0.8350727279272118
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8379689243711906,
+            "precision": 0.2895805142083897,
+            "recall": 0.0617782909930716,
+            "f1_score": 0.10183202474423032,
+            "false_positive_rate": 0.026469698497529493
+          },
+          "reported": {
+            "accuracy": 0.8379689243711906,
+            "precision": 0.2895805142083897,
+            "recall": 0.0617782909930716,
+            "f1_score": 0.10183202474423031,
+            "false_positive_rate": 0.026469698497529493,
+            "roc_auc": 0.4555465676896532
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_1.0": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.9290039333453021,
+            "precision": 0.9327035537561853,
+            "recall": 0.5659151700420328,
+            "f1_score": 0.7044234558673641,
+            "false_positive_rate": 0.00717691872235495
+          },
+          "reported": {
+            "accuracy": 0.9290039333453021,
+            "precision": 0.9327035537561853,
+            "recall": 0.5659151700420328,
+            "f1_score": 0.7044234558673643,
+            "false_positive_rate": 0.00717691872235495,
+            "roc_auc": 0.8327725925948076
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8349214524851919,
+            "precision": 0.29594017094017094,
+            "recall": 0.07996535796766743,
+            "f1_score": 0.12590909090909091,
+            "false_positive_rate": 0.03322577392356559
+          },
+          "reported": {
+            "accuracy": 0.8349214524851919,
+            "precision": 0.29594017094017094,
+            "recall": 0.07996535796766743,
+            "f1_score": 0.12590909090909091,
+            "false_positive_rate": 0.03322577392356559,
+            "roc_auc": 0.4798913982591304
+          },
+          "math_consistent": true
+        }
+      }
+    },
+    "Variant_B_Class_Weighted_SGD": {
+      "IID": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8951461539716995,
+            "precision": 0.9851010996807379,
+            "recall": 0.30318248812708115,
+            "f1_score": 0.46366406478273564,
+            "false_positive_rate": 0.0008059641345960105
+          },
+          "reported": {
+            "accuracy": 0.8951461539716995,
+            "precision": 0.9851010996807379,
+            "recall": 0.30318248812708115,
+            "f1_score": 0.46366406478273575,
+            "false_positive_rate": 0.0008059641345960105,
+            "roc_auc": 0.7048279467493294
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8565971328010988,
+            "precision": 0.711340206185567,
+            "recall": 0.05975750577367205,
+            "f1_score": 0.11025299600532625,
+            "false_positive_rate": 0.004235151759604719
+          },
+          "reported": {
+            "accuracy": 0.8565971328010988,
+            "precision": 0.711340206185567,
+            "recall": 0.05975750577367205,
+            "f1_score": 0.11025299600532623,
+            "false_positive_rate": 0.004235151759604719,
+            "roc_auc": 0.8007620001206318
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.1": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.850549199458145,
+            "precision": 0.5925925925925926,
+            "recall": 0.0008734101206397729,
+            "f1_score": 0.0017442494276681565,
+            "false_positive_rate": 0.0001055429223875728
+          },
+          "reported": {
+            "accuracy": 0.850549199458145,
+            "precision": 0.5925925925925926,
+            "recall": 0.0008734101206397729,
+            "f1_score": 0.0017442494276681565,
+            "false_positive_rate": 0.0001055429223875728,
+            "roc_auc": 0.8354633795701671
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8515323203708473,
+            "precision": 0.5925925925925926,
+            "recall": 0.004618937644341801,
+            "f1_score": 0.00916642795760527,
+            "false_positive_rate": 0.0005546032066149037
+          },
+          "reported": {
+            "accuracy": 0.8515323203708473,
+            "precision": 0.5925925925925926,
+            "recall": 0.004618937644341801,
+            "f1_score": 0.00916642795760527,
+            "false_positive_rate": 0.0005546032066149037,
+            "roc_auc": 0.4293520894323578
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.5": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8147981916404171,
+            "precision": 0.41750245079556597,
+            "recall": 0.6044543916152628,
+            "f1_score": 0.4938783702415201,
+            "false_positive_rate": 0.14823023708778293
+          },
+          "reported": {
+            "accuracy": 0.8147981916404171,
+            "precision": 0.41750245079556597,
+            "recall": 0.6044543916152628,
+            "f1_score": 0.49387837024152004,
+            "false_positive_rate": 0.14823023708778293,
+            "roc_auc": 0.8586375185826663
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.6043007983517898,
+            "precision": 0.12731511462245823,
+            "recall": 0.28377598152424943,
+            "f1_score": 0.17577112203844436,
+            "false_positive_rate": 0.33971967328829283
+          },
+          "reported": {
+            "accuracy": 0.6043007983517898,
+            "precision": 0.12731511462245823,
+            "recall": 0.28377598152424943,
+            "f1_score": 0.17577112203844433,
+            "false_positive_rate": 0.33971967328829283,
+            "roc_auc": 0.5139576644346692
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_1.0": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8067438102854532,
+            "precision": 0.4048134606510241,
+            "recall": 0.6225230634859982,
+            "f1_score": 0.4906001290600129,
+            "false_positive_rate": 0.16087619815203938
+          },
+          "reported": {
+            "accuracy": 0.8067438102854532,
+            "precision": 0.4048134606510241,
+            "recall": 0.6225230634859982,
+            "f1_score": 0.4906001290600129,
+            "false_positive_rate": 0.16087619815203938,
+            "roc_auc": 0.8478430302852806
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.5915100008584427,
+            "precision": 0.1513650501094344,
+            "recall": 0.37933025404157045,
+            "f1_score": 0.2163853437628654,
+            "false_positive_rate": 0.3714328930119996
+          },
+          "reported": {
+            "accuracy": 0.5915100008584427,
+            "precision": 0.1513650501094344,
+            "recall": 0.37933025404157045,
+            "f1_score": 0.2163853437628654,
+            "false_positive_rate": 0.3714328930119996,
+            "roc_auc": 0.5532686016803208
+          },
+          "math_consistent": true
+        }
+      }
+    },
+    "Variant_C_Equal_Client_FedAvg": {
+      "IID": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8948931794813207,
+            "precision": 0.9967123287671232,
+            "recall": 0.29788743927070255,
+            "f1_score": 0.45868706396570563,
+            "false_positive_rate": 0.00017270660027057368
+          },
+          "reported": {
+            "accuracy": 0.8948931794813207,
+            "precision": 0.9967123287671232,
+            "recall": 0.29788743927070255,
+            "f1_score": 0.45868706396570563,
+            "false_positive_rate": 0.00017270660027057368,
+            "roc_auc": 0.7100032906603913
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8552665464846768,
+            "precision": 0.859375,
+            "recall": 0.03175519630484989,
+            "f1_score": 0.06124721603563475,
+            "false_positive_rate": 0.000907532519915297
+          },
+          "reported": {
+            "accuracy": 0.8552665464846768,
+            "precision": 0.859375,
+            "recall": 0.03175519630484989,
+            "f1_score": 0.061247216035634745,
+            "false_positive_rate": 0.000907532519915297,
+            "roc_auc": 0.7801529833879863
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.1": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0
+          },
+          "reported": {
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.8276970145022127
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0
+          },
+          "reported": {
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.20505185825259586
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.5": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8844804230386316,
+            "precision": 0.8700444444444444,
+            "recall": 0.26715432065069056,
+            "f1_score": 0.4087871700634815,
+            "false_positive_rate": 0.00701380693321052
+          },
+          "reported": {
+            "accuracy": 0.8844804230386316,
+            "precision": 0.8700444444444444,
+            "recall": 0.26715432065069056,
+            "f1_score": 0.4087871700634815,
+            "false_positive_rate": 0.00701380693321052,
+            "roc_auc": 0.8302230602622903
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8324319684093056,
+            "precision": 0.20350404312668463,
+            "recall": 0.043591224018475754,
+            "f1_score": 0.07180218735140276,
+            "false_positive_rate": 0.029797317737218918
+          },
+          "reported": {
+            "accuracy": 0.8324319684093056,
+            "precision": 0.20350404312668463,
+            "recall": 0.043591224018475754,
+            "f1_score": 0.07180218735140276,
+            "false_positive_rate": 0.029797317737218918,
+            "roc_auc": 0.40894636219653147
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_1.0": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.9304156942109644,
+            "precision": 0.9523281596452328,
+            "recall": 0.5626944702221737,
+            "f1_score": 0.7074082970181519,
+            "false_positive_rate": 0.004950922541089779
+          },
+          "reported": {
+            "accuracy": 0.9304156942109644,
+            "precision": 0.9523281596452328,
+            "recall": 0.5626944702221737,
+            "f1_score": 0.7074082970181519,
+            "false_positive_rate": 0.004950922541089779,
+            "roc_auc": 0.8317500766266317
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8393853549660915,
+            "precision": 0.30532212885154064,
+            "recall": 0.06293302540415704,
+            "f1_score": 0.10435615126854957,
+            "false_positive_rate": 0.025007562770999293
+          },
+          "reported": {
+            "accuracy": 0.8393853549660915,
+            "precision": 0.30532212885154064,
+            "recall": 0.06293302540415704,
+            "f1_score": 0.10435615126854955,
+            "false_positive_rate": 0.025007562770999293,
+            "roc_auc": 0.47341661250271005
+          },
+          "math_consistent": true
+        }
+      }
+    },
+    "Variant_D_Combined_Weighted_Equal": {
+      "IID": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8953746470597835,
+            "precision": 0.9848324514991181,
+            "recall": 0.30482013210328074,
+            "f1_score": 0.46554670890824956,
+            "false_positive_rate": 0.0008251537568482964
+          },
+          "reported": {
+            "accuracy": 0.8953746470597835,
+            "precision": 0.9848324514991181,
+            "recall": 0.30482013210328074,
+            "f1_score": 0.4655467089082496,
+            "false_positive_rate": 0.0008251537568482964,
+            "roc_auc": 0.705371713644219
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.8577989526998026,
+            "precision": 0.7337461300309598,
+            "recall": 0.06841801385681294,
+            "f1_score": 0.12516503828888303,
+            "false_positive_rate": 0.004335988706261974
+          },
+          "reported": {
+            "accuracy": 0.8577989526998026,
+            "precision": 0.7337461300309598,
+            "recall": 0.06841801385681294,
+            "f1_score": 0.125165038288883,
+            "false_positive_rate": 0.004335988706261974,
+            "roc_auc": 0.8062652987463382
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.1": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.8096978994956832,
+            "precision": 0.43192398791211783,
+            "recall": 0.8660407227468748,
+            "f1_score": 0.5763851044504996,
+            "false_positive_rate": 0.20020532895809945
+          },
+          "reported": {
+            "accuracy": 0.8096978994956832,
+            "precision": 0.43192398791211783,
+            "recall": 0.8660407227468748,
+            "f1_score": 0.5763851044504995,
+            "false_positive_rate": 0.20020532895809945,
+            "roc_auc": 0.8078263769740157
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.6594128251352047,
+            "precision": 0.15560006162378678,
+            "recall": 0.29157043879907624,
+            "f1_score": 0.2029131089904571,
+            "false_positive_rate": 0.27634365231420793
+          },
+          "reported": {
+            "accuracy": 0.6594128251352047,
+            "precision": 0.15560006162378678,
+            "recall": 0.29157043879907624,
+            "f1_score": 0.20291310899045706,
+            "false_positive_rate": 0.27634365231420793,
+            "roc_auc": 0.4674063345863042
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_0.5": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.9014052324917171,
+            "precision": 0.6235294117647059,
+            "recall": 0.8592717943119166,
+            "f1_score": 0.7226609126801946,
+            "false_positive_rate": 0.0911890849428629
+          },
+          "reported": {
+            "accuracy": 0.9014052324917171,
+            "precision": 0.6235294117647059,
+            "recall": 0.8592717943119166,
+            "f1_score": 0.7226609126801946,
+            "false_positive_rate": 0.0911890849428629,
+            "roc_auc": 0.8716722666942337
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.6688986179071165,
+            "precision": 0.14712720026569245,
+            "recall": 0.2557736720554272,
+            "f1_score": 0.18680160236137464,
+            "false_positive_rate": 0.2589492790158314
+          },
+          "reported": {
+            "accuracy": 0.6688986179071165,
+            "precision": 0.14712720026569245,
+            "recall": 0.2557736720554272,
+            "f1_score": 0.18680160236137466,
+            "false_positive_rate": 0.2589492790158314,
+            "roc_auc": 0.44250126803042616
+          },
+          "math_consistent": true
+        }
+      },
+      "Alpha_1.0": {
+        "chronological_stream_test": {
+          "recomputed": {
+            "accuracy": 0.840805601344845,
+            "precision": 0.4743672659854266,
+            "recall": 0.6005786342049239,
+            "f1_score": 0.5300635960686066,
+            "false_positive_rate": 0.11697034243880909
+          },
+          "reported": {
+            "accuracy": 0.840805601344845,
+            "precision": 0.4743672659854266,
+            "recall": 0.6005786342049239,
+            "f1_score": 0.5300635960686066,
+            "false_positive_rate": 0.11697034243880909,
+            "roc_auc": 0.8562417991541615
+          },
+          "math_consistent": true
+        },
+        "zero_overlap_novel_test": {
+          "recomputed": {
+            "accuracy": 0.6528457378315735,
+            "precision": 0.141439205955335,
+            "recall": 0.2632794457274827,
+            "f1_score": 0.18401937046004843,
+            "false_positive_rate": 0.27911666834728244
+          },
+          "reported": {
+            "accuracy": 0.6528457378315735,
+            "precision": 0.141439205955335,
+            "recall": 0.2632794457274827,
+            "f1_score": 0.18401937046004843,
+            "false_positive_rate": 0.27911666834728244,
+            "roc_auc": 0.5054980151655973
+          },
+          "math_consistent": true
+        }
+      }
+    }
+  },
+  "protocol_2_calibration_split": {
+    "Variant_A_Standard_FedAvg": {
+      "IID": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914311,
+              "false_positive_rate": 0.009076691325331262
+            },
+            "reported": {
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914313,
+              "false_positive_rate": 0.009076691325331262,
+              "roc_auc": 0.8299929209735966
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.1348948167425721,
+              "false_positive_rate": 0.042149843702732684
+            },
+            "reported": {
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.13489481674257212,
+              "false_positive_rate": 0.042149843702732684,
+              "roc_auc": 0.4781949418045063
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358
+            },
+            "reported": {
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358,
+              "roc_auc": 0.8299929209735966
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805692,
+              "false_positive_rate": 0.02767974185741656
+            },
+            "reported": {
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805693,
+              "false_positive_rate": 0.02767974185741656,
+              "roc_auc": 0.4781949418045063
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.1": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8531602243575128
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4235076946973972
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8531602243575128
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4235076946973972
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.5": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8511530740480815,
+              "precision": 0.898989898989899,
+              "recall": 0.0048583437960587365,
+              "f1_score": 0.0096644586817244,
+              "false_positive_rate": 9.594811126142982e-05
+            },
+            "reported": {
+              "accuracy": 0.8511530740480815,
+              "precision": 0.898989898989899,
+              "recall": 0.0048583437960587365,
+              "f1_score": 0.0096644586817244,
+              "false_positive_rate": 9.594811126142982e-05,
+              "roc_auc": 0.8297768310988253
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8547085586745643,
+              "precision": 0.898989898989899,
+              "recall": 0.02569284064665127,
+              "f1_score": 0.04995790064552343,
+              "false_positive_rate": 0.0005041847332862761
+            },
+            "reported": {
+              "accuracy": 0.8547085586745643,
+              "precision": 0.898989898989899,
+              "recall": 0.02569284064665127,
+              "f1_score": 0.04995790064552343,
+              "false_positive_rate": 0.0005041847332862761,
+              "roc_auc": 0.5298281451986826
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9290202542801652,
+              "precision": 0.9291640645909537,
+              "recall": 0.5685354004039522,
+              "f1_score": 0.7054321322134923,
+              "false_positive_rate": 0.007618280034157527
+            },
+            "reported": {
+              "accuracy": 0.9290202542801652,
+              "precision": 0.9291640645909537,
+              "recall": 0.5685354004039522,
+              "f1_score": 0.7054321322134923,
+              "false_positive_rate": 0.007618280034157527,
+              "roc_auc": 0.8297768310988253
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8343634646750794,
+              "precision": 0.31100478468899523,
+              "recall": 0.09382217090069284,
+              "f1_score": 0.14415613218008427,
+              "false_positive_rate": 0.036301300796611875
+            },
+            "reported": {
+              "accuracy": 0.8343634646750794,
+              "precision": 0.31100478468899523,
+              "recall": 0.09382217090069284,
+              "f1_score": 0.14415613218008427,
+              "false_positive_rate": 0.036301300796611875,
+              "roc_auc": 0.5298281451986826
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_1.0": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.896786407925446,
+              "precision": 0.988121879841625,
+              "recall": 0.3133358807795185,
+              "f1_score": 0.47579575596816975,
+              "false_positive_rate": 0.0006620419677038658
+            },
+            "reported": {
+              "accuracy": 0.896786407925446,
+              "precision": 0.988121879841625,
+              "recall": 0.3133358807795185,
+              "f1_score": 0.47579575596816975,
+              "false_positive_rate": 0.0006620419677038658,
+              "roc_auc": 0.8573358935970423
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8654820156236587,
+              "precision": 0.8618421052631579,
+              "recall": 0.11345265588914549,
+              "f1_score": 0.20051020408163267,
+              "false_positive_rate": 0.003176363819703539
+            },
+            "reported": {
+              "accuracy": 0.8654820156236587,
+              "precision": 0.8618421052631579,
+              "recall": 0.11345265588914549,
+              "f1_score": 0.20051020408163264,
+              "false_positive_rate": 0.003176363819703539,
+              "roc_auc": 0.5037616634929033
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9321212319041635,
+              "precision": 0.9539718565592374,
+              "recall": 0.5736120967301709,
+              "f1_score": 0.7164382627667554,
+              "false_positive_rate": 0.004864569240954492
+            },
+            "reported": {
+              "accuracy": 0.9321212319041635,
+              "precision": 0.9539718565592374,
+              "recall": 0.5736120967301709,
+              "f1_score": 0.7164382627667553,
+              "false_positive_rate": 0.004864569240954492,
+              "roc_auc": 0.8573358935970423
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8486994591810456,
+              "precision": 0.4659977703455964,
+              "recall": 0.12066974595842957,
+              "f1_score": 0.19169915157074066,
+              "false_positive_rate": 0.024150448724412625
+            },
+            "reported": {
+              "accuracy": 0.8486994591810456,
+              "precision": 0.4659977703455964,
+              "recall": 0.12066974595842957,
+              "f1_score": 0.19169915157074066,
+              "false_positive_rate": 0.024150448724412625,
+              "roc_auc": 0.5037616634929033
+            },
+            "math_consistent": true
+          }
+        }
+      }
+    },
+    "Variant_B_Class_Weighted_SGD": {
+      "IID": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602548,
+              "false_positive_rate": 0.2102606910182973
+            },
+            "reported": {
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602547,
+              "false_positive_rate": 0.2102606910182973,
+              "roc_auc": 0.8570772736574064
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318465,
+              "false_positive_rate": 0.3617525461329031
+            },
+            "reported": {
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318462,
+              "false_positive_rate": 0.3617525461329031,
+              "roc_auc": 0.4587169930748538
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631458,
+              "false_positive_rate": 0.13032631952640011
+            },
+            "reported": {
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631457,
+              "false_positive_rate": 0.13032631952640011,
+              "roc_auc": 0.8570772736574064
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.17778673654505142,
+              "false_positive_rate": 0.28113340728042757
+            },
+            "reported": {
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.1777867365450514,
+              "false_positive_rate": 0.28113340728042757,
+              "roc_auc": 0.4587169930748538
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.1": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8593876941203356
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.5365674387252533
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8593876941203356
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.5365674387252533
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.5": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9227856571624423,
+              "precision": 0.8706167880157335,
+              "recall": 0.5678803428134723,
+              "f1_score": 0.6873926258755121,
+              "false_positive_rate": 0.01483357800101705
+            },
+            "reported": {
+              "accuracy": 0.9227856571624423,
+              "precision": 0.8706167880157335,
+              "recall": 0.5678803428134723,
+              "f1_score": 0.6873926258755121,
+              "false_positive_rate": 0.01483357800101705,
+              "roc_auc": 0.8322345698067808
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8102412224225255,
+              "precision": 0.19772583701831964,
+              "recall": 0.09035796766743649,
+              "f1_score": 0.124034079651278,
+              "false_positive_rate": 0.06403146112735707
+            },
+            "reported": {
+              "accuracy": 0.8102412224225255,
+              "precision": 0.19772583701831964,
+              "recall": 0.09035796766743649,
+              "f1_score": 0.12403407965127798,
+              "false_positive_rate": 0.06403146112735707,
+              "roc_auc": 0.48056108774421225
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9238791597982733,
+              "precision": 0.881394756935607,
+              "recall": 0.5671161089579125,
+              "f1_score": 0.690161429615359,
+              "false_positive_rate": 0.013413545954347888
+            },
+            "reported": {
+              "accuracy": 0.9238791597982733,
+              "precision": 0.881394756935607,
+              "recall": 0.5671161089579125,
+              "f1_score": 0.6901614296153591,
+              "false_positive_rate": 0.013413545954347888,
+              "roc_auc": 0.8322345698067808
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8136749935616792,
+              "precision": 0.20271186440677966,
+              "recall": 0.08631639722863742,
+              "f1_score": 0.12107714112168456,
+              "false_positive_rate": 0.05929212463446607
+            },
+            "reported": {
+              "accuracy": 0.8136749935616792,
+              "precision": 0.20271186440677966,
+              "recall": 0.08631639722863742,
+              "f1_score": 0.12107714112168455,
+              "false_positive_rate": 0.05929212463446607,
+              "roc_auc": 0.48056108774421225
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_1.0": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.7932953599582184,
+              "precision": 0.38530999509242597,
+              "recall": 0.6428844369234129,
+              "f1_score": 0.4818345470910727,
+              "false_positive_rate": 0.18026731143797434
+            },
+            "reported": {
+              "accuracy": 0.7932953599582184,
+              "precision": 0.38530999509242597,
+              "recall": 0.6428844369234129,
+              "f1_score": 0.48183454709107276,
+              "false_positive_rate": 0.18026731143797434,
+              "roc_auc": 0.8371232593731885
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.6080350244656194,
+              "precision": 0.18657376686573768,
+              "recall": 0.48700923787528866,
+              "f1_score": 0.26979050055973136,
+              "false_positive_rate": 0.3708278713320561
+            },
+            "reported": {
+              "accuracy": 0.6080350244656194,
+              "precision": 0.18657376686573768,
+              "recall": 0.48700923787528866,
+              "f1_score": 0.2697905005597313,
+              "false_positive_rate": 0.3708278713320561,
+              "roc_auc": 0.5809022770053802
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8730884105041536,
+              "precision": 0.5714211966341438,
+              "recall": 0.6042360390851029,
+              "f1_score": 0.5873706553462458,
+              "false_positive_rate": 0.07965612196923903
+            },
+            "reported": {
+              "accuracy": 0.8730884105041536,
+              "precision": 0.5714211966341438,
+              "recall": 0.6042360390851029,
+              "f1_score": 0.5873706553462457,
+              "false_positive_rate": 0.07965612196923903,
+              "roc_auc": 0.8371232593731885
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.7601081637908833,
+              "precision": 0.23977467548371295,
+              "recall": 0.282621247113164,
+              "f1_score": 0.25944083741884194,
+              "false_positive_rate": 0.1564989412120601
+            },
+            "reported": {
+              "accuracy": 0.7601081637908833,
+              "precision": 0.23977467548371295,
+              "recall": 0.282621247113164,
+              "f1_score": 0.25944083741884194,
+              "false_positive_rate": 0.1564989412120601,
+              "roc_auc": 0.5809022770053802
+            },
+            "math_consistent": true
+          }
+        }
+      }
+    },
+    "Variant_C_Equal_Client_FedAvg": {
+      "IID": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914311,
+              "false_positive_rate": 0.009076691325331262
+            },
+            "reported": {
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914313,
+              "false_positive_rate": 0.009076691325331262,
+              "roc_auc": 0.8299927711774295
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.1348948167425721,
+              "false_positive_rate": 0.042149843702732684
+            },
+            "reported": {
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.13489481674257212,
+              "false_positive_rate": 0.042149843702732684,
+              "roc_auc": 0.4781876497562564
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358
+            },
+            "reported": {
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358,
+              "roc_auc": 0.8299927711774295
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805692,
+              "false_positive_rate": 0.02767974185741656
+            },
+            "reported": {
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805693,
+              "false_positive_rate": 0.02767974185741656,
+              "roc_auc": 0.4781876497562564
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.1": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8505573599255766,
+              "precision": 1.0,
+              "recall": 0.0003275287952399148,
+              "f1_score": 0.0006548431105047748,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8505573599255766,
+              "precision": 1.0,
+              "recall": 0.0003275287952399148,
+              "f1_score": 0.0006548431105047749,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8498229155543745
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8515752425100866,
+              "precision": 1.0,
+              "recall": 0.0017321016166281756,
+              "f1_score": 0.0034582132564841502,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8515752425100866,
+              "precision": 1.0,
+              "recall": 0.0017321016166281756,
+              "f1_score": 0.00345821325648415,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.3794759349017166
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9287672797897863,
+              "precision": 0.9361469892668728,
+              "recall": 0.5618210601015339,
+              "f1_score": 0.7022140347286187,
+              "false_positive_rate": 0.006735557410552373
+            },
+            "reported": {
+              "accuracy": 0.9287672797897863,
+              "precision": 0.9361469892668728,
+              "recall": 0.5618210601015339,
+              "f1_score": 0.7022140347286187,
+              "false_positive_rate": 0.006735557410552373,
+              "roc_auc": 0.8498229155543745
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8353506738775861,
+              "precision": 0.2603092783505155,
+              "recall": 0.05831408775981524,
+              "f1_score": 0.09528301886792453,
+              "false_positive_rate": 0.028940203690632247
+            },
+            "reported": {
+              "accuracy": 0.8353506738775861,
+              "precision": 0.2603092783505155,
+              "recall": 0.05831408775981524,
+              "f1_score": 0.09528301886792453,
+              "false_positive_rate": 0.028940203690632247,
+              "roc_auc": 0.3794759349017166
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.5": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8915800297041014,
+              "precision": 0.8880493446414803,
+              "recall": 0.31437305529777826,
+              "f1_score": 0.4643605870020965,
+              "false_positive_rate": 0.006965832877579805
+            },
+            "reported": {
+              "accuracy": 0.8915800297041014,
+              "precision": 0.8880493446414803,
+              "recall": 0.31437305529777826,
+              "f1_score": 0.4643605870020964,
+              "false_positive_rate": 0.006965832877579805,
+              "roc_auc": 0.8379373737810492
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8432054253583998,
+              "precision": 0.4067127344521224,
+              "recall": 0.11893764434180139,
+              "f1_score": 0.18405182041545678,
+              "false_positive_rate": 0.030301502470505195
+            },
+            "reported": {
+              "accuracy": 0.8432054253583998,
+              "precision": 0.4067127344521224,
+              "recall": 0.11893764434180139,
+              "f1_score": 0.18405182041545678,
+              "false_positive_rate": 0.030301502470505195,
+              "roc_auc": 0.5643165642034429
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9215860684500008,
+              "precision": 0.8513230074217489,
+              "recall": 0.5760685626944703,
+              "f1_score": 0.687156112648543,
+              "false_positive_rate": 0.017683236905481514
+            },
+            "reported": {
+              "accuracy": 0.9215860684500008,
+              "precision": 0.8513230074217489,
+              "recall": 0.5760685626944703,
+              "f1_score": 0.687156112648543,
+              "false_positive_rate": 0.017683236905481514,
+              "roc_auc": 0.8379373737810492
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8097261567516525,
+              "precision": 0.24432717678100263,
+              "recall": 0.13366050808314087,
+              "f1_score": 0.17279343161037508,
+              "false_positive_rate": 0.07219925380659474
+            },
+            "reported": {
+              "accuracy": 0.8097261567516525,
+              "precision": 0.24432717678100263,
+              "recall": 0.13366050808314087,
+              "f1_score": 0.17279343161037508,
+              "false_positive_rate": 0.07219925380659474,
+              "roc_auc": 0.5643165642034429
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_1.0": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8528586117412805,
+              "precision": 0.8850267379679144,
+              "recall": 0.0180686718707353,
+              "f1_score": 0.03541432621837051,
+              "false_positive_rate": 0.0004125768784241482
+            },
+            "reported": {
+              "accuracy": 0.8528586117412805,
+              "precision": 0.8850267379679144,
+              "recall": 0.0180686718707353,
+              "f1_score": 0.03541432621837051,
+              "false_positive_rate": 0.0004125768784241482,
+              "roc_auc": 0.8556427140013587
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.863679285775603,
+              "precision": 0.8850267379679144,
+              "recall": 0.09555427251732102,
+              "f1_score": 0.17248566961959352,
+              "false_positive_rate": 0.002167994353130987
+            },
+            "reported": {
+              "accuracy": 0.863679285775603,
+              "precision": 0.8850267379679144,
+              "recall": 0.09555427251732102,
+              "f1_score": 0.17248566961959355,
+              "false_positive_rate": 0.002167994353130987,
+              "roc_auc": 0.5061680394153693
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9318192946091952,
+              "precision": 0.9469764938094384,
+              "recall": 0.5761777389595502,
+              "f1_score": 0.7164432377396912,
+              "false_positive_rate": 0.005670533375550502
+            },
+            "reported": {
+              "accuracy": 0.9318192946091952,
+              "precision": 0.9469764938094384,
+              "recall": 0.5761777389595502,
+              "f1_score": 0.7164432377396912,
+              "false_positive_rate": 0.005670533375550502,
+              "roc_auc": 0.8556427140013587
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8482702377886514,
+              "precision": 0.4645354645354645,
+              "recall": 0.1342378752886836,
+              "f1_score": 0.20828667413213886,
+              "false_positive_rate": 0.0270243017041444
+            },
+            "reported": {
+              "accuracy": 0.8482702377886514,
+              "precision": 0.4645354645354645,
+              "recall": 0.1342378752886836,
+              "f1_score": 0.20828667413213886,
+              "false_positive_rate": 0.0270243017041444,
+              "roc_auc": 0.5061680394153693
+            },
+            "math_consistent": true
+          }
+        }
+      }
+    },
+    "Variant_D_Combined_Weighted_Equal": {
+      "IID": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602548,
+              "false_positive_rate": 0.2102606910182973
+            },
+            "reported": {
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602547,
+              "false_positive_rate": 0.2102606910182973,
+              "roc_auc": 0.8570772778475091
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318465,
+              "false_positive_rate": 0.3617525461329031
+            },
+            "reported": {
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318462,
+              "false_positive_rate": 0.3617525461329031,
+              "roc_auc": 0.458717080404773
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631458,
+              "false_positive_rate": 0.13032631952640011
+            },
+            "reported": {
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631457,
+              "false_positive_rate": 0.13032631952640011,
+              "roc_auc": 0.8570772778475091
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.17778673654505142,
+              "false_positive_rate": 0.28113340728042757
+            },
+            "reported": {
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.1777867365450514,
+              "false_positive_rate": 0.28113340728042757,
+              "roc_auc": 0.458717080404773
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.1": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8506879274044817,
+              "precision": 1.0,
+              "recall": 0.0012009389158796878,
+              "f1_score": 0.002398996783163405,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8506879274044817,
+              "precision": 1.0,
+              "recall": 0.0012009389158796878,
+              "f1_score": 0.0023989967831634044,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8222460927826449
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.8522619967379175,
+              "precision": 1.0,
+              "recall": 0.006351039260969977,
+              "f1_score": 0.012621916236374067,
+              "false_positive_rate": 0.0
+            },
+            "reported": {
+              "accuracy": 0.8522619967379175,
+              "precision": 1.0,
+              "recall": 0.006351039260969977,
+              "f1_score": 0.012621916236374068,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4142960329394482
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9295180427934913,
+              "precision": 0.9517543859649122,
+              "recall": 0.5567443637753152,
+              "f1_score": 0.7025314275873944,
+              "false_positive_rate": 0.004960517352215922
+            },
+            "reported": {
+              "accuracy": 0.9295180427934913,
+              "precision": 0.9517543859649122,
+              "recall": 0.5567443637753152,
+              "f1_score": 0.7025314275873945,
+              "false_positive_rate": 0.004960517352215922,
+              "roc_auc": 0.8222460927826449
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.836166194523135,
+              "precision": 0.19089316987740806,
+              "recall": 0.03146651270207852,
+              "f1_score": 0.0540272614622057,
+              "false_positive_rate": 0.023293334677825954
+            },
+            "reported": {
+              "accuracy": 0.836166194523135,
+              "precision": 0.19089316987740806,
+              "recall": 0.03146651270207852,
+              "f1_score": 0.0540272614622057,
+              "false_positive_rate": 0.023293334677825954,
+              "roc_auc": 0.4142960329394482
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_0.5": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.783005010527003,
+              "precision": 0.3660968660968661,
+              "recall": 0.6172826027621595,
+              "f1_score": 0.4596094051659317,
+              "false_positive_rate": 0.18786640184987957
+            },
+            "reported": {
+              "accuracy": 0.783005010527003,
+              "precision": 0.3660968660968661,
+              "recall": 0.6172826027621595,
+              "f1_score": 0.4596094051659317,
+              "false_positive_rate": 0.18786640184987957,
+              "roc_auc": 0.8451843609698949
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.597261567516525,
+              "precision": 0.14578096947935368,
+              "recall": 0.35161662817551964,
+              "f1_score": 0.2061088078517641,
+              "false_positive_rate": 0.35983664414641525
+            },
+            "reported": {
+              "accuracy": 0.597261567516525,
+              "precision": 0.14578096947935368,
+              "recall": 0.35161662817551964,
+              "f1_score": 0.2061088078517641,
+              "false_positive_rate": 0.35983664414641525,
+              "roc_auc": 0.5343612084225166
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.9138581057922998,
+              "precision": 0.7879664663550708,
+              "recall": 0.5797805557071892,
+              "f1_score": 0.6680294358135731,
+              "false_positive_rate": 0.02742197019851664
+            },
+            "reported": {
+              "accuracy": 0.9138581057922998,
+              "precision": 0.7879664663550708,
+              "recall": 0.5797805557071892,
+              "f1_score": 0.6680294358135732,
+              "false_positive_rate": 0.02742197019851664,
+              "roc_auc": 0.8451843609698949
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.7863335908661687,
+              "precision": 0.20613354037267081,
+              "recall": 0.15329099307159352,
+              "f1_score": 0.17582781456953642,
+              "false_positive_rate": 0.10310577795704345
+            },
+            "reported": {
+              "accuracy": 0.7863335908661687,
+              "precision": 0.20613354037267081,
+              "recall": 0.15329099307159352,
+              "f1_score": 0.17582781456953642,
+              "false_positive_rate": 0.10310577795704345,
+              "roc_auc": 0.5343612084225166
+            },
+            "math_consistent": true
+          }
+        }
+      },
+      "Alpha_1.0": {
+        "threshold_0_5": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8089471364919782,
+              "precision": 0.4103629131613221,
+              "recall": 0.6363884491511546,
+              "f1_score": 0.49897277863379563,
+              "false_positive_rate": 0.16072268117402108
+            },
+            "reported": {
+              "accuracy": 0.8089471364919782,
+              "precision": 0.4103629131613221,
+              "recall": 0.6363884491511546,
+              "f1_score": 0.4989727786337956,
+              "false_positive_rate": 0.16072268117402108,
+              "roc_auc": 0.8356521180266394
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.6169628294274186,
+              "precision": 0.18241042345276873,
+              "recall": 0.45265588914549654,
+              "f1_score": 0.26003316749585403,
+              "false_positive_rate": 0.35434103055359484
+            },
+            "reported": {
+              "accuracy": 0.6169628294274186,
+              "precision": 0.18241042345276873,
+              "recall": 0.45265588914549654,
+              "f1_score": 0.2600331674958541,
+              "false_positive_rate": 0.35434103055359484,
+              "roc_auc": 0.5869894489156069
+            },
+            "math_consistent": true
+          }
+        },
+        "threshold_calibrated": {
+          "chronological_stream_test": {
+            "recomputed": {
+              "accuracy": 0.8769646325341516,
+              "precision": 0.5864994663820704,
+              "recall": 0.599978164746984,
+              "f1_score": 0.5931622547829137,
+              "false_positive_rate": 0.07435019141648197
+            },
+            "reported": {
+              "accuracy": 0.8769646325341516,
+              "precision": 0.5864994663820704,
+              "recall": 0.599978164746984,
+              "f1_score": 0.5931622547829137,
+              "false_positive_rate": 0.07435019141648197,
+              "roc_auc": 0.8356521180266394
+            },
+            "math_consistent": true
+          },
+          "zero_overlap_novel_test": {
+            "recomputed": {
+              "accuracy": 0.7736286376513005,
+              "precision": 0.24944629014396455,
+              "recall": 0.2601039260969977,
+              "f1_score": 0.254663651780667,
+              "false_positive_rate": 0.13668448119390944
+            },
+            "reported": {
+              "accuracy": 0.7736286376513005,
+              "precision": 0.24944629014396455,
+              "recall": 0.2601039260969977,
+              "f1_score": 0.254663651780667,
+              "false_positive_rate": 0.13668448119390944,
+              "roc_auc": 0.5869894489156069
+            },
+            "math_consistent": true
+          }
+        }
+      }
+    }
+  }
+}

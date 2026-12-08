@@ -1,0 +1,134 @@
+{
+  "specification_version": "v2.0",
+  "protocol_id": "EXP-03-PHASE-3-NONLINEAR-FL-PROTOCOL-V2",
+  "document_id": "SPEC-PROTO-EXP-03-PHASE-3-V2",
+  "random_seeds": [42, 100, 2024],
+  "dataset_specifications": {
+    "total_designated_training_samples": 490154,
+    "training_subset_samples": 416630,
+    "validation_calibration_samples": 73524,
+    "chronological_stream_test_samples": 122542,
+    "zero_overlap_novel_test_samples": 23298,
+    "train_val_split_strategy": "StratifiedShuffleSplit(n_splits=1, test_size=0.15, random_state=seed)",
+    "preprocessing": "StandardScaler fit exclusively on the 416,630 training subset",
+    "positive_class_convention": "1 = Attack (T), 0 = Normal (R)"
+  },
+  "client_distribution_regimes": [
+    {
+      "name": "IID",
+      "strategy": "Deterministic uniform chunk split across 3 clients",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_1.0",
+      "alpha": 1.0,
+      "strategy": "Dirichlet label skew (mild heterogeneity)",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_0.5",
+      "alpha": 0.5,
+      "strategy": "Dirichlet label skew (moderate heterogeneity)",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_0.1",
+      "alpha": 0.1,
+      "strategy": "Dirichlet label skew (extreme heterogeneity: Client 1 holds ~80.8% volume and 99.96% normal)",
+      "target_clients": 3
+    }
+  ],
+  "federated_training_and_local_hyperparameters": {
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "betas": [0.9, 0.999],
+    "eps": 1e-8,
+    "batch_size": 256,
+    "local_epochs_per_round": 1,
+    "loss_reduction": "mean",
+    "num_communication_rounds": 3,
+    "client_fraction_sampled": 1.0,
+    "participating_clients_per_round": 3,
+    "model_initialization": "PyTorch deterministic initialization with seed: Xavier uniform for weights, zeros for biases, ones for LayerNorm scale gamma, zeros for LayerNorm bias beta",
+    "seed_handling": "Seed set globally in torch.manual_seed(seed), np.random.seed(seed), random.seed(seed). Client local training sets worker seed: seed + cid * 100 + round * 10",
+    "stopping_policy": "Fixed communication rounds (R = 3); no early stopping against held-out test sets",
+    "aggregation_rules_evaluated": [
+      {
+        "strategy": "sample_weighted_fedavg",
+        "formula": "w_global = sum((n_k / N) * w_k)"
+      },
+      {
+        "strategy": "equal_client_fedavg",
+        "formula": "w_global = (1 / K) * sum(w_k)"
+      }
+    ]
+  },
+  "loss_functions_evaluated": [
+    {
+      "name": "Unweighted BCEWithLogitsLoss",
+      "description": "Empirical risk minimization baseline"
+    },
+    {
+      "name": "Class-Weighted BCEWithLogitsLoss",
+      "pos_weight": 5.571,
+      "description": "Computed strictly from training subset: pos_weight = N_normal / N_attack"
+    },
+    {
+      "name": "Binary Focal Loss",
+      "gamma": 2.0,
+      "alpha": 0.75,
+      "description": "Focuses backpropagation on hard ambiguous CAN transitions"
+    }
+  ],
+  "matched_linear_baselines_protocol": {
+    "description": "Exact linear baselines trained on the identical 416,630 training subset, identical validation split, identical client partitions, and identical seeds",
+    "models": [
+      "Linear SGD (Control: Sample-Weighted FedAvg, Unweighted Loss)",
+      "Linear SGD (Class-Weighted FedAvg: Sample-Weighted, Inverse Class Weights)",
+      "Linear SGD (Equal-Client FedAvg: Equal Weights, Unweighted Loss)",
+      "Linear SGD (Combined: Equal Weights + Class-Weighted Loss)"
+    ]
+  },
+  "dual_threshold_calibration_policies": {
+    "validation_data_source": "15% validation split ONLY (73,524 samples); zero access to test labels",
+    "candidate_grid": {
+      "min": 0.01,
+      "max": 0.99,
+      "step": 0.01,
+      "total_points": 99
+    },
+    "policy_1_f1_optimal": {
+      "name": "F1-Optimal Calibration (theta*_F1)",
+      "objective": "argmax F1_val(theta) over theta in [0.01, 0.99]",
+      "deterministic_tie_breaking": "1. Max F1 -> 2. Min |theta - 0.50| -> 3. Max Precision -> 4. Min numerical theta"
+    },
+    "policy_2_fpr_constrained": {
+      "name": "FPR-Constrained Calibration (theta*_FPR<=5%)",
+      "constraint": "FPR_val(theta) <= 0.05 (5.0%)",
+      "objective": "argmax F1_val(theta) over theta in Feasible Set {theta | FPR_val(theta) <= 0.05}",
+      "fallback_if_empty": "argmin FPR_val(theta)",
+      "deterministic_tie_breaking": "1. Max F1 -> 2. Min FPR -> 3. Min |theta - 0.50| -> 4. Min numerical theta"
+    }
+  },
+  "inference_latency_benchmark_specification": {
+    "timer": "time.perf_counter() high-resolution monotonic clock",
+    "warm_up_runs": 100,
+    "thread_configurations": [
+      "Isolated single-thread execution: torch.set_num_threads(1)",
+      "Multi-threaded throughput: torch.set_num_threads(8)"
+    ],
+    "measurement_1_model_only": "Surrounds model forward pass and sigmoid activation exclusively",
+    "measurement_2_preprocessing_inclusive": "Surrounds raw feature scaler.transform() + tensor conversion + model forward pass + threshold decision",
+    "metrics_reported": "Total evaluation duration (seconds) and per-frame latency (microseconds / frame)"
+  },
+  "acceptance_criteria_as_empirical_targets": {
+    "status": "RESEARCH_HYPOTHESIS_TARGETS (Failure to meet criteria is explicitly recognized as a valid experimental outcome)",
+    "target_1_extreme_skew_recall": "Attack Recall >= 60.0% on Chronological Stream Test at alpha=0.1",
+    "target_2_false_alarm_control": "False Positive Rate (FPR) <= 5.0% on Chronological Stream Test",
+    "target_3_stream_f1": "F1-Score >= 70.0% on Chronological Stream Test",
+    "target_4_novel_vector_recall": "Attack Recall > 20.0% on Zero-Overlap Novel Feature Test at FPR <= 5.0%",
+    "target_5_communication_budget": "Raw model upload payload <= 15.0 KB per client round",
+    "target_6_inference_latency": "Model-only inference latency <= 5.0 microseconds per sample on CPU"
+  }
+}

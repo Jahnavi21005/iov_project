@@ -1,0 +1,93 @@
+{
+  "seeds": [
+    42,
+    100,
+    2024
+  ],
+  "distributions": [
+    "IID",
+    "Dirichlet_1.0",
+    "Dirichlet_0.5",
+    "Dirichlet_0.1"
+  ],
+  "variants": [
+    {
+      "id": "FedMLP_Standard_FedAvg",
+      "model_family": "FedMLP",
+      "loss_type": "unweighted",
+      "aggregation": "sample_weighted",
+      "pos_weight": null
+    },
+    {
+      "id": "FedMLP_Class_Weighted_FedAvg",
+      "model_family": "FedMLP",
+      "loss_type": "class_weighted",
+      "aggregation": "sample_weighted",
+      "pos_weight": 5.571
+    },
+    {
+      "id": "FedMLP_Equal_Client_FedAvg",
+      "model_family": "FedMLP",
+      "loss_type": "unweighted",
+      "aggregation": "equal",
+      "pos_weight": null
+    },
+    {
+      "id": "FedMLP_Combined_Weighted_Equal",
+      "model_family": "FedMLP",
+      "loss_type": "class_weighted",
+      "aggregation": "equal",
+      "pos_weight": 5.571
+    },
+    {
+      "id": "FedMLP_Binary_Focal_Equal",
+      "model_family": "FedMLP",
+      "loss_type": "focal",
+      "aggregation": "equal",
+      "pos_weight": null,
+      "gamma": 2.0,
+      "alpha": 0.75
+    },
+    {
+      "id": "LinearSGD_Standard_FedAvg",
+      "model_family": "LinearSGD",
+      "loss_type": "unweighted",
+      "aggregation": "sample_weighted",
+      "use_class_weights": false
+    },
+    {
+      "id": "LinearSGD_Class_Weighted_FedAvg",
+      "model_family": "LinearSGD",
+      "loss_type": "class_weighted",
+      "aggregation": "sample_weighted",
+      "use_class_weights": true
+    },
+    {
+      "id": "LinearSGD_Equal_Client_FedAvg",
+      "model_family": "LinearSGD",
+      "loss_type": "unweighted",
+      "aggregation": "equal",
+      "use_class_weights": false
+    },
+    {
+      "id": "LinearSGD_Combined_Weighted_Equal",
+      "model_family": "LinearSGD",
+      "loss_type": "class_weighted",
+      "aggregation": "equal",
+      "use_class_weights": true
+    }
+  ],
+  "total_runs": 108,
+  "dataset_samples": {
+    "train_subset": 416630,
+    "val_calibration": 73524,
+    "chronological_test": 122542,
+    "novel_feature_test": 23298
+  },
+  "hardware_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.13.3",
+    "torch_version": "2.11.0+cpu"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-10-24T10:22:31.151168+00:00",
+  "status": "PRE_TRAINING_VALIDATION_COMPLETE",
+  "zero_training_guarantee": "No models were trained; all operations were structural and algorithmic validation.",
+  "architecture_check": {
+    "trainable_parameters": 2945,
+    "expected_trainable_parameters": 2945,
+    "passed": true,
+    "buffers_count": 0,
+    "buffers_passed": true,
+    "raw_payload_bytes": 11780,
+    "expected_raw_payload_bytes": 11780
+  },
+  "communication_check": {
+    "application_layer_budget_bytes": 15000,
+    "raw_tensor_bytes": 11780,
+    "raw_tensor_kb": 11.78,
+    "archive_bytes": 14925,
+    "archive_kb": 14.925,
+    "tcp_segments_per_transfer": 9,
+    "tcp_transport_header_inclusive_bytes": 12140,
+    "wsmp_hypothetical_frames": 9,
+    "wsmp_status": "HYPOTHETICAL_UNVERIFIED",
+    "passed": true
+  },
+  "partitioning_check": {
+    "iid_partition_sizes": [
+      138877,
+      138877,
+      138876
+    ],
+    "iid_expected_sizes": [
+      138877,
+      138877,
+      138876
+    ],
+    "iid_disjoint": true,
+    "dirichlet_partition_sizes": [
+      235776,
+      120203,
+      60651
+    ],
+    "dirichlet_disjoint": true,
+    "dirichlet_min_samples_met": true,
+    "passed": true
+  },
+  "aggregation_check": {
+    "equal_aggregation_keys": 8,
+    "sample_weighted_keys": 8,
+    "passed": true
+  },
+  "single_class_stability_check": {
+    "unweighted_loss": 0.8024470806121826,
+    "weighted_loss": 0.8024470806121826,
+    "focal_loss": 0.06138703599572182,
+    "all_finite": true,
+    "passed": true
+  },
+  "threshold_calibration_check": {
+    "feasible_case_flag": false,
+    "infeasible_case_flag": true,
+    "infeasibility_logic_passed": true
+  },
+  "historical_artifacts_check": {
+    "all_artifacts_intact": true,
+    "files_checked": 14,
+    "passed": true
+  },
+  "all_pre_training_checks_passed": true
+}

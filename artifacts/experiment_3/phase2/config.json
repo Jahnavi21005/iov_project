@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-03-IMPROVED-FEDERATED-LEARNING",
+  "phase": "PHASE_2_IMPLEMENTATION",
+  "timestamp_utc": "2026-10-24T09:16:25.692793+00:00",
+  "random_seed": 42,
+  "system_info": {
+    "os": "nt",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "features": [
+    "CAN_ID",
+    "DLC",
+    "DATA_0",
+    "DATA_1",
+    "DATA_2",
+    "DATA_3",
+    "DATA_4",
+    "DATA_5",
+    "DATA_6",
+    "DATA_7"
+  ],
+  "protocols": {
+    "protocol_1_full_training": {
+      "description": "Full designated training partition, evaluated at standard fixed threshold 0.50.",
+      "training_samples": 490154,
+      "scaler_fit_samples": 490154
+    },
+    "protocol_2_calibration_split": {
+      "description": "85% training subset, 15% validation calibration split. Preprocessing fit ONLY on 85% train subset.",
+      "training_subset_samples": 416630,
+      "validation_calibration_samples": 73524,
+      "scaler_fit_samples": 416630,
+      "threshold_grid_resolution": 99,
+      "grid_min": 0.01,
+      "grid_max": 0.99,
+      "tie_breaking": "max F1 -> min |theta - 0.5| -> max precision -> min theta"
+    }
+  },
+  "tested_variants": {
+    "Variant_A_Standard_FedAvg": "Control: sample-weighted FedAvg, unweighted local SGD",
+    "Variant_B_Class_Weighted_SGD": "Intervention 1: sample-weighted FedAvg, inverse-frequency class-weighted local SGD",
+    "Variant_C_Equal_Client_FedAvg": "Intervention 2: equal-client FedAvg, unweighted local SGD",
+    "Variant_D_Combined_Weighted_Equal": "Intervention 3: equal-client FedAvg + class-weighted local SGD"
+  },
+  "total_phase2_runtime_seconds": 115.99
+}

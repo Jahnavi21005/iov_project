@@ -1,0 +1,87 @@
+{
+  "protocol_id": "EXP-03-PHASE-3-NONLINEAR-FL-PROTOCOL",
+  "random_seeds": [42, 100, 2024],
+  "dataset_specifications": {
+    "total_designated_training_samples": 490154,
+    "training_subset_samples": 416630,
+    "validation_calibration_samples": 73524,
+    "chronological_stream_test_samples": 122542,
+    "zero_overlap_novel_test_samples": 23298,
+    "train_val_split_strategy": "StratifiedShuffleSplit(n_splits=1, test_size=0.15)",
+    "preprocessing": "StandardScaler fit exclusively on the 416,630 training subset",
+    "positive_class_convention": "1 = Attack, 0 = Normal"
+  },
+  "client_distributions": [
+    {
+      "name": "IID",
+      "strategy": "Uniform array split across 3 clients",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_1.0",
+      "alpha": 1.0,
+      "strategy": "Dirichlet label skew (mild heterogeneity)",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_0.5",
+      "alpha": 0.5,
+      "strategy": "Dirichlet label skew (moderate heterogeneity)",
+      "target_clients": 3
+    },
+    {
+      "name": "Dirichlet_Alpha_0.1",
+      "alpha": 0.1,
+      "strategy": "Dirichlet label skew (extreme heterogeneity)",
+      "target_clients": 3
+    }
+  ],
+  "federated_training_parameters": {
+    "num_rounds": 3,
+    "local_epochs_per_round": 1,
+    "batch_size": 256,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "aggregation_strategies_to_compare": [
+      "sample_weighted_fedavg",
+      "equal_client_fedavg"
+    ]
+  },
+  "threshold_calibration": {
+    "data_source": "15% validation calibration split ONLY (73,524 samples)",
+    "candidate_grid": {
+      "min": 0.01,
+      "max": 0.99,
+      "step": 0.01,
+      "total_points": 99
+    },
+    "optimization_target": "F1-Score",
+    "deterministic_tie_breaking": [
+      "1. Maximum F1-score",
+      "2. Minimum |theta - 0.50|",
+      "3. Maximum Precision",
+      "4. Minimum numerical threshold"
+    ],
+    "blind_test_guarantee": "Test sets (Chrono and Novel) remain strictly isolated; zero threshold tuning on test sets."
+  },
+  "required_reporting_metrics": [
+    "Accuracy",
+    "Attack Recall",
+    "Attack Precision",
+    "F1-Score",
+    "False Positive Rate (FPR)",
+    "PR-AUC (Average Precision)",
+    "ROC-AUC (Continuous)",
+    "Confusion Matrix",
+    "Inference Latency (per frame and total)",
+    "Model Parameter Count",
+    "Communication Payload Size (KB)"
+  ],
+  "control_baselines_to_include": [
+    "Centralized Random Forest (Upper Bound Reference)",
+    "Centralized SGD (Linear Baseline)",
+    "Standard Linear FedAvg (Phase 2 Control)",
+    "Combined Linear FedAvg (Phase 2 Best Linear Variant)"
+  ]
+}

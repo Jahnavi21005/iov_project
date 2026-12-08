@@ -1,0 +1,136 @@
+{
+  "audit_id": "AUDIT-EXP-03-PHASE-2-V1",
+  "target_experiment": "EXP-03-IMPROVED-FEDERATED-LEARNING",
+  "target_phase": "PHASE_2_IMPLEMENTATION",
+  "timestamp_utc": "2026-10-24T09:32:20.862248+00:00",
+  "audit_checklist": {
+    "CHECK_01_RECOMPUTE_METRICS_FROM_CM": true,
+    "CHECK_02_INVESTIGATE_DUPLICATE_IID_RESULTS": true,
+    "CHECK_03_VALIDATE_THRESHOLD_CALIBRATION_ISOLATION": true,
+    "CHECK_04_VERIFY_TRAINING_AND_AGGREGATION_LOGIC": true,
+    "CHECK_05_PROTOCOL_COMPARABILITY_AND_SCALER_ISOLATION": true,
+    "CHECK_06_RUNTIME_METHODOLOGY_AND_SCIENTIFIC_CLAIMS": true,
+    "CHECK_07_RAW_PREDICTION_ARRAYS_REPORTED": true,
+    "CHECK_08_PRESERVATION_OF_PRIOR_ARTIFACTS": true
+  },
+  "raw_predictions_artifact_status": {
+    "status": "VERIFIED_IN_MEMORY_NOT_SAVED_AS_DISK_ARRAYS",
+    "note": "Per-sample continuous prediction floating-point arrays were computed in-memory during evaluation and aggregated into metrics, ROC-AUC, parameter vectors, and confusion matrices saved in phase2_metrics.json. Discrete per-sample prediction arrays were not exported as standalone .npy files on disk."
+  },
+  "metric_recalculation_status": "EXACT_RECOMPUTATION_VERIFIED",
+  "metric_discrepancy_count": 0,
+  "duplicate_iid_investigation": {
+    "investigation_target": "Protocol 2 IID: Variant A vs C and Variant B vs D",
+    "variant_A_vs_C": {
+      "variant_A_coef_norm": 2.483633607413927,
+      "variant_C_coef_norm": 2.48331047621409,
+      "coef_norm_difference": 0.00032313119983706784,
+      "variant_A_intercept": -2.718978947664121,
+      "variant_C_intercept": -2.718864736201248,
+      "intercept_difference": 0.00011421146287293737,
+      "roc_auc_variant_A": 0.8299929209735966,
+      "roc_auc_variant_C": 0.8299927711774295,
+      "roc_auc_continuous_difference": 1.4979616702603948e-07,
+      "discrete_predictions_identical": true
+    },
+    "variant_B_vs_D": {
+      "variant_B_coef_norm": 2.7033342564969813,
+      "variant_D_coef_norm": 2.7034102499375834,
+      "coef_norm_difference": 7.599344060205127e-05,
+      "variant_B_intercept": -0.9607345258225094,
+      "variant_D_intercept": -0.9607545907625858,
+      "intercept_difference": 2.0064940076447435e-05,
+      "roc_auc_variant_B": 0.8570772736574064,
+      "roc_auc_variant_D": 0.8570772778475091,
+      "roc_auc_continuous_difference": 4.190102709245025e-09,
+      "discrete_predictions_identical": true
+    },
+    "client_sample_splits_IID": {
+      "client_0_samples": 138877,
+      "client_1_samples": 138877,
+      "client_2_samples": 138876,
+      "sample_weighted_weights": [
+        0.3333341334037395,
+        0.3333341334037395,
+        0.33333173319252096
+      ],
+      "equal_client_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "max_aggregation_weight_difference": 8.000704062038899e-07
+    },
+    "root_cause_conclusion": "MATHEMATICALLY_JUSTIFIED_EFFECT. The identical discrete confusion matrices are NOT caused by configuration reuse, template duplication, or an implementation bug. Because the Protocol 2 training set (416,630 samples) divides across 3 IID clients into sizes 138,877, 138,877, and 138,876 (a discrepancy of only 1 sample), the sample-proportional weights and equal weights differ by only 8.0e-7. The resulting model coefficients differ by only ~0.0003, which does not flip a single prediction at threshold 0.50 across 122,542 test samples. Continuous ROC-AUC confirms the models are distinct, differing at the 7th decimal place (1.5e-7).",
+    "is_mathematically_justified": true
+  },
+  "calibration_and_isolation_audit": {
+    "protocol_2_partition_sizes": {
+      "training_subset_samples": 416630,
+      "validation_subset_samples": 73524,
+      "sum_samples": 490154,
+      "expected_total_train": 490154,
+      "sum_equals_expected": true,
+      "partitions_disjoint": true,
+      "complete_training_coverage": true
+    },
+    "scaler_isolation": {
+      "scaler_fitted_exclusively_on_train_sub": true,
+      "fit_sample_count": 416630,
+      "validation_used_for_fitting": false,
+      "test_used_for_fitting": false
+    },
+    "threshold_calibration_verification": {
+      "recomputed_theta": 0.58,
+      "reported_theta": 0.58,
+      "threshold_selection_matches": true,
+      "deterministic_tie_breaking_verified": true,
+      "validation_performance_at_theta": {
+        "threshold": 0.58,
+        "accuracy": 0.9288395625918068,
+        "precision": 0.9712070874861573,
+        "recall": 0.5486638662972563,
+        "f1_score": 0.7011993146773272,
+        "false_positive_rate": 0.00291970802919708,
+        "roc_auc": 0.8266119475605069,
+        "confusion_matrix": [
+          [
+            62153,
+            182
+          ],
+          [
+            5050,
+            6139
+          ]
+        ],
+        "class_support": {
+          "0": 62335,
+          "1": 11189
+        },
+        "eval_duration_seconds": 0.004091,
+        "latency_per_sample_us": 0.056
+      },
+      "test_labels_blindness_verified": true
+    }
+  },
+  "training_and_aggregation_logic_audit": {
+    "class_weight_formula_verified": true,
+    "sample_weight_alignment_verified": true,
+    "partial_fit_sample_weight_passed": true,
+    "standard_fedavg_sample_weights_verified": true,
+    "equal_client_aggregation_verified": true,
+    "round_synchronization_verified": true,
+    "combined_variant_uses_both": true,
+    "implementation_logic_valid": true
+  },
+  "runtimes_and_scientific_claims_audit": {
+    "timing_methodology": "Timing is measured using time.perf_counter() monotonic timer. Evaluation timing specifically surrounds predict_proba() and threshold comparison; it does not include data loading or feature scaling transformation.",
+    "sample_eval_duration_seconds": 0.030654,
+    "scientific_claim_evaluation": {
+      "claim": "Linear hyperplanes are fundamentally limited on novel CAN payload bit patterns.",
+      "status": "EMPIRICALLY_SUPPORTED",
+      "evidence_summary": "Across all 16 federated linear model configurations tested in Protocol 1 and Protocol 2, attack recall on the Zero-Overlap Novel Feature Test remained bounded between 0.00% and 29.16% (the highest recall of 29.16% was accompanied by an unacceptably high 27.63% False Positive Rate). In stark contrast, Random Forest achieved 99.97% recall and 0.05% FPR on the exact same novel test partition. This empirical gap strongly supports the finding that orthogonal decision trees capture non-linear bit-field interactions that cannot be separated by a single linear hyperplane.",
+      "causal_distinction_note": "We carefully distinguish observed performance from theoretical proof: while the empirical evidence demonstrates that SGDClassifier cannot generalize to novel CAN vectors under the canonical 10-feature representation, this is an empirical property of linear models on this feature space, not a mathematical proof that all non-tree models are incapable of zero-day detection."
+    }
+  }
+}

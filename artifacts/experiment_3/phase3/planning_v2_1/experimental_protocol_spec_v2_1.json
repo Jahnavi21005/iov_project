@@ -1,0 +1,201 @@
+{
+  "specification_version": "v2.1",
+  "protocol_id": "EXP-03-PHASE-3-NONLINEAR-FL-PROTOCOL-V2-1",
+  "document_id": "SPEC-PROTO-EXP-03-PHASE-3-V2-1",
+  "random_seeds": [
+    42,
+    100,
+    2024
+  ],
+  "dataset_specifications": {
+    "total_designated_training_samples": 490154,
+    "training_subset_samples": 416630,
+    "validation_calibration_samples": 73524,
+    "chronological_stream_test_samples": 122542,
+    "zero_overlap_novel_test_samples": 23298,
+    "train_val_split_strategy": "StratifiedShuffleSplit(n_splits=1, test_size=0.15, random_state=seed)",
+    "preprocessing": "StandardScaler fit exclusively on the 416,630 training subset",
+    "positive_class_convention": "1 = Attack (T), 0 = Normal (R)"
+  },
+  "client_partitioning_specifications": {
+    "iid_partitioning_procedure": {
+      "step_1": "Extract training subset indices: indices = np.arange(416630)",
+      "step_2": "Deterministically shuffle indices using configured seed: rng = np.random.RandomState(seed); rng.shuffle(indices)",
+      "step_3": "Split into 3 equal-sized client partitions: np.array_split(indices, 3)",
+      "partition_sizes": [
+        138877,
+        138877,
+        138876
+      ],
+      "guarantee": "Disjoint, complete coverage of training subset, zero chronological bias in client assignment."
+    },
+    "dirichlet_partitioning_procedure": {
+      "strategy": "Label-distribution Dirichlet allocation for alpha in {1.0, 0.5, 0.1}",
+      "step_1": "For each class c in {0, 1}, draw q_c ~ Dir(alpha * 1_K) using RandomState(seed)",
+      "step_2": "Allocate floor(q_{c,k} * N_c) samples to client k; assign integer rounding remainder to client 0",
+      "step_3": "Verification loop: repeat draws up to 200 attempts until all clients have >= 1,000 samples",
+      "empty_and_single_class_handling": {
+        "empty_clients": "Prevented by the min_samples=1000 constraint in partitioning loop.",
+        "single_class_clients": "In PyTorch Fed-MLP, BCEWithLogitsLoss seamlessly computes local gradients on whatever samples are present; if y_c has only class 0, the positive loss term is zero, yielding well-defined finite gradients without NaN or tensor shape mismatch.",
+        "linear_baseline_handling": "SGDClassifier uses explicit classes=[0, 1] in partial_fit to maintain consistent (1, 10) weight shapes even if a class is absent."
+      }
+    },
+    "index_persistence": {
+      "policy": "Client partition index arrays are deterministically generated from fixed seeds and saved or cached in memory to ensure identical client data membership across linear and Fed-MLP baselines."
+    }
+  },
+  "federated_training_and_optimizer_lifecycle": {
+    "framework": "PyTorch 2.11.0",
+    "optimizer_type": "AdamW",
+    "hyperparameters": {
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-8,
+      "amsgrad": false
+    },
+    "local_optimizer_lifecycle_policy": {
+      "reset_policy": "FRESHLY_INITIALIZED_EACH_ROUND",
+      "rationale": "At the start of every communication round, local models receive newly aggregated global parameters Theta_global. Reusing stale first/second moment momentum buffers (m_t, v_t) from prior rounds across discontinuous parameter updates induces gradient divergence in federated optimization. Therefore, AdamW state is explicitly reset at each round start."
+    },
+    "batch_size": 256,
+    "local_epochs_per_round": 1,
+    "loss_reduction": "mean",
+    "num_communication_rounds": 3,
+    "client_fraction_sampled": 1.0,
+    "participating_clients_per_round": 3,
+    "model_initialization": "PyTorch deterministic seed initialization: Kaiming/Xavier uniform for weights, zeros for biases, ones for LayerNorm scale gamma, zeros for LayerNorm bias beta",
+    "seed_handling": "Seed set globally in torch.manual_seed(seed), np.random.seed(seed), random.seed(seed). Client worker seed: seed + cid * 100 + round * 10",
+    "stopping_policy": "Fixed communication rounds (R = 3); no early stopping against held-out test sets",
+    "parameter_aggregation_rules": {
+      "trainable_parameters_aggregated": "100% of trainable parameters (2,945 floats) aggregated via FedAvg.",
+      "non_trainable_state_handling": "None exist. LayerNorm does not maintain running mean/variance buffers (unlike BatchNorm).",
+      "strategies": [
+        {
+          "name": "sample_weighted_fedavg",
+          "formula": "Theta_global = sum((n_k / N) * Theta_k)"
+        },
+        {
+          "name": "equal_client_fedavg",
+          "formula": "Theta_global = (1 / K) * sum(Theta_k)"
+        }
+      ]
+    },
+    "per_round_telemetry": {
+      "metrics_recorded": [
+        "Round duration (seconds)",
+        "Local training loss per client",
+        "Global parameter convergence delta norm ||Theta_{r} - Theta_{r-1}||",
+        "Validation loss on 15% calibration split (learning curve tracking only)"
+      ],
+      "blind_test_guarantee": "Per-round validation tracking is strictly observational; test sets are never accessed during training."
+    }
+  },
+  "loss_functions_evaluated": [
+    {
+      "name": "Unweighted BCEWithLogitsLoss",
+      "description": "Standard empirical risk minimization"
+    },
+    {
+      "name": "Class-Weighted BCEWithLogitsLoss",
+      "pos_weight": 5.571,
+      "description": "Computed strictly from training subset: pos_weight = N_normal / N_attack"
+    },
+    {
+      "name": "Binary Focal Loss",
+      "gamma": 2.0,
+      "alpha": 0.75,
+      "description": "FL(p_t) = - alpha_t * (1 - p_t)^gamma * log(p_t) to focus on hard CAN payload bit anomalies"
+    }
+  ],
+  "matched_linear_baselines_protocol": {
+    "description": "Identical 416,630 training subset, identical 73,524 validation split, identical shuffled partitions, and identical seeds",
+    "models": [
+      "Linear SGD (Control: Sample-Weighted FedAvg, Unweighted Loss)",
+      "Linear SGD (Class-Weighted FedAvg: Sample-Weighted, Inverse Class Weights)",
+      "Linear SGD (Equal-Client FedAvg: Equal Weights, Unweighted Loss)",
+      "Linear SGD (Combined: Equal Weights + Class-Weighted Loss)"
+    ]
+  },
+  "threshold_calibration_and_evaluation_policies": {
+    "validation_data_source": "15% validation split ONLY (73,524 samples); zero access to test labels",
+    "candidate_grid": {
+      "min": 0.01,
+      "max": 0.99,
+      "step": 0.01,
+      "total_points": 99
+    },
+    "policy_1_default": {
+      "name": "Default Fixed Threshold (theta = 0.50)",
+      "description": "Baseline fixed cutoff for all models."
+    },
+    "policy_2_f1_optimal": {
+      "name": "F1-Optimal Calibration (theta*_F1)",
+      "objective": "argmax F1_val(theta) over theta in [0.01, 0.99]",
+      "tie_breaking": "1. Max F1 -> 2. Min |theta - 0.50| -> 3. Max Precision -> 4. Min numerical theta"
+    },
+    "policy_3_fpr_constrained": {
+      "name": "FPR-Constrained Calibration (theta*_FPR<=5%)",
+      "constraint": "FPR_val(theta) <= 0.05 (5.0%)",
+      "objective": "argmax F1_val(theta) over Feasible Set {theta | FPR_val(theta) <= 0.05}",
+      "infeasible_handling": "If no threshold satisfies FPR_val(theta) <= 0.05, mark constraint as INFEASIBLE (FPR_CONSTRAINT_INFEASIBLE = True); select argmin FPR_val(theta) strictly as an informational fallback and report actual validation FPR (>5%) without claiming compliance.",
+      "tie_breaking": "1. Max F1 -> 2. Min FPR -> 3. Min |theta - 0.50| -> 4. Min numerical theta"
+    },
+    "evaluation_reporting": "Report threshold 0.50, theta*_F1, and theta*_FPR<=5% separately on Chronological Stream Test (122,542) and Zero-Overlap Novel Test (23,298). Evaluate test FPR independently from validation FPR."
+  },
+  "inference_latency_benchmark_specification": {
+    "timer": "time.perf_counter() high-resolution monotonic clock",
+    "inference_context": "torch.inference_mode()",
+    "batch_size": 1,
+    "warm_up_calls": 100,
+    "timed_repetitions": 1000,
+    "cpu_thread_count_control": [
+      {
+        "name": "Single-Thread CPU Benchmark",
+        "setting": "torch.set_num_threads(1)",
+        "description": "Simulates isolated single-core deterministic execution"
+      },
+      {
+        "name": "Multi-Threaded Domain Controller Benchmark",
+        "setting": "torch.set_num_threads(8)",
+        "description": "Measures multi-threaded throughput on 8 CPU cores"
+      }
+    ],
+    "measurement_1_model_only": "Surrounds model forward pass and sigmoid activation exclusively with batch_size=1",
+    "measurement_2_preprocessing_inclusive": "Surrounds raw CAN input -> scaler.transform() -> tensor conversion -> model forward pass -> threshold decision with batch_size=1",
+    "reported_statistics": [
+      "Median latency (us/frame)",
+      "95th percentile latency (us/frame)",
+      "Mean latency (us/frame)"
+    ],
+    "automotive_ecu_disclaimer": "Desktop CPU latency (AMD64 16-core) is reported for relative algorithmic comparison and does NOT directly establish execution latency on embedded automotive ECUs (e.g., ARM Cortex-M/R or AURIX TriCore) due to differences in microarchitecture, memory bus, and cache hierarchy."
+  },
+  "acceptance_criteria_as_empirical_targets": {
+    "status": "RESEARCH_HYPOTHESIS_TARGETS (Failure to satisfy targets is explicitly recognized as a valid, informative experimental outcome)",
+    "target_1_extreme_skew_recall": {
+      "target": "Attack Recall >= 60.0% on Chronological Stream Test at alpha=0.1",
+      "evaluated_at": "theta*_FPR<=5% (or theta*_F1 if constraint infeasible)"
+    },
+    "target_2_false_alarm_control": {
+      "target": "FPR <= 5.0% on Chronological Stream Test at alpha=0.1",
+      "evaluated_at": "theta*_FPR<=5%"
+    },
+    "target_3_stream_f1": {
+      "target": "F1-Score >= 70.0% across all client distributions on Chronological Stream Test",
+      "evaluated_at": "theta*_F1"
+    },
+    "target_4_novel_vector_recall": {
+      "target": "Attack Recall > 20.0% at FPR <= 5.0% on Zero-Overlap Novel Feature Test",
+      "evaluated_at": "theta*_FPR<=5%"
+    },
+    "target_5_communication_budget": {
+      "target": "Raw model-state upload payload <= 15.0 KB per client update (Application-layer target)"
+    },
+    "target_6_inference_latency": {
+      "target": "Model-only single-frame latency <= 10.0 us/frame (Median, batch_size=1, single-thread CPU)"
+    }
+  }
+}

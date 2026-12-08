@@ -1,0 +1,29 @@
+[
+  {
+    "id": "DISCREPANCY-01",
+    "category": "Narrative Attack Distribution Claim",
+    "location": "consolidated_report.json (line 475)",
+    "claimed_statement": "At alpha=0.1, Client 0 receives 99.27% of all attack frames while Clients 1 and 2 observe 0.00% attacks.",
+    "empirical_ground_truth": "Client 0 received 74,239 attacks (99.524% of total). Client 1 received 154 attacks (0.206% of total). Client 2 received 201 attacks (0.269% of total). Neither Client 1 nor Client 2 had 0.00% attacks (though their attack counts were very low: 154 and 201).",
+    "severity": "LOW",
+    "impact_on_conclusions": "Minimal. Client 0 still contains >99.5% of all attacks, confirming extreme label skew."
+  },
+  {
+    "id": "DISCREPANCY-02",
+    "category": "Narrative Model Metric Attribution Error",
+    "location": "consolidated_report.json (line 475)",
+    "claimed_statement": "Despite this extreme label skew, FedAvg aggregates parameters effectively using sample weighting, achieving 91.95% accuracy and 57.69% attack recall on the chronological stream.",
+    "empirical_ground_truth": "FedAvg (Alpha=0.1) achieved 85.05% accuracy and 0.00% attack recall (predicting all normal). The 91.95% accuracy and 57.69% recall belongs to Centralized SGD, NOT FedAvg (Alpha=0.1). At alpha=0.1, FedAvg suffered from client weighting bias where Client 1 (80.79% of sample weight, 99.96% normal) overwhelmed Client 0's updates during aggregation, causing complete recall collapse.",
+    "severity": "HIGH",
+    "impact_on_conclusions": "Substantial narrative contradiction: the narrative claim suggested FedAvg survived extreme skew, whereas the actual data demonstrates that FedAvg collapsed to 0.00% recall under extreme skew. Correcting this narrative reinforces the core scientific conclusion that extreme non-IID label skew degrades FedAvg."
+  },
+  {
+    "id": "DISCREPANCY-03",
+    "category": "Narrative Template Carryover",
+    "location": "consolidated_report.json (line 474)",
+    "claimed_statement": "FedAvg maintains high accuracy (89.65% to 92.20%) across all alphas, but attack recall varies from 30.97% (IID) to 58.74% (Alpha=0.5).",
+    "empirical_ground_truth": "Actual measured stream test accuracies were: FedAvg (IID) = 89.48%, Alpha=1.0 = 92.90%, Alpha=0.5 = 92.96%, Alpha=0.1 = 85.05%. Actual measured stream test recalls were: FedAvg (IID) = 29.76%, Alpha=1.0 = 56.59%, Alpha=0.5 = 56.25%, Alpha=0.1 = 0.00%. The numbers in line 474 were placeholder bounds from an early draft and did not reflect the final exact metrics.",
+    "severity": "MEDIUM",
+    "impact_on_conclusions": "Numerical narrative cleanup. The actual metrics are fully documented in non_iid_metrics.json."
+  }
+]

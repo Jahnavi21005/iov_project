@@ -1,0 +1,32 @@
+{
+  "registered_models": {
+    "federated_fedavg_v1": {
+      "model_id": "federated_fedavg_v1",
+      "artifact_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\federated_model.joblib",
+      "artifact_filename": "federated_model.joblib",
+      "sha256_hash": "c474959b8c495282ffc153bfbfbc55375eea50577e85537f6439447fa2ce6ef0",
+      "submitter": "OBU_Consortium_Aggregator_Node",
+      "timestamp_utc": "2026-10-24T07:35:08.902320+00:00",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "on_chain_transaction_occurred": false,
+      "metadata": {
+        "description": "Federated Learning SGDClassifier (FedAvg) over 3 vehicular clients",
+        "training_samples": 720000,
+        "test_samples": 180000
+      }
+    },
+    "centralized_rf_v1": {
+      "model_id": "centralized_rf_v1",
+      "artifact_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\centralized_model.joblib",
+      "artifact_filename": "centralized_model.joblib",
+      "sha256_hash": "898d0a14de952887db9f7ae8f6f189064b6b1d83b6526348b8fc2ed887a60921",
+      "submitter": "Central_Server_Authority",
+      "timestamp_utc": "2026-10-24T07:35:08.922763+00:00",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "on_chain_transaction_occurred": false,
+      "metadata": {
+        "description": "Centralized RandomForestClassifier baseline"
+      }
+    }
+  }
+}

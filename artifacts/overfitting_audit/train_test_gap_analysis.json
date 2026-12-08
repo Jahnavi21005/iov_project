@@ -1,0 +1,119 @@
+{
+  "model_file": "centralized_model.joblib",
+  "train_set_metrics": {
+    "samples": 720000,
+    "class_support": {
+      "0": 629680,
+      "1": 90320
+    },
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        629680,
+        0
+      ],
+      [
+        0,
+        90320
+      ]
+    ],
+    "eval_duration_seconds": 1.2697
+  },
+  "random_split_test_metrics": {
+    "samples": 180000,
+    "class_support": {
+      "0": 157420,
+      "1": 22580
+    },
+    "accuracy": 0.9999833333333333,
+    "precision": 0.9999557110589485,
+    "recall": 0.999911426040744,
+    "f1_score": 0.999933568059523,
+    "roc_auc": 0.9999967174407426,
+    "confusion_matrix": [
+      [
+        157419,
+        1
+      ],
+      [
+        2,
+        22578
+      ]
+    ],
+    "eval_duration_seconds": 0.5515
+  },
+  "chronological_stream_test_metrics": {
+    "accuracy": 0.9999102348582527,
+    "precision": 0.9994543867306853,
+    "recall": 0.99994541186746,
+    "f1_score": 0.999699839004557,
+    "roc_auc": 0.9999982474895994,
+    "roc_auc_note": null,
+    "confusion_matrix": [
+      [
+        104213,
+        10
+      ],
+      [
+        1,
+        18318
+      ]
+    ],
+    "class_support": {
+      "0": 104223,
+      "1": 18319
+    },
+    "eval_duration_seconds": 0.1384
+  },
+  "zero_overlap_novel_test_metrics": {
+    "accuracy": 0.9995278564683664,
+    "precision": 0.9971206449755254,
+    "recall": 0.9997113163972287,
+    "f1_score": 0.9984143001297391,
+    "roc_auc": 0.9999512990150815,
+    "roc_auc_note": null,
+    "confusion_matrix": [
+      [
+        19824,
+        10
+      ],
+      [
+        1,
+        3463
+      ]
+    ],
+    "class_support": {
+      "0": 19834,
+      "1": 3464
+    },
+    "eval_duration_seconds": 0.0519
+  },
+  "train_test_gaps": {
+    "versus_random_split_test": {
+      "delta_accuracy": 1.666666666666483e-05,
+      "delta_precision": 4.4288941051462416e-05,
+      "delta_recall": 8.857395925598865e-05,
+      "delta_f1": 6.6431940476952e-05,
+      "delta_roc_auc": 3.2825592574114992e-06
+    },
+    "versus_chronological_stream_test": {
+      "delta_accuracy": 8.976514174729999e-05,
+      "delta_precision": 0.000545613269314682,
+      "delta_recall": 5.4588132540001055e-05,
+      "delta_f1": 0.0003001609954430551,
+      "delta_roc_auc": 1.7525104005766678e-06
+    },
+    "versus_zero_overlap_novel_test": {
+      "delta_accuracy": 0.00047214353163360645,
+      "delta_precision": 0.0028793550244745614,
+      "delta_recall": 0.00028868360277134464,
+      "delta_f1": 0.0015856998702609149,
+      "delta_roc_auc": 4.870098491849273e-05
+    }
+  },
+  "interpretation": "The training set performance is exactly 100.00% across all metrics. On the random-split test set, the generalization gap is essentially zero (delta_F1 = 0.000066), largely facilitated by 89.34% exact feature overlap between splits. When evaluated on strictly zero-overlap novel feature vectors, the F1 gap widens slightly to delta_F1 = 0.001586, demonstrating that Random Forest generalizes exceptionally well on unseen patterns within the same vehicle session."
+}

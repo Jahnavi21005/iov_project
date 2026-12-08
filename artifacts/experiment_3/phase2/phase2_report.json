@@ -1,0 +1,3002 @@
+{
+  "title": "Experiment 3 - Phase 2 Consolidated Report",
+  "timestamp_utc": "2026-10-24T09:16:25.692793+00:00",
+  "runtime_seconds": 115.99,
+  "metrics": {
+    "protocol_1_full_training": {
+      "Variant_A_Standard_FedAvg": {
+        "IID": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "IID",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.8012,
+          "final_coef_norm": 9.543833977135709,
+          "final_intercept": -25.79784367651141,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8948442166767312,
+            "precision": 0.9967087218869994,
+            "recall": 0.29755991047546265,
+            "f1_score": 0.45829830166470487,
+            "false_positive_rate": 0.00017270660027057368,
+            "roc_auc": 0.7096603847124764,
+            "confusion_matrix": [
+              [
+                104205,
+                18
+              ],
+              [
+                12868,
+                5451
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.030654,
+            "latency_per_sample_us": 0.25
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8550090136492403,
+            "precision": 0.8524590163934426,
+            "recall": 0.03002309468822171,
+            "f1_score": 0.05800334634690463,
+            "false_positive_rate": 0.000907532519915297,
+            "roc_auc": 0.777322358718239,
+            "confusion_matrix": [
+              [
+                19816,
+                18
+              ],
+              [
+                3360,
+                104
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.007318,
+            "latency_per_sample_us": 0.314
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 1.0309,
+          "final_coef_norm": 1.7872950988479839,
+          "final_intercept": -6.642278788086986,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.8282735961853919,
+            "confusion_matrix": [
+              [
+                104223,
+                0
+              ],
+              [
+                18319,
+                0
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.032612,
+            "latency_per_sample_us": 0.266
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.5020968641339748,
+            "confusion_matrix": [
+              [
+                19834,
+                0
+              ],
+              [
+                3464,
+                0
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.00849,
+            "latency_per_sample_us": 0.364
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.7953,
+          "final_coef_norm": 3.0573198941905675,
+          "final_intercept": -3.8947050371935683,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.9296241288701017,
+            "precision": 0.9441949967928159,
+            "recall": 0.5624761176920138,
+            "f1_score": 0.7049808429118773,
+            "false_positive_rate": 0.005843239975821076,
+            "roc_auc": 0.8350727279272118,
+            "confusion_matrix": [
+              [
+                103614,
+                609
+              ],
+              [
+                8015,
+                10304
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.038521,
+            "latency_per_sample_us": 0.314
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8379689243711906,
+            "precision": 0.2895805142083897,
+            "recall": 0.0617782909930716,
+            "f1_score": 0.10183202474423031,
+            "false_positive_rate": 0.026469698497529493,
+            "roc_auc": 0.4555465676896532,
+            "confusion_matrix": [
+              [
+                19309,
+                525
+              ],
+              [
+                3250,
+                214
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.008987,
+            "latency_per_sample_us": 0.386
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.9397,
+          "final_coef_norm": 3.079280701632245,
+          "final_intercept": -3.6878007458335285,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.9290039333453021,
+            "precision": 0.9327035537561853,
+            "recall": 0.5659151700420328,
+            "f1_score": 0.7044234558673643,
+            "false_positive_rate": 0.00717691872235495,
+            "roc_auc": 0.8327725925948076,
+            "confusion_matrix": [
+              [
+                103475,
+                748
+              ],
+              [
+                7952,
+                10367
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.03953,
+            "latency_per_sample_us": 0.323
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8349214524851919,
+            "precision": 0.29594017094017094,
+            "recall": 0.07996535796766743,
+            "f1_score": 0.12590909090909091,
+            "false_positive_rate": 0.03322577392356559,
+            "roc_auc": 0.4798913982591304,
+            "confusion_matrix": [
+              [
+                19175,
+                659
+              ],
+              [
+                3187,
+                277
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.007661,
+            "latency_per_sample_us": 0.329
+          }
+        }
+      },
+      "Variant_B_Class_Weighted_SGD": {
+        "IID": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "IID",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 1.1918,
+          "final_coef_norm": 10.067531488616225,
+          "final_intercept": -26.04094546411541,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8951461539716995,
+            "precision": 0.9851010996807379,
+            "recall": 0.30318248812708115,
+            "f1_score": 0.46366406478273575,
+            "false_positive_rate": 0.0008059641345960105,
+            "roc_auc": 0.7048279467493294,
+            "confusion_matrix": [
+              [
+                104139,
+                84
+              ],
+              [
+                12765,
+                5554
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.020674,
+            "latency_per_sample_us": 0.169
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8565971328010988,
+            "precision": 0.711340206185567,
+            "recall": 0.05975750577367205,
+            "f1_score": 0.11025299600532623,
+            "false_positive_rate": 0.004235151759604719,
+            "roc_auc": 0.8007620001206318,
+            "confusion_matrix": [
+              [
+                19750,
+                84
+              ],
+              [
+                3257,
+                207
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.008116,
+            "latency_per_sample_us": 0.348
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 1.4615,
+          "final_coef_norm": 2.5006277523289513,
+          "final_intercept": -5.226986679780547,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.850549199458145,
+            "precision": 0.5925925925925926,
+            "recall": 0.0008734101206397729,
+            "f1_score": 0.0017442494276681565,
+            "false_positive_rate": 0.0001055429223875728,
+            "roc_auc": 0.8354633795701671,
+            "confusion_matrix": [
+              [
+                104212,
+                11
+              ],
+              [
+                18303,
+                16
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.044486,
+            "latency_per_sample_us": 0.363
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8515323203708473,
+            "precision": 0.5925925925925926,
+            "recall": 0.004618937644341801,
+            "f1_score": 0.00916642795760527,
+            "false_positive_rate": 0.0005546032066149037,
+            "roc_auc": 0.4293520894323578,
+            "confusion_matrix": [
+              [
+                19823,
+                11
+              ],
+              [
+                3448,
+                16
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.007219,
+            "latency_per_sample_us": 0.31
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 0.7645,
+          "final_coef_norm": 3.345937031152217,
+          "final_intercept": -2.288212862818127,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8147981916404171,
+            "precision": 0.41750245079556597,
+            "recall": 0.6044543916152628,
+            "f1_score": 0.49387837024152004,
+            "false_positive_rate": 0.14823023708778293,
+            "roc_auc": 0.8586375185826663,
+            "confusion_matrix": [
+              [
+                88774,
+                15449
+              ],
+              [
+                7246,
+                11073
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.019524,
+            "latency_per_sample_us": 0.159
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.6043007983517898,
+            "precision": 0.12731511462245823,
+            "recall": 0.28377598152424943,
+            "f1_score": 0.17577112203844433,
+            "false_positive_rate": 0.33971967328829283,
+            "roc_auc": 0.5139576644346692,
+            "confusion_matrix": [
+              [
+                13096,
+                6738
+              ],
+              [
+                2481,
+                983
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.009713,
+            "latency_per_sample_us": 0.417
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 1.5397,
+          "final_coef_norm": 3.036107586781887,
+          "final_intercept": -1.74121529996128,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8067438102854532,
+            "precision": 0.4048134606510241,
+            "recall": 0.6225230634859982,
+            "f1_score": 0.4906001290600129,
+            "false_positive_rate": 0.16087619815203938,
+            "roc_auc": 0.8478430302852806,
+            "confusion_matrix": [
+              [
+                87456,
+                16767
+              ],
+              [
+                6915,
+                11404
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.038674,
+            "latency_per_sample_us": 0.316
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.5915100008584427,
+            "precision": 0.1513650501094344,
+            "recall": 0.37933025404157045,
+            "f1_score": 0.2163853437628654,
+            "false_positive_rate": 0.3714328930119996,
+            "roc_auc": 0.5532686016803208,
+            "confusion_matrix": [
+              [
+                12467,
+                7367
+              ],
+              [
+                2150,
+                1314
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.006014,
+            "latency_per_sample_us": 0.258
+          }
+        }
+      },
+      "Variant_C_Equal_Client_FedAvg": {
+        "IID": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "IID",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 0.9977,
+          "final_coef_norm": 9.629718255636625,
+          "final_intercept": -25.98122884147598,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8948931794813207,
+            "precision": 0.9967123287671232,
+            "recall": 0.29788743927070255,
+            "f1_score": 0.45868706396570563,
+            "false_positive_rate": 0.00017270660027057368,
+            "roc_auc": 0.7100032906603913,
+            "confusion_matrix": [
+              [
+                104205,
+                18
+              ],
+              [
+                12862,
+                5457
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.039068,
+            "latency_per_sample_us": 0.319
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8552665464846768,
+            "precision": 0.859375,
+            "recall": 0.03175519630484989,
+            "f1_score": 0.061247216035634745,
+            "false_positive_rate": 0.000907532519915297,
+            "roc_auc": 0.7801529833879863,
+            "confusion_matrix": [
+              [
+                19816,
+                18
+              ],
+              [
+                3354,
+                110
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.007719,
+            "latency_per_sample_us": 0.331
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 1.0551,
+          "final_coef_norm": 13.530531391060377,
+          "final_intercept": -20.05769170304281,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8505083971209871,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.8276970145022127,
+            "confusion_matrix": [
+              [
+                104223,
+                0
+              ],
+              [
+                18319,
+                0
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.03748,
+            "latency_per_sample_us": 0.306
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8513177096746501,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1_score": 0.0,
+            "false_positive_rate": 0.0,
+            "roc_auc": 0.20505185825259586,
+            "confusion_matrix": [
+              [
+                19834,
+                0
+              ],
+              [
+                3464,
+                0
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.003943,
+            "latency_per_sample_us": 0.169
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 1.207,
+          "final_coef_norm": 4.576609509174382,
+          "final_intercept": -5.1901662779881175,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8844804230386316,
+            "precision": 0.8700444444444444,
+            "recall": 0.26715432065069056,
+            "f1_score": 0.4087871700634815,
+            "false_positive_rate": 0.00701380693321052,
+            "roc_auc": 0.8302230602622903,
+            "confusion_matrix": [
+              [
+                103492,
+                731
+              ],
+              [
+                13425,
+                4894
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.043254,
+            "latency_per_sample_us": 0.353
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8324319684093056,
+            "precision": 0.20350404312668463,
+            "recall": 0.043591224018475754,
+            "f1_score": 0.07180218735140276,
+            "false_positive_rate": 0.029797317737218918,
+            "roc_auc": 0.40894636219653147,
+            "confusion_matrix": [
+              [
+                19243,
+                591
+              ],
+              [
+                3313,
+                151
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.01032,
+            "latency_per_sample_us": 0.443
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 1.0668,
+          "final_coef_norm": 3.1990555220253216,
+          "final_intercept": -4.202291091561955,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.9304156942109644,
+            "precision": 0.9523281596452328,
+            "recall": 0.5626944702221737,
+            "f1_score": 0.7074082970181519,
+            "false_positive_rate": 0.004950922541089779,
+            "roc_auc": 0.8317500766266317,
+            "confusion_matrix": [
+              [
+                103707,
+                516
+              ],
+              [
+                8011,
+                10308
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.038918,
+            "latency_per_sample_us": 0.318
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8393853549660915,
+            "precision": 0.30532212885154064,
+            "recall": 0.06293302540415704,
+            "f1_score": 0.10435615126854955,
+            "false_positive_rate": 0.025007562770999293,
+            "roc_auc": 0.47341661250271005,
+            "confusion_matrix": [
+              [
+                19338,
+                496
+              ],
+              [
+                3246,
+                218
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.008426,
+            "latency_per_sample_us": 0.362
+          }
+        }
+      },
+      "Variant_D_Combined_Weighted_Equal": {
+        "IID": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "IID",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 1.1427,
+          "final_coef_norm": 10.216743596004713,
+          "final_intercept": -26.299307349036003,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8953746470597835,
+            "precision": 0.9848324514991181,
+            "recall": 0.30482013210328074,
+            "f1_score": 0.4655467089082496,
+            "false_positive_rate": 0.0008251537568482964,
+            "roc_auc": 0.705371713644219,
+            "confusion_matrix": [
+              [
+                104137,
+                86
+              ],
+              [
+                12735,
+                5584
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.043322,
+            "latency_per_sample_us": 0.354
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8577989526998026,
+            "precision": 0.7337461300309598,
+            "recall": 0.06841801385681294,
+            "f1_score": 0.125165038288883,
+            "false_positive_rate": 0.004335988706261974,
+            "roc_auc": 0.8062652987463382,
+            "confusion_matrix": [
+              [
+                19748,
+                86
+              ],
+              [
+                3227,
+                237
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.003516,
+            "latency_per_sample_us": 0.151
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 1.6657,
+          "final_coef_norm": 19.20768844867389,
+          "final_intercept": -8.988839839523624,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.8096978994956832,
+            "precision": 0.43192398791211783,
+            "recall": 0.8660407227468748,
+            "f1_score": 0.5763851044504995,
+            "false_positive_rate": 0.20020532895809945,
+            "roc_auc": 0.8078263769740157,
+            "confusion_matrix": [
+              [
+                83357,
+                20866
+              ],
+              [
+                2454,
+                15865
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.047602,
+            "latency_per_sample_us": 0.388
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.6594128251352047,
+            "precision": 0.15560006162378678,
+            "recall": 0.29157043879907624,
+            "f1_score": 0.20291310899045706,
+            "false_positive_rate": 0.27634365231420793,
+            "roc_auc": 0.4674063345863042,
+            "confusion_matrix": [
+              [
+                14353,
+                5481
+              ],
+              [
+                2454,
+                1010
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.008711,
+            "latency_per_sample_us": 0.374
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 1.5041,
+          "final_coef_norm": 6.722207976101462,
+          "final_intercept": -3.2405949051070486,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.9014052324917171,
+            "precision": 0.6235294117647059,
+            "recall": 0.8592717943119166,
+            "f1_score": 0.7226609126801946,
+            "false_positive_rate": 0.0911890849428629,
+            "roc_auc": 0.8716722666942337,
+            "confusion_matrix": [
+              [
+                94719,
+                9504
+              ],
+              [
+                2578,
+                15741
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.038796,
+            "latency_per_sample_us": 0.317
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.6688986179071165,
+            "precision": 0.14712720026569245,
+            "recall": 0.2557736720554272,
+            "f1_score": 0.18680160236137466,
+            "false_positive_rate": 0.2589492790158314,
+            "roc_auc": 0.44250126803042616,
+            "confusion_matrix": [
+              [
+                14698,
+                5136
+              ],
+              [
+                2578,
+                886
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.004443,
+            "latency_per_sample_us": 0.191
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 1.4059,
+          "final_coef_norm": 3.219904115526089,
+          "final_intercept": -2.2982705635202723,
+          "chronological_stream_test": {
+            "threshold": 0.5,
+            "accuracy": 0.840805601344845,
+            "precision": 0.4743672659854266,
+            "recall": 0.6005786342049239,
+            "f1_score": 0.5300635960686066,
+            "false_positive_rate": 0.11697034243880909,
+            "roc_auc": 0.8562417991541615,
+            "confusion_matrix": [
+              [
+                92032,
+                12191
+              ],
+              [
+                7317,
+                11002
+              ]
+            ],
+            "class_support": {
+              "0": 104223,
+              "1": 18319
+            },
+            "eval_duration_seconds": 0.034945,
+            "latency_per_sample_us": 0.285
+          },
+          "zero_overlap_novel_test": {
+            "threshold": 0.5,
+            "accuracy": 0.6528457378315735,
+            "precision": 0.141439205955335,
+            "recall": 0.2632794457274827,
+            "f1_score": 0.18401937046004843,
+            "false_positive_rate": 0.27911666834728244,
+            "roc_auc": 0.5054980151655973,
+            "confusion_matrix": [
+              [
+                14298,
+                5536
+              ],
+              [
+                2552,
+                912
+              ]
+            ],
+            "class_support": {
+              "0": 19834,
+              "1": 3464
+            },
+            "eval_duration_seconds": 0.004445,
+            "latency_per_sample_us": 0.191
+          }
+        }
+      }
+    },
+    "protocol_2_calibration_split": {
+      "Variant_A_Standard_FedAvg": {
+        "IID": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "IID",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.7944,
+          "final_coef_norm": 2.483633607413927,
+          "final_intercept": -2.718978947664121,
+          "calibration_details": {
+            "best_threshold": 0.58,
+            "validation_f1_at_best_threshold": 0.7011993146773272,
+            "validation_precision_at_best_threshold": 0.9712070874861573,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914313,
+              "false_positive_rate": 0.009076691325331262,
+              "roc_auc": 0.8299929209735966,
+              "confusion_matrix": [
+                [
+                  103277,
+                  946
+                ],
+                [
+                  7918,
+                  10401
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.034997,
+              "latency_per_sample_us": 0.286
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.13489481674257212,
+              "false_positive_rate": 0.042149843702732684,
+              "roc_auc": 0.4781949418045063,
+              "confusion_matrix": [
+                [
+                  18998,
+                  836
+                ],
+                [
+                  3153,
+                  311
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.007871,
+              "latency_per_sample_us": 0.338
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.58,
+            "chronological_stream_test": {
+              "threshold": 0.58,
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358,
+              "roc_auc": 0.8299929209735966,
+              "confusion_matrix": [
+                [
+                  103647,
+                  576
+                ],
+                [
+                  7991,
+                  10328
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.03938,
+              "latency_per_sample_us": 0.321
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.58,
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805693,
+              "false_positive_rate": 0.02767974185741656,
+              "roc_auc": 0.4781949418045063,
+              "confusion_matrix": [
+                [
+                  19285,
+                  549
+                ],
+                [
+                  3226,
+                  238
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003442,
+              "latency_per_sample_us": 0.148
+            }
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.6153,
+          "final_coef_norm": 1.4162291161025802,
+          "final_intercept": -12.193772142798533,
+          "calibration_details": {
+            "best_threshold": 0.5,
+            "validation_f1_at_best_threshold": 0.0,
+            "validation_precision_at_best_threshold": 0.0,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8531602243575128,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18319,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018797,
+              "latency_per_sample_us": 0.153
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4235076946973972,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3464,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003507,
+              "latency_per_sample_us": 0.151
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.5,
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8531602243575128,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18319,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.019458,
+              "latency_per_sample_us": 0.159
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4235076946973972,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3464,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003504,
+              "latency_per_sample_us": 0.15
+            }
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.7331,
+          "final_coef_norm": 2.6909716145338893,
+          "final_intercept": -4.715392057670612,
+          "calibration_details": {
+            "best_threshold": 0.2,
+            "validation_f1_at_best_threshold": 0.6989545069228595,
+            "validation_precision_at_best_threshold": 0.95050722410083,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8511530740480815,
+              "precision": 0.898989898989899,
+              "recall": 0.0048583437960587365,
+              "f1_score": 0.0096644586817244,
+              "false_positive_rate": 9.594811126142982e-05,
+              "roc_auc": 0.8297768310988253,
+              "confusion_matrix": [
+                [
+                  104213,
+                  10
+                ],
+                [
+                  18230,
+                  89
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.03661,
+              "latency_per_sample_us": 0.299
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8547085586745643,
+              "precision": 0.898989898989899,
+              "recall": 0.02569284064665127,
+              "f1_score": 0.04995790064552343,
+              "false_positive_rate": 0.0005041847332862761,
+              "roc_auc": 0.5298281451986826,
+              "confusion_matrix": [
+                [
+                  19824,
+                  10
+                ],
+                [
+                  3375,
+                  89
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003638,
+              "latency_per_sample_us": 0.156
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.2,
+            "chronological_stream_test": {
+              "threshold": 0.2,
+              "accuracy": 0.9290202542801652,
+              "precision": 0.9291640645909537,
+              "recall": 0.5685354004039522,
+              "f1_score": 0.7054321322134923,
+              "false_positive_rate": 0.007618280034157527,
+              "roc_auc": 0.8297768310988253,
+              "confusion_matrix": [
+                [
+                  103429,
+                  794
+                ],
+                [
+                  7904,
+                  10415
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.042399,
+              "latency_per_sample_us": 0.346
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.2,
+              "accuracy": 0.8343634646750794,
+              "precision": 0.31100478468899523,
+              "recall": 0.09382217090069284,
+              "f1_score": 0.14415613218008427,
+              "false_positive_rate": 0.036301300796611875,
+              "roc_auc": 0.5298281451986826,
+              "confusion_matrix": [
+                [
+                  19114,
+                  720
+                ],
+                [
+                  3139,
+                  325
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003373,
+              "latency_per_sample_us": 0.145
+            }
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_A_Standard_FedAvg",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": false,
+          "training_time_seconds": 0.6454,
+          "final_coef_norm": 2.7109815524559,
+          "final_intercept": -3.226459270759842,
+          "calibration_details": {
+            "best_threshold": 0.48,
+            "validation_f1_at_best_threshold": 0.7143019554342883,
+            "validation_precision_at_best_threshold": 0.9812587849445572,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.896786407925446,
+              "precision": 0.988121879841625,
+              "recall": 0.3133358807795185,
+              "f1_score": 0.47579575596816975,
+              "false_positive_rate": 0.0006620419677038658,
+              "roc_auc": 0.8573358935970423,
+              "confusion_matrix": [
+                [
+                  104154,
+                  69
+                ],
+                [
+                  12579,
+                  5740
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.019027,
+              "latency_per_sample_us": 0.155
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8654820156236587,
+              "precision": 0.8618421052631579,
+              "recall": 0.11345265588914549,
+              "f1_score": 0.20051020408163264,
+              "false_positive_rate": 0.003176363819703539,
+              "roc_auc": 0.5037616634929033,
+              "confusion_matrix": [
+                [
+                  19771,
+                  63
+                ],
+                [
+                  3071,
+                  393
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003559,
+              "latency_per_sample_us": 0.153
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.48,
+            "chronological_stream_test": {
+              "threshold": 0.48,
+              "accuracy": 0.9321212319041635,
+              "precision": 0.9539718565592374,
+              "recall": 0.5736120967301709,
+              "f1_score": 0.7164382627667553,
+              "false_positive_rate": 0.004864569240954492,
+              "roc_auc": 0.8573358935970423,
+              "confusion_matrix": [
+                [
+                  103716,
+                  507
+                ],
+                [
+                  7811,
+                  10508
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018914,
+              "latency_per_sample_us": 0.154
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.48,
+              "accuracy": 0.8486994591810456,
+              "precision": 0.4659977703455964,
+              "recall": 0.12066974595842957,
+              "f1_score": 0.19169915157074066,
+              "false_positive_rate": 0.024150448724412625,
+              "roc_auc": 0.5037616634929033,
+              "confusion_matrix": [
+                [
+                  19355,
+                  479
+                ],
+                [
+                  3046,
+                  418
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003537,
+              "latency_per_sample_us": 0.152
+            }
+          }
+        }
+      },
+      "Variant_B_Class_Weighted_SGD": {
+        "IID": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "IID",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 0.7381,
+          "final_coef_norm": 2.7033342564969813,
+          "final_intercept": -0.9607345258225094,
+          "calibration_details": {
+            "best_threshold": 0.61,
+            "validation_f1_at_best_threshold": 0.6630346912235071,
+            "validation_precision_at_best_threshold": 0.5464025026068822,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602547,
+              "false_positive_rate": 0.2102606910182973,
+              "roc_auc": 0.8570772736574064,
+              "confusion_matrix": [
+                [
+                  82309,
+                  21914
+                ],
+                [
+                  2334,
+                  15985
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.020426,
+              "latency_per_sample_us": 0.167
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318462,
+              "false_positive_rate": 0.3617525461329031,
+              "roc_auc": 0.4587169930748538,
+              "confusion_matrix": [
+                [
+                  12659,
+                  7175
+                ],
+                [
+                  2334,
+                  1130
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003664,
+              "latency_per_sample_us": 0.157
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.61,
+            "chronological_stream_test": {
+              "threshold": 0.61,
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631457,
+              "false_positive_rate": 0.13032631952640011,
+              "roc_auc": 0.8570772736574064,
+              "confusion_matrix": [
+                [
+                  90640,
+                  13583
+                ],
+                [
+                  2582,
+                  15737
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018912,
+              "latency_per_sample_us": 0.154
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.61,
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.1777867365450514,
+              "false_positive_rate": 0.28113340728042757,
+              "roc_auc": 0.4587169930748538,
+              "confusion_matrix": [
+                [
+                  14258,
+                  5576
+                ],
+                [
+                  2582,
+                  882
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003611,
+              "latency_per_sample_us": 0.155
+            }
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 0.8401,
+          "final_coef_norm": 1.692576105034991,
+          "final_intercept": -9.58957650832596,
+          "calibration_details": {
+            "best_threshold": 0.5,
+            "validation_f1_at_best_threshold": 0.0,
+            "validation_precision_at_best_threshold": 0.0,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8593876941203356,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18319,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.019657,
+              "latency_per_sample_us": 0.16
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.5365674387252533,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3464,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003613,
+              "latency_per_sample_us": 0.155
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.5,
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8505083971209871,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8593876941203356,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18319,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018698,
+              "latency_per_sample_us": 0.153
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8513177096746501,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1_score": 0.0,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.5365674387252533,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3464,
+                  0
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.002173,
+              "latency_per_sample_us": 0.093
+            }
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 0.8235,
+          "final_coef_norm": 2.711702284188783,
+          "final_intercept": -3.0102311722838766,
+          "calibration_details": {
+            "best_threshold": 0.51,
+            "validation_f1_at_best_threshold": 0.685428809325562,
+            "validation_precision_at_best_threshold": 0.9044828596542631,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.9227856571624423,
+              "precision": 0.8706167880157335,
+              "recall": 0.5678803428134723,
+              "f1_score": 0.6873926258755121,
+              "false_positive_rate": 0.01483357800101705,
+              "roc_auc": 0.8322345698067808,
+              "confusion_matrix": [
+                [
+                  102677,
+                  1546
+                ],
+                [
+                  7916,
+                  10403
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.032631,
+              "latency_per_sample_us": 0.266
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8102412224225255,
+              "precision": 0.19772583701831964,
+              "recall": 0.09035796766743649,
+              "f1_score": 0.12403407965127798,
+              "false_positive_rate": 0.06403146112735707,
+              "roc_auc": 0.48056108774421225,
+              "confusion_matrix": [
+                [
+                  18564,
+                  1270
+                ],
+                [
+                  3151,
+                  313
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.008436,
+              "latency_per_sample_us": 0.362
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.51,
+            "chronological_stream_test": {
+              "threshold": 0.51,
+              "accuracy": 0.9238791597982733,
+              "precision": 0.881394756935607,
+              "recall": 0.5671161089579125,
+              "f1_score": 0.6901614296153591,
+              "false_positive_rate": 0.013413545954347888,
+              "roc_auc": 0.8322345698067808,
+              "confusion_matrix": [
+                [
+                  102825,
+                  1398
+                ],
+                [
+                  7930,
+                  10389
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.033539,
+              "latency_per_sample_us": 0.274
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.51,
+              "accuracy": 0.8136749935616792,
+              "precision": 0.20271186440677966,
+              "recall": 0.08631639722863742,
+              "f1_score": 0.12107714112168455,
+              "false_positive_rate": 0.05929212463446607,
+              "roc_auc": 0.48056108774421225,
+              "confusion_matrix": [
+                [
+                  18658,
+                  1176
+                ],
+                [
+                  3165,
+                  299
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.008505,
+              "latency_per_sample_us": 0.365
+            }
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_B_Class_Weighted_SGD",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "sample_weighted",
+          "use_class_weights": true,
+          "training_time_seconds": 1.3155,
+          "final_coef_norm": 2.804885903793421,
+          "final_intercept": -1.418944447774424,
+          "calibration_details": {
+            "best_threshold": 0.81,
+            "validation_f1_at_best_threshold": 0.5933120454142274,
+            "validation_precision_at_best_threshold": 0.5888722598820318,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.7932953599582184,
+              "precision": 0.38530999509242597,
+              "recall": 0.6428844369234129,
+              "f1_score": 0.48183454709107276,
+              "false_positive_rate": 0.18026731143797434,
+              "roc_auc": 0.8371232593731885,
+              "confusion_matrix": [
+                [
+                  85435,
+                  18788
+                ],
+                [
+                  6542,
+                  11777
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.020843,
+              "latency_per_sample_us": 0.17
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.6080350244656194,
+              "precision": 0.18657376686573768,
+              "recall": 0.48700923787528866,
+              "f1_score": 0.2697905005597313,
+              "false_positive_rate": 0.3708278713320561,
+              "roc_auc": 0.5809022770053802,
+              "confusion_matrix": [
+                [
+                  12479,
+                  7355
+                ],
+                [
+                  1777,
+                  1687
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003667,
+              "latency_per_sample_us": 0.157
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.81,
+            "chronological_stream_test": {
+              "threshold": 0.81,
+              "accuracy": 0.8730884105041536,
+              "precision": 0.5714211966341438,
+              "recall": 0.6042360390851029,
+              "f1_score": 0.5873706553462457,
+              "false_positive_rate": 0.07965612196923903,
+              "roc_auc": 0.8371232593731885,
+              "confusion_matrix": [
+                [
+                  95921,
+                  8302
+                ],
+                [
+                  7250,
+                  11069
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.020623,
+              "latency_per_sample_us": 0.168
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.81,
+              "accuracy": 0.7601081637908833,
+              "precision": 0.23977467548371295,
+              "recall": 0.282621247113164,
+              "f1_score": 0.25944083741884194,
+              "false_positive_rate": 0.1564989412120601,
+              "roc_auc": 0.5809022770053802,
+              "confusion_matrix": [
+                [
+                  16730,
+                  3104
+                ],
+                [
+                  2485,
+                  979
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.008477,
+              "latency_per_sample_us": 0.364
+            }
+          }
+        }
+      },
+      "Variant_C_Equal_Client_FedAvg": {
+        "IID": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "IID",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 0.7513,
+          "final_coef_norm": 2.48331047621409,
+          "final_intercept": -2.718864736201248,
+          "calibration_details": {
+            "best_threshold": 0.58,
+            "validation_f1_at_best_threshold": 0.7011993146773272,
+            "validation_precision_at_best_threshold": 0.9712070874861573,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.9276656166865238,
+              "precision": 0.9166299462412972,
+              "recall": 0.5677711665483923,
+              "f1_score": 0.7012067686914313,
+              "false_positive_rate": 0.009076691325331262,
+              "roc_auc": 0.8299927711774295,
+              "confusion_matrix": [
+                [
+                  103277,
+                  946
+                ],
+                [
+                  7918,
+                  10401
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.033721,
+              "latency_per_sample_us": 0.275
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8287835865739549,
+              "precision": 0.27114210985178727,
+              "recall": 0.08978060046189376,
+              "f1_score": 0.13489481674257212,
+              "false_positive_rate": 0.042149843702732684,
+              "roc_auc": 0.4781876497562564,
+              "confusion_matrix": [
+                [
+                  18998,
+                  836
+                ],
+                [
+                  3153,
+                  311
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.008008,
+              "latency_per_sample_us": 0.344
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.58,
+            "chronological_stream_test": {
+              "threshold": 0.58,
+              "accuracy": 0.9300892755137015,
+              "precision": 0.9471753484959647,
+              "recall": 0.5637862328729735,
+              "f1_score": 0.706840502344044,
+              "false_positive_rate": 0.005526611208658358,
+              "roc_auc": 0.8299927711774295,
+              "confusion_matrix": [
+                [
+                  103647,
+                  576
+                ],
+                [
+                  7991,
+                  10328
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.028171,
+              "latency_per_sample_us": 0.23
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.58,
+              "accuracy": 0.8379689243711906,
+              "precision": 0.30241423125794153,
+              "recall": 0.0687066974595843,
+              "f1_score": 0.11197365325805693,
+              "false_positive_rate": 0.02767974185741656,
+              "roc_auc": 0.4781876497562564,
+              "confusion_matrix": [
+                [
+                  19285,
+                  549
+                ],
+                [
+                  3226,
+                  238
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.007552,
+              "latency_per_sample_us": 0.324
+            }
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 0.699,
+          "final_coef_norm": 4.62156319043535,
+          "final_intercept": -9.325334344720801,
+          "calibration_details": {
+            "best_threshold": 0.01,
+            "validation_f1_at_best_threshold": 0.6944491887275832,
+            "validation_precision_at_best_threshold": 0.956555834378921,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8505573599255766,
+              "precision": 1.0,
+              "recall": 0.0003275287952399148,
+              "f1_score": 0.0006548431105047749,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8498229155543745,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18313,
+                  6
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.04942,
+              "latency_per_sample_us": 0.403
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8515752425100866,
+              "precision": 1.0,
+              "recall": 0.0017321016166281756,
+              "f1_score": 0.00345821325648415,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.3794759349017166,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3458,
+                  6
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.005191,
+              "latency_per_sample_us": 0.223
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.01,
+            "chronological_stream_test": {
+              "threshold": 0.01,
+              "accuracy": 0.9287672797897863,
+              "precision": 0.9361469892668728,
+              "recall": 0.5618210601015339,
+              "f1_score": 0.7022140347286187,
+              "false_positive_rate": 0.006735557410552373,
+              "roc_auc": 0.8498229155543745,
+              "confusion_matrix": [
+                [
+                  103521,
+                  702
+                ],
+                [
+                  8027,
+                  10292
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018147,
+              "latency_per_sample_us": 0.148
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.01,
+              "accuracy": 0.8353506738775861,
+              "precision": 0.2603092783505155,
+              "recall": 0.05831408775981524,
+              "f1_score": 0.09528301886792453,
+              "false_positive_rate": 0.028940203690632247,
+              "roc_auc": 0.3794759349017166,
+              "confusion_matrix": [
+                [
+                  19260,
+                  574
+                ],
+                [
+                  3262,
+                  202
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003419,
+              "latency_per_sample_us": 0.147
+            }
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 1.1549,
+          "final_coef_norm": 2.4719145327709993,
+          "final_intercept": -3.101029528923133,
+          "calibration_details": {
+            "best_threshold": 0.46,
+            "validation_f1_at_best_threshold": 0.6857920522591181,
+            "validation_precision_at_best_threshold": 0.8771758807965464,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8915800297041014,
+              "precision": 0.8880493446414803,
+              "recall": 0.31437305529777826,
+              "f1_score": 0.4643605870020964,
+              "false_positive_rate": 0.006965832877579805,
+              "roc_auc": 0.8379373737810492,
+              "confusion_matrix": [
+                [
+                  103497,
+                  726
+                ],
+                [
+                  12560,
+                  5759
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.043589,
+              "latency_per_sample_us": 0.356
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8432054253583998,
+              "precision": 0.4067127344521224,
+              "recall": 0.11893764434180139,
+              "f1_score": 0.18405182041545678,
+              "false_positive_rate": 0.030301502470505195,
+              "roc_auc": 0.5643165642034429,
+              "confusion_matrix": [
+                [
+                  19233,
+                  601
+                ],
+                [
+                  3052,
+                  412
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.007191,
+              "latency_per_sample_us": 0.309
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.46,
+            "chronological_stream_test": {
+              "threshold": 0.46,
+              "accuracy": 0.9215860684500008,
+              "precision": 0.8513230074217489,
+              "recall": 0.5760685626944703,
+              "f1_score": 0.687156112648543,
+              "false_positive_rate": 0.017683236905481514,
+              "roc_auc": 0.8379373737810492,
+              "confusion_matrix": [
+                [
+                  102380,
+                  1843
+                ],
+                [
+                  7766,
+                  10553
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.041962,
+              "latency_per_sample_us": 0.342
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.46,
+              "accuracy": 0.8097261567516525,
+              "precision": 0.24432717678100263,
+              "recall": 0.13366050808314087,
+              "f1_score": 0.17279343161037508,
+              "false_positive_rate": 0.07219925380659474,
+              "roc_auc": 0.5643165642034429,
+              "confusion_matrix": [
+                [
+                  18402,
+                  1432
+                ],
+                [
+                  3001,
+                  463
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.01008,
+              "latency_per_sample_us": 0.433
+            }
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_C_Equal_Client_FedAvg",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "equal",
+          "use_class_weights": false,
+          "training_time_seconds": 1.1137,
+          "final_coef_norm": 2.641309962332464,
+          "final_intercept": -3.4667030492332183,
+          "calibration_details": {
+            "best_threshold": 0.38,
+            "validation_f1_at_best_threshold": 0.7125091441111924,
+            "validation_precision_at_best_threshold": 0.9618656943178365,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8528586117412805,
+              "precision": 0.8850267379679144,
+              "recall": 0.0180686718707353,
+              "f1_score": 0.03541432621837051,
+              "false_positive_rate": 0.0004125768784241482,
+              "roc_auc": 0.8556427140013587,
+              "confusion_matrix": [
+                [
+                  104180,
+                  43
+                ],
+                [
+                  17988,
+                  331
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.008947,
+              "latency_per_sample_us": 0.073
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.863679285775603,
+              "precision": 0.8850267379679144,
+              "recall": 0.09555427251732102,
+              "f1_score": 0.17248566961959355,
+              "false_positive_rate": 0.002167994353130987,
+              "roc_auc": 0.5061680394153693,
+              "confusion_matrix": [
+                [
+                  19791,
+                  43
+                ],
+                [
+                  3133,
+                  331
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.001922,
+              "latency_per_sample_us": 0.082
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.38,
+            "chronological_stream_test": {
+              "threshold": 0.38,
+              "accuracy": 0.9318192946091952,
+              "precision": 0.9469764938094384,
+              "recall": 0.5761777389595502,
+              "f1_score": 0.7164432377396912,
+              "false_positive_rate": 0.005670533375550502,
+              "roc_auc": 0.8556427140013587,
+              "confusion_matrix": [
+                [
+                  103632,
+                  591
+                ],
+                [
+                  7764,
+                  10555
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.010161,
+              "latency_per_sample_us": 0.083
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.38,
+              "accuracy": 0.8482702377886514,
+              "precision": 0.4645354645354645,
+              "recall": 0.1342378752886836,
+              "f1_score": 0.20828667413213886,
+              "false_positive_rate": 0.0270243017041444,
+              "roc_auc": 0.5061680394153693,
+              "confusion_matrix": [
+                [
+                  19298,
+                  536
+                ],
+                [
+                  2999,
+                  465
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.001848,
+              "latency_per_sample_us": 0.079
+            }
+          }
+        }
+      },
+      "Variant_D_Combined_Weighted_Equal": {
+        "IID": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "IID",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 0.4828,
+          "final_coef_norm": 2.7034102499375834,
+          "final_intercept": -0.9607545907625858,
+          "calibration_details": {
+            "best_threshold": 0.61,
+            "validation_f1_at_best_threshold": 0.6630346912235071,
+            "validation_precision_at_best_threshold": 0.5464025026068822,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.802124985719182,
+              "precision": 0.4217789387582786,
+              "recall": 0.8725912986516732,
+              "f1_score": 0.5686790707602547,
+              "false_positive_rate": 0.2102606910182973,
+              "roc_auc": 0.8570772778475091,
+              "confusion_matrix": [
+                [
+                  82309,
+                  21914
+                ],
+                [
+                  2334,
+                  15985
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.050493,
+              "latency_per_sample_us": 0.412
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.5918533779723582,
+              "precision": 0.13606261288380495,
+              "recall": 0.3262124711316397,
+              "f1_score": 0.19202990908318462,
+              "false_positive_rate": 0.3617525461329031,
+              "roc_auc": 0.458717080404773,
+              "confusion_matrix": [
+                [
+                  12659,
+                  7175
+                ],
+                [
+                  2334,
+                  1130
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.009818,
+              "latency_per_sample_us": 0.421
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.61,
+            "chronological_stream_test": {
+              "threshold": 0.61,
+              "accuracy": 0.8680860439685986,
+              "precision": 0.5367326057298772,
+              "recall": 0.8590534417817567,
+              "f1_score": 0.6606771762631457,
+              "false_positive_rate": 0.13032631952640011,
+              "roc_auc": 0.8570772778475091,
+              "confusion_matrix": [
+                [
+                  90640,
+                  13583
+                ],
+                [
+                  2582,
+                  15737
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.040321,
+              "latency_per_sample_us": 0.329
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.61,
+              "accuracy": 0.6498411880848142,
+              "precision": 0.13657479095695263,
+              "recall": 0.2546189376443418,
+              "f1_score": 0.1777867365450514,
+              "false_positive_rate": 0.28113340728042757,
+              "roc_auc": 0.458717080404773,
+              "confusion_matrix": [
+                [
+                  14258,
+                  5576
+                ],
+                [
+                  2582,
+                  882
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.009227,
+              "latency_per_sample_us": 0.396
+            }
+          }
+        },
+        "Alpha_0.1": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_0.1",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 1.3027,
+          "final_coef_norm": 5.953973316073492,
+          "final_intercept": -10.894713207588863,
+          "calibration_details": {
+            "best_threshold": 0.05,
+            "validation_f1_at_best_threshold": 0.6938024606186041,
+            "validation_precision_at_best_threshold": 0.9724415793714746,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8506879274044817,
+              "precision": 1.0,
+              "recall": 0.0012009389158796878,
+              "f1_score": 0.0023989967831634044,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.8222460927826449,
+              "confusion_matrix": [
+                [
+                  104223,
+                  0
+                ],
+                [
+                  18297,
+                  22
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018929,
+              "latency_per_sample_us": 0.154
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8522619967379175,
+              "precision": 1.0,
+              "recall": 0.006351039260969977,
+              "f1_score": 0.012621916236374068,
+              "false_positive_rate": 0.0,
+              "roc_auc": 0.4142960329394482,
+              "confusion_matrix": [
+                [
+                  19834,
+                  0
+                ],
+                [
+                  3442,
+                  22
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003307,
+              "latency_per_sample_us": 0.142
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.05,
+            "chronological_stream_test": {
+              "threshold": 0.05,
+              "accuracy": 0.9295180427934913,
+              "precision": 0.9517543859649122,
+              "recall": 0.5567443637753152,
+              "f1_score": 0.7025314275873945,
+              "false_positive_rate": 0.004960517352215922,
+              "roc_auc": 0.8222460927826449,
+              "confusion_matrix": [
+                [
+                  103706,
+                  517
+                ],
+                [
+                  8120,
+                  10199
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.031752,
+              "latency_per_sample_us": 0.259
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.05,
+              "accuracy": 0.836166194523135,
+              "precision": 0.19089316987740806,
+              "recall": 0.03146651270207852,
+              "f1_score": 0.0540272614622057,
+              "false_positive_rate": 0.023293334677825954,
+              "roc_auc": 0.4142960329394482,
+              "confusion_matrix": [
+                [
+                  19372,
+                  462
+                ],
+                [
+                  3355,
+                  109
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.004161,
+              "latency_per_sample_us": 0.179
+            }
+          }
+        },
+        "Alpha_0.5": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_0.5",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 0.8142,
+          "final_coef_norm": 2.4990619314666924,
+          "final_intercept": -1.3286386530429086,
+          "calibration_details": {
+            "best_threshold": 0.79,
+            "validation_f1_at_best_threshold": 0.6642584157897492,
+            "validation_precision_at_best_threshold": 0.8018200202224469,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.783005010527003,
+              "precision": 0.3660968660968661,
+              "recall": 0.6172826027621595,
+              "f1_score": 0.4596094051659317,
+              "false_positive_rate": 0.18786640184987957,
+              "roc_auc": 0.8451843609698949,
+              "confusion_matrix": [
+                [
+                  84643,
+                  19580
+                ],
+                [
+                  7011,
+                  11308
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.025572,
+              "latency_per_sample_us": 0.209
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.597261567516525,
+              "precision": 0.14578096947935368,
+              "recall": 0.35161662817551964,
+              "f1_score": 0.2061088078517641,
+              "false_positive_rate": 0.35983664414641525,
+              "roc_auc": 0.5343612084225166,
+              "confusion_matrix": [
+                [
+                  12697,
+                  7137
+                ],
+                [
+                  2246,
+                  1218
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003535,
+              "latency_per_sample_us": 0.152
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.79,
+            "chronological_stream_test": {
+              "threshold": 0.79,
+              "accuracy": 0.9138581057922998,
+              "precision": 0.7879664663550708,
+              "recall": 0.5797805557071892,
+              "f1_score": 0.6680294358135732,
+              "false_positive_rate": 0.02742197019851664,
+              "roc_auc": 0.8451843609698949,
+              "confusion_matrix": [
+                [
+                  101365,
+                  2858
+                ],
+                [
+                  7698,
+                  10621
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.021655,
+              "latency_per_sample_us": 0.177
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.79,
+              "accuracy": 0.7863335908661687,
+              "precision": 0.20613354037267081,
+              "recall": 0.15329099307159352,
+              "f1_score": 0.17582781456953642,
+              "false_positive_rate": 0.10310577795704345,
+              "roc_auc": 0.5343612084225166,
+              "confusion_matrix": [
+                [
+                  17789,
+                  2045
+                ],
+                [
+                  2933,
+                  531
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.00347,
+              "latency_per_sample_us": 0.149
+            }
+          }
+        },
+        "Alpha_1.0": {
+          "variant_name": "Variant_D_Combined_Weighted_Equal",
+          "distribution": "Alpha_1.0",
+          "aggregation_strategy": "equal",
+          "use_class_weights": true,
+          "training_time_seconds": 0.8918,
+          "final_coef_norm": 2.834895917943472,
+          "final_intercept": -1.7266195361279855,
+          "calibration_details": {
+            "best_threshold": 0.8,
+            "validation_f1_at_best_threshold": 0.5974061064577141,
+            "validation_precision_at_best_threshold": 0.6020695289098665,
+            "candidate_threshold_count": 99,
+            "grid_range": [
+              0.01,
+              0.99
+            ]
+          },
+          "threshold_0_5": {
+            "chronological_stream_test": {
+              "threshold": 0.5,
+              "accuracy": 0.8089471364919782,
+              "precision": 0.4103629131613221,
+              "recall": 0.6363884491511546,
+              "f1_score": 0.4989727786337956,
+              "false_positive_rate": 0.16072268117402108,
+              "roc_auc": 0.8356521180266394,
+              "confusion_matrix": [
+                [
+                  87472,
+                  16751
+                ],
+                [
+                  6661,
+                  11658
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.018915,
+              "latency_per_sample_us": 0.154
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.5,
+              "accuracy": 0.6169628294274186,
+              "precision": 0.18241042345276873,
+              "recall": 0.45265588914549654,
+              "f1_score": 0.2600331674958541,
+              "false_positive_rate": 0.35434103055359484,
+              "roc_auc": 0.5869894489156069,
+              "confusion_matrix": [
+                [
+                  12806,
+                  7028
+                ],
+                [
+                  1896,
+                  1568
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.00371,
+              "latency_per_sample_us": 0.159
+            }
+          },
+          "threshold_calibrated": {
+            "selected_theta": 0.8,
+            "chronological_stream_test": {
+              "threshold": 0.8,
+              "accuracy": 0.8769646325341516,
+              "precision": 0.5864994663820704,
+              "recall": 0.599978164746984,
+              "f1_score": 0.5931622547829137,
+              "false_positive_rate": 0.07435019141648197,
+              "roc_auc": 0.8356521180266394,
+              "confusion_matrix": [
+                [
+                  96474,
+                  7749
+                ],
+                [
+                  7328,
+                  10991
+                ]
+              ],
+              "class_support": {
+                "0": 104223,
+                "1": 18319
+              },
+              "eval_duration_seconds": 0.019908,
+              "latency_per_sample_us": 0.162
+            },
+            "zero_overlap_novel_test": {
+              "threshold": 0.8,
+              "accuracy": 0.7736286376513005,
+              "precision": 0.24944629014396455,
+              "recall": 0.2601039260969977,
+              "f1_score": 0.254663651780667,
+              "false_positive_rate": 0.13668448119390944,
+              "roc_auc": 0.5869894489156069,
+              "confusion_matrix": [
+                [
+                  17123,
+                  2711
+                ],
+                [
+                  2563,
+                  901
+                ]
+              ],
+              "class_support": {
+                "0": 19834,
+                "1": 3464
+              },
+              "eval_duration_seconds": 0.003528,
+              "latency_per_sample_us": 0.151
+            }
+          }
+        }
+      }
+    }
+  },
+  "config": {
+    "experiment_id": "EXP-03-IMPROVED-FEDERATED-LEARNING",
+    "phase": "PHASE_2_IMPLEMENTATION",
+    "timestamp_utc": "2026-10-24T09:16:25.692793+00:00",
+    "random_seed": 42,
+    "system_info": {
+      "os": "nt",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]"
+    },
+    "features": [
+      "CAN_ID",
+      "DLC",
+      "DATA_0",
+      "DATA_1",
+      "DATA_2",
+      "DATA_3",
+      "DATA_4",
+      "DATA_5",
+      "DATA_6",
+      "DATA_7"
+    ],
+    "protocols": {
+      "protocol_1_full_training": {
+        "description": "Full designated training partition, evaluated at standard fixed threshold 0.50.",
+        "training_samples": 490154,
+        "scaler_fit_samples": 490154
+      },
+      "protocol_2_calibration_split": {
+        "description": "85% training subset, 15% validation calibration split. Preprocessing fit ONLY on 85% train subset.",
+        "training_subset_samples": 416630,
+        "validation_calibration_samples": 73524,
+        "scaler_fit_samples": 416630,
+        "threshold_grid_resolution": 99,
+        "grid_min": 0.01,
+        "grid_max": 0.99,
+        "tie_breaking": "max F1 -> min |theta - 0.5| -> max precision -> min theta"
+      }
+    },
+    "tested_variants": {
+      "Variant_A_Standard_FedAvg": "Control: sample-weighted FedAvg, unweighted local SGD",
+      "Variant_B_Class_Weighted_SGD": "Intervention 1: sample-weighted FedAvg, inverse-frequency class-weighted local SGD",
+      "Variant_C_Equal_Client_FedAvg": "Intervention 2: equal-client FedAvg, unweighted local SGD",
+      "Variant_D_Combined_Weighted_Equal": "Intervention 3: equal-client FedAvg + class-weighted local SGD"
+    },
+    "total_phase2_runtime_seconds": 115.99
+  }
+}

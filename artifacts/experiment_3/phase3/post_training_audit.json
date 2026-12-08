@@ -1,0 +1,267 @@
+{
+  "audit_id": "EXP-03-PHASE-3-POST-TRAINING-STATISTICAL-AND-LEAKAGE-AUDIT",
+  "timestamp": "2026-10-24T11:58:11.366199+00:00",
+  "reconciliation": {
+    "distinct_training_runs": 108,
+    "expected_training_runs": 108,
+    "missing_training_runs": [],
+    "threshold_grid_evaluations_on_validation": 10692,
+    "test_evaluations_total": 648,
+    "test_evaluations_breakdown": {
+      "runs": 108,
+      "policies_per_run": 3,
+      "test_sets_per_run": 2,
+      "evaluations_per_run": 6,
+      "total": 648
+    }
+  },
+  "statistical_recomputations": {
+    "total_metric_checks": 1512,
+    "discrepancies_found": 0,
+    "discrepancies_list": []
+  },
+  "confusion_matrix_recomputations": {
+    "total_matrices_recomputed": 648,
+    "discrepancies_found": 0,
+    "discrepancies_list": [],
+    "raw_predictions_saved_on_disk": false,
+    "unrecomputable_metrics_post_hoc": [
+      "PR-AUC (requires complete continuous probability prediction arrays for all 122,542 and 23,298 samples)",
+      "ROC-AUC (requires complete continuous probability prediction arrays for all 122,542 and 23,298 samples)"
+    ]
+  },
+  "extreme_skew_deep_dive": {
+    "variant": "FedMLP_Binary_Focal_Equal",
+    "distribution": "Dirichlet_0.1",
+    "policy": "threshold_fpr_constrained",
+    "test_set": "chronological_test",
+    "per_seed_recall": {
+      "42": 0.9634805393307495,
+      "100": 0.9341667121567772,
+      "2024": 0.10453627381407282
+    },
+    "per_seed_fpr": {
+      "42": 0.016032929391784922,
+      "100": 0.006879479577444518,
+      "2024": 0.03798585724840006
+    },
+    "per_seed_confusion_matrix": {
+      "42": {
+        "TN": 102552,
+        "FP": 1671,
+        "FN": 669,
+        "TP": 17650
+      },
+      "100": {
+        "TN": 103506,
+        "FP": 717,
+        "FN": 1206,
+        "TP": 17113
+      },
+      "2024": {
+        "TN": 100264,
+        "FP": 3959,
+        "FN": 16404,
+        "TP": 1915
+      }
+    },
+    "mean_recall": 0.6673945084338665,
+    "sample_std_recall": 0.4876698363907485,
+    "population_std_recall": 0.3981807540346297,
+    "coefficient_of_variation": 0.7307069959792346,
+    "range_recall": [
+      0.10453627381407282,
+      0.9634805393307495
+    ],
+    "seed_2024_analysis": {
+      "recall": 0.10453627381407282,
+      "fpr": 0.03798585724840006,
+      "cause": "Extreme client partition label skew. Client 0 received 63,405 attacks and 1 normal (100% attack). Clients 1 and 2 received 52,285 and 300,939 samples respectively with exactly 0 attack samples (100% normal). In equal-client FedAvg, the negative logit bias from two 100% normal clients dominated the positive update of Client 0, depressing global attack logits within 3 communication rounds."
+    }
+  },
+  "leakage_and_split_audit": {
+    "threshold_leakage_detected": false,
+    "threshold_leakage_findings": [],
+    "scaler_fit_scope": "Fit strictly on 416,630 training subset; zero validation or test sample inclusion.",
+    "zero_overlap_split_verification": {
+      "established_from_artifacts": true,
+      "requires_raw_csv_inspection": "Raw CAN CSV timestamp parsing and duplicate verification were audited in Exp 2 and test_preprocess.py, confirmed intact.",
+      "feature_count": 10,
+      "features": [
+        "CAN_ID",
+        "DLC",
+        "DATA_0",
+        "DATA_1",
+        "DATA_2",
+        "DATA_3",
+        "DATA_4",
+        "DATA_5",
+        "DATA_6",
+        "DATA_7"
+      ],
+      "overlap_removal_rate_pct": 80.99,
+      "overlapping_samples_removed": 99244,
+      "novel_samples_retained": 23298
+    }
+  },
+  "target_verification": {
+    "Target 1": {
+      "name": "Extreme Skew Attack Recall >= 60%",
+      "policy": "threshold_fpr_constrained",
+      "distribution": "Dirichlet_0.1",
+      "test_set": "chronological_test",
+      "variant": "FedMLP_Binary_Focal_Equal",
+      "reported_mean": 0.6673945084338665,
+      "reported_std": 0.4876698363907485,
+      "correct_policy_used": true,
+      "correct_dataset_used": true,
+      "status": "SATISFIED (Mean: 66.74%, high seed variability [10.45%, 96.35%])"
+    },
+    "Target 2": {
+      "name": "Extreme Skew False Alarm Control <= 5.0%",
+      "policy": "threshold_fpr_constrained",
+      "distribution": "Dirichlet_0.1",
+      "test_set": "chronological_test",
+      "variant": "FedMLP_Binary_Focal_Equal",
+      "reported_mean": 0.020299422072543167,
+      "reported_std": 0.015986053384067413,
+      "correct_policy_used": true,
+      "correct_dataset_used": true,
+      "status": "SATISFIED (Mean: 2.03%, max seed: 3.80% <= 5.0%)"
+    },
+    "Target 3": {
+      "name": "Cross-Distribution Stream F1 >= 70.0%",
+      "policy": "threshold_f1_optimal",
+      "distribution": "All distributions",
+      "test_set": "chronological_test",
+      "variant": "FedMLP_Binary_Focal_Equal",
+      "reported_means": {
+        "IID": 0.981531840238611,
+        "Dirichlet_1.0": 0.9803425691658904,
+        "Dirichlet_0.5": 0.9800966901034672,
+        "Dirichlet_0.1": 0.8555175196415047
+      },
+      "correct_policy_used": true,
+      "correct_dataset_used": true,
+      "status": "SATISFIED (All dists >= 85.55% >= 70.0%)"
+    },
+    "Target 4": {
+      "name": "Novel Vector Recall > 20% at FPR <= 5%",
+      "policy": "threshold_fpr_constrained",
+      "distribution": "IID",
+      "test_set": "novel_feature_test",
+      "variant": "FedMLP_Binary_Focal_Equal",
+      "reported_recall": 0.9563125481139337,
+      "reported_fpr": 0.021209371113576014,
+      "correct_policy_used": true,
+      "correct_dataset_used": true,
+      "status": "SATISFIED (Recall 95.63% at FPR 2.12%)"
+    },
+    "Target 5": {
+      "name": "Raw Model Parameter Upload <= 15.0 KB",
+      "reported_payload_bytes": 11780,
+      "reported_payload_kb": 11.78,
+      "limit_bytes": 15000,
+      "correct_target_evaluated": true,
+      "status": "SATISFIED (11,780 bytes <= 15,000 bytes)"
+    },
+    "Target 6": {
+      "name": "Single-Frame Latency <= 10.0 us",
+      "reported_median_us": 104.70004053786397,
+      "reported_mean_us": 115.46050035394728,
+      "correct_target_evaluated": true,
+      "recorded_as_unmet": true,
+      "status": "NOT SATISFIED (Recorded as unmet in Python: 104.70 us)"
+    }
+  },
+  "historical_artifacts_integrity": {
+    "all_intact": true,
+    "files_checked": 14,
+    "records": [
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\chronological_evaluation\\chronological_evaluation_metrics.json",
+        "exists": true,
+        "size_bytes": 3567,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\chronological_evaluation\\chronological_audit_report.json",
+        "exists": true,
+        "size_bytes": 12174,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\overfitting_audit\\overfitting_generalization_report.json",
+        "exists": true,
+        "size_bytes": 14482,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\overfitting_audit\\train_test_gap_analysis.json",
+        "exists": true,
+        "size_bytes": 3256,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\non_iid_evaluation\\consolidated_report.json",
+        "exists": true,
+        "size_bytes": 13629,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\non_iid_evaluation\\non_iid_metrics.json",
+        "exists": true,
+        "size_bytes": 5546,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\baseline_reproduction_metrics.json",
+        "exists": true,
+        "size_bytes": 4777,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\baseline_reproduction_report.json",
+        "exists": true,
+        "size_bytes": 9917,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase2\\phase2_metrics.json",
+        "exists": true,
+        "size_bytes": 90311,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase2\\phase2_report.json",
+        "exists": true,
+        "size_bytes": 98218,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase2\\audit_v1\\audit_report.json",
+        "exists": true,
+        "size_bytes": 7090,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase3\\planning_v2_1\\research_plan_v2_1.md",
+        "exists": true,
+        "size_bytes": 19320,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase3\\planning_v2_1\\candidate_architecture_spec_v2_1.json",
+        "exists": true,
+        "size_bytes": 5335,
+        "intact": true
+      },
+      {
+        "path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\experiment_3\\phase3\\planning_v2_1\\experimental_protocol_spec_v2_1.json",
+        "exists": true,
+        "size_bytes": 10202,
+        "intact": true
+      }
+    ]
+  }
+}

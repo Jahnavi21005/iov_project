@@ -1,0 +1,132 @@
+{
+  "experiment_name": "Leave-One-Attack-Scenario-Out (LOSO) Generalization Audit",
+  "description": "Tests whether a model trained on three attack types can detect a fourth, completely unseen attack type. Simulates zero-day intrusion detection without any hyperparameter tuning on the held-out scenario.",
+  "folds": {
+    "DoS": {
+      "held_out_scenario": "DoS",
+      "training_scenarios": [
+        "Fuzzy",
+        "Gear",
+        "RPM",
+        "Normal_Run"
+      ],
+      "training_samples": 35000,
+      "test_samples": 15000,
+      "held_out_attack_samples": 2078,
+      "attacks_successfully_detected": 0,
+      "zero_day_attack_recall": 0.0,
+      "overall_accuracy": 0.8601333333333333,
+      "overall_precision": 0.0,
+      "overall_recall": 0.0,
+      "overall_f1": 0.0,
+      "overall_roc_auc": 0.8778052932982511,
+      "confusion_matrix": [
+        [
+          12902,
+          20
+        ],
+        [
+          2078,
+          0
+        ]
+      ],
+      "fit_duration_seconds": 0.93
+    },
+    "Fuzzy": {
+      "held_out_scenario": "Fuzzy",
+      "training_scenarios": [
+        "DoS",
+        "Gear",
+        "RPM",
+        "Normal_Run"
+      ],
+      "training_samples": 35000,
+      "test_samples": 15000,
+      "held_out_attack_samples": 1658,
+      "attacks_successfully_detected": 0,
+      "zero_day_attack_recall": 0.0,
+      "overall_accuracy": 0.8894666666666666,
+      "overall_precision": 0.0,
+      "overall_recall": 0.0,
+      "overall_f1": 0.0,
+      "overall_roc_auc": 0.5089157668745714,
+      "confusion_matrix": [
+        [
+          13342,
+          0
+        ],
+        [
+          1658,
+          0
+        ]
+      ],
+      "fit_duration_seconds": 0.33
+    },
+    "Gear": {
+      "held_out_scenario": "Gear",
+      "training_scenarios": [
+        "DoS",
+        "Fuzzy",
+        "RPM",
+        "Normal_Run"
+      ],
+      "training_samples": 35000,
+      "test_samples": 15000,
+      "held_out_attack_samples": 1726,
+      "attacks_successfully_detected": 0,
+      "zero_day_attack_recall": 0.0,
+      "overall_accuracy": 0.8827333333333334,
+      "overall_precision": 0.0,
+      "overall_recall": 0.0,
+      "overall_f1": 0.0,
+      "overall_roc_auc": 0.8822133494048515,
+      "confusion_matrix": [
+        [
+          13241,
+          33
+        ],
+        [
+          1726,
+          0
+        ]
+      ],
+      "fit_duration_seconds": 0.58
+    },
+    "RPM": {
+      "held_out_scenario": "RPM",
+      "training_scenarios": [
+        "DoS",
+        "Fuzzy",
+        "Gear",
+        "Normal_Run"
+      ],
+      "training_samples": 35000,
+      "test_samples": 15000,
+      "held_out_attack_samples": 1814,
+      "attacks_successfully_detected": 0,
+      "zero_day_attack_recall": 0.0,
+      "overall_accuracy": 0.878,
+      "overall_precision": 0.0,
+      "overall_recall": 0.0,
+      "overall_f1": 0.0,
+      "overall_roc_auc": 0.9949567723342939,
+      "confusion_matrix": [
+        [
+          13170,
+          16
+        ],
+        [
+          1814,
+          0
+        ]
+      ],
+      "fit_duration_seconds": 0.71
+    }
+  },
+  "cross_scenario_findings": {
+    "dos_transferability": "LOSO DoS Recall: 0.0%. DoS injects CAN ID 0x0000 with null payloads. However, because CAN ID 0x0000 was never observed in training on Fuzzy, Gear, and RPM, the decision trees route 0x0000 into the default benign leaf partition at the 0.5 decision threshold, yielding 0.00% zero-day recall (ROC-AUC: 0.8778).",
+    "fuzzy_transferability": "LOSO Fuzzy Recall: 0.0%. Fuzzy injects randomized CAN IDs and payload bytes. Because the specific randomized IDs were not present in the training attack rules, they are classified as benign at the 0.5 threshold (0.00% recall).",
+    "gear_rpm_spoofing_transferability": "LOSO Gear Recall: 0.0%, LOSO RPM Recall: 0.0%. When Gear or RPM spoofing is held out, the model achieves 0.00% attack recall. Because both attacks inject frames on legitimate vehicular CAN IDs with subtle payload alterations, a model that has never been explicitly trained on Gear/RPM spoofed byte signatures cannot recognize them as intrusions and assumes they are normal vehicle telemetry.",
+    "critical_implication": "Supervised Random Forest acts as a highly effective signature recognizer for KNOWN attack profiles (99.95% recall on novel vectors of known attacks), but completely fails to detect UNSEEN ZERO-DAY attacks (0.00% recall across all 4 folds). This rigorously refutes any claim that high test accuracy implies zero-day anomaly detection capabilities."
+  }
+}

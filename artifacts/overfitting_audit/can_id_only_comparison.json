@@ -1,0 +1,56 @@
+{
+  "model_comparison": {
+    "can_id_only_rf": {
+      "features_used": [
+        "CAN_ID"
+      ],
+      "feature_count": 1,
+      "fit_duration_seconds": 20.92,
+      "accuracy": 0.9380555555555555,
+      "precision": 0.9997376705141658,
+      "recall": 0.5063330380868025,
+      "f1_score": 0.6722130761994356,
+      "roc_auc": 0.9720575652806734,
+      "confusion_matrix": [
+        [
+          157417,
+          3
+        ],
+        [
+          11147,
+          11433
+        ]
+      ]
+    },
+    "full_10_feature_rf": {
+      "features_used": [
+        "CAN_ID",
+        "DLC",
+        "DATA_0..7"
+      ],
+      "feature_count": 10,
+      "accuracy": 0.9999833333333333,
+      "precision": 0.9999557110589485,
+      "recall": 0.999911426040744,
+      "f1_score": 0.999933568059523,
+      "roc_auc": 0.9999967174407426,
+      "confusion_matrix": [
+        [
+          157419,
+          1
+        ],
+        [
+          2,
+          22578
+        ]
+      ]
+    }
+  },
+  "performance_gain_from_payload_bytes": {
+    "accuracy_gain_pct": 6.1928,
+    "recall_gain_pct": 49.3578,
+    "f1_gain_pct": 32.772,
+    "false_negatives_prevented": 11145
+  },
+  "critical_finding": "A model relying solely on CAN_ID achieves 93.81% accuracy due to the 87.46% benign majority class and successful detection of DoS (0x0000) and novel Fuzzy IDs. However, its attack recall is strictly capped at 50.63%. This proves that CAN_ID alone CANNOT detect semantic payload spoofing attacks (Gear and RPM), because the attacker injects frames using the exact CAN IDs of legitimate vehicular ECUs (e.g. 0x0140, 0x0316). The 8 payload bytes are indispensable: adding them eliminates 11,145 false negatives and elevates attack recall from 50.63% to 99.99%."
+}

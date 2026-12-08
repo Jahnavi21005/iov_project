@@ -1,0 +1,70 @@
+{
+  "experiment_id": "EXP-03-IMPROVED-FEDERATED-LEARNING",
+  "phase": "PHASE_1_BASELINE_REPRODUCTION",
+  "timestamp_utc": "2026-10-24T09:10:28.498937+00:00",
+  "random_seed": 42,
+  "environment": {
+    "os_name": "nt",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_logical": 16,
+    "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]"
+  },
+  "dataset_sizes": {
+    "training_samples": 490154,
+    "chronological_test_samples": 122542,
+    "novel_test_samples": 23298
+  },
+  "federated_parameters": {
+    "num_clients": 3,
+    "num_rounds": 3,
+    "local_epochs": 1,
+    "learning_rate_schedule": "optimal",
+    "loss": "log_loss",
+    "penalty": "l2",
+    "alpha_param": 0.0001,
+    "aggregation": "sample_weighted_mean"
+  },
+  "codebase_inspection": {
+    "source_file_inspected": "src/non_iid_eval.py",
+    "global_model_initialization": {
+      "initial_weights": "global_coef = np.zeros((1, n_features), dtype=np.float64)",
+      "initial_intercept": "global_intercept = np.zeros(1, dtype=np.float64)",
+      "verified": true
+    },
+    "round_synchronization": {
+      "mechanism": "local_model.coef_ = global_coef.copy(); local_model.intercept_ = global_intercept.copy()",
+      "all_clients_start_from_global_model": true,
+      "verification_note": "Verified at lines 230-231 of src/non_iid_eval.py: at the start of every communication round, each client's local_model has its coef_ and intercept_ explicitly copied from global_coef and global_intercept."
+    },
+    "local_training": {
+      "optimizer": "SGDClassifier(loss='log_loss', penalty='l2', alpha=0.0001, warm_start=True)",
+      "step_method": "partial_fit(X_c, y_c, classes=np.array([0, 1]))",
+      "epochs_per_round": 1,
+      "sample_weight_policy": "None (unweighted uniform empirical risk minimization)",
+      "class_handling": "Safe handling of missing classes via explicit classes=[0, 1] parameter"
+    },
+    "aggregation_strategy": {
+      "algorithm": "FedAvg (standard arithmetic mean weighted by client sample count n_k)",
+      "formula": "w_global = sum((n_k / N) * w_k), b_global = sum((n_k / N) * b_k)",
+      "vulnerability_identified": "Under extreme label skew (e.g., alpha=0.1), Client 1 represents 80.79% of sample volume with 99.96% normal traffic. Its sample weight (0.808) overwhelms attack-learning clients (Client 0, 18.98% volume, 99.52% of attacks), shifting the global intercept to -6.64 and causing 0.00% attack recall at standard threshold 0.5."
+    },
+    "preprocessing_pipeline": {
+      "scaler": "StandardScaler() fit strictly on designated training partition (490,154 samples)",
+      "feature_count": 10,
+      "canonical_features": [
+        "CAN_ID",
+        "DLC",
+        "DATA_0",
+        "DATA_1",
+        "DATA_2",
+        "DATA_3",
+        "DATA_4",
+        "DATA_5",
+        "DATA_6",
+        "DATA_7"
+      ],
+      "leakage_isolation": "Verified: StandardScaler is fitted strictly on X_train before test evaluation."
+    }
+  }
+}

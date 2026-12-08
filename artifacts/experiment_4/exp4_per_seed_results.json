@@ -1,0 +1,3212 @@
+{
+  "42": {
+    "FedMLP_Binary_Focal_equal": {
+      "seed": 42,
+      "variant_id": "FedMLP_Binary_Focal_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 72.74764199997298,
+      "training_telemetry": {
+        "aggregation_strategy": "equal",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 27.994912400026806,
+            "mean_client_loss": 0.007442241022018574,
+            "client_losses": [
+              0.0005127658010282759,
+              0.010499938623097754,
+              0.011314018641929694
+            ],
+            "param_delta_norm": 1.9307306602217724
+          },
+          {
+            "round": 2,
+            "duration_seconds": 21.09457910002675,
+            "mean_client_loss": 0.004942188307596847,
+            "client_losses": [
+              2.7916423442247044e-05,
+              0.0025441312168506115,
+              0.01225451728249768
+            ],
+            "param_delta_norm": 1.3246647494467505
+          },
+          {
+            "round": 3,
+            "duration_seconds": 23.540203799959272,
+            "mean_client_loss": 0.0033406977375326392,
+            "client_losses": [
+              2.5475148616961212e-05,
+              0.0015331529178762469,
+              0.00846346514610471
+            ],
+            "param_delta_norm": 1.211746656123508
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "total_training_duration_seconds": 72.63003709993791
+      },
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.04678362573099415,
+          "val_precision": 1.0,
+          "val_recall": 0.023952095808383235,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8514634677112235
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.19,
+          "val_f1": 0.9276368491321763,
+          "val_precision": 0.9238542682386314,
+          "val_recall": 0.9314505317722763,
+          "val_fpr": 0.013780380203737869,
+          "val_accuracy": 0.9778847723192426
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.19,
+          "val_f1": 0.9276368491321763,
+          "val_precision": 0.9238542682386314,
+          "val_recall": 0.9314505317722763,
+          "val_fpr": 0.013780380203737869,
+          "val_accuracy": 0.9778847723192426,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 17941,
+            "TP": 378
+          },
+          "accuracy": 0.8535930538101223,
+          "precision": 1.0,
+          "recall": 0.020634314100114636,
+          "f1_score": 0.040434294271808315,
+          "fpr": 0.0,
+          "roc_auc": 0.9929840204986062,
+          "pr_auc": 0.9585249596759435
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3086,
+            "TP": 378
+          },
+          "accuracy": 0.8675422783071508,
+          "precision": 1.0,
+          "recall": 0.10912240184757506,
+          "f1_score": 0.1967725143154607,
+          "fpr": 0.0,
+          "roc_auc": 0.9543750513791025,
+          "pr_auc": 0.7358797145380466
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.19,
+        "val_f1": 0.9276368491321763,
+        "chronological_test": {
+          "threshold": 0.19,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102497,
+            "FP": 1726,
+            "FN": 1125,
+            "TP": 17194
+          },
+          "accuracy": 0.9767345073525812,
+          "precision": 0.9087737843551797,
+          "recall": 0.938588350892516,
+          "f1_score": 0.9234404790676441,
+          "fpr": 0.016560644003722785,
+          "roc_auc": 0.9929840204986062,
+          "pr_auc": 0.9585249596759435
+        },
+        "novel_feature_test": {
+          "threshold": 0.19,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19050,
+            "FP": 784,
+            "FN": 1125,
+            "TP": 2339
+          },
+          "accuracy": 0.9180616361919478,
+          "precision": 0.7489593339737431,
+          "recall": 0.6752309468822171,
+          "f1_score": 0.7101867314407165,
+          "fpr": 0.03952808308964405,
+          "roc_auc": 0.9543750513791025,
+          "pr_auc": 0.7358797145380466
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.19,
+        "val_fpr": 0.013780380203737869,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.19,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102497,
+            "FP": 1726,
+            "FN": 1125,
+            "TP": 17194
+          },
+          "accuracy": 0.9767345073525812,
+          "precision": 0.9087737843551797,
+          "recall": 0.938588350892516,
+          "f1_score": 0.9234404790676441,
+          "fpr": 0.016560644003722785,
+          "roc_auc": 0.9929840204986062,
+          "pr_auc": 0.9585249596759435
+        },
+        "novel_feature_test": {
+          "threshold": 0.19,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19050,
+            "FP": 784,
+            "FN": 1125,
+            "TP": 2339
+          },
+          "accuracy": 0.9180616361919478,
+          "precision": 0.7489593339737431,
+          "recall": 0.6752309468822171,
+          "f1_score": 0.7101867314407165,
+          "fpr": 0.03952808308964405,
+          "roc_auc": 0.9543750513791025,
+          "pr_auc": 0.7358797145380466
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_sample_weighted": {
+      "seed": 42,
+      "variant_id": "FedMLP_Binary_Focal_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 59.907269799965434,
+      "training_telemetry": {
+        "aggregation_strategy": "sample_weighted",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 22.3821719000116,
+            "mean_client_loss": 0.007442241022018574,
+            "client_losses": [
+              0.0005127658010282759,
+              0.010499938623097754,
+              0.011314018641929694
+            ],
+            "param_delta_norm": 2.183010623114148
+          },
+          {
+            "round": 2,
+            "duration_seconds": 18.651992200058885,
+            "mean_client_loss": 0.005400530015161188,
+            "client_losses": [
+              2.8159929587650853e-05,
+              0.002548084983683304,
+              0.013625345132212608
+            ],
+            "param_delta_norm": 1.4841912400059492
+          },
+          {
+            "round": 3,
+            "duration_seconds": 18.80955530004576,
+            "mean_client_loss": 0.00550458128219343,
+            "client_losses": [
+              3.206203275922178e-05,
+              0.0025245462774722855,
+              0.01395713553634878
+            ],
+            "param_delta_norm": 1.7076326643935993
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.5916712670715023,
+          0.04045315987806927,
+          0.36787557305042845
+        ],
+        "total_training_duration_seconds": 59.84400129993446
+      },
+      "applied_aggregation_weights": [
+        0.5916712670715023,
+        0.04045315987806927,
+        0.36787557305042845
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.05,
+          "val_f1": 0.8555550731559067,
+          "val_precision": 0.8318980074299224,
+          "val_recall": 0.8805970149253731,
+          "val_fpr": 0.031940322451271354,
+          "val_accuracy": 0.9547494695609597
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.05,
+          "val_f1": 0.8555550731559067,
+          "val_precision": 0.8318980074299224,
+          "val_recall": 0.8805970149253731,
+          "val_fpr": 0.031940322451271354,
+          "val_accuracy": 0.9547494695609597,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.9736654672189035,
+          "pr_auc": 0.8779358759257889
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8315241388047352,
+          "pr_auc": 0.3899962067975511
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.05,
+        "val_f1": 0.8555550731559067,
+        "chronological_test": {
+          "threshold": 0.05,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 100858,
+            "FP": 3365,
+            "FN": 1881,
+            "TP": 16438
+          },
+          "accuracy": 0.9571901878539603,
+          "precision": 0.8300762510730697,
+          "recall": 0.8973197226922867,
+          "f1_score": 0.8623891716069462,
+          "fpr": 0.032286539439471136,
+          "roc_auc": 0.9736654672189035,
+          "pr_auc": 0.8779358759257889
+        },
+        "novel_feature_test": {
+          "threshold": 0.05,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18365,
+            "FP": 1469,
+            "FN": 1881,
+            "TP": 1583
+          },
+          "accuracy": 0.856210833547944,
+          "precision": 0.5186762778505898,
+          "recall": 0.456986143187067,
+          "f1_score": 0.4858809085328422,
+          "fpr": 0.07406473731975395,
+          "roc_auc": 0.8315241388047352,
+          "pr_auc": 0.3899962067975511
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.05,
+        "val_fpr": 0.031940322451271354,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.05,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 100858,
+            "FP": 3365,
+            "FN": 1881,
+            "TP": 16438
+          },
+          "accuracy": 0.9571901878539603,
+          "precision": 0.8300762510730697,
+          "recall": 0.8973197226922867,
+          "f1_score": 0.8623891716069462,
+          "fpr": 0.032286539439471136,
+          "roc_auc": 0.9736654672189035,
+          "pr_auc": 0.8779358759257889
+        },
+        "novel_feature_test": {
+          "threshold": 0.05,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18365,
+            "FP": 1469,
+            "FN": 1881,
+            "TP": 1583
+          },
+          "accuracy": 0.856210833547944,
+          "precision": 0.5186762778505898,
+          "recall": 0.456986143187067,
+          "f1_score": 0.4858809085328422,
+          "fpr": 0.07406473731975395,
+          "roc_auc": 0.8315241388047352,
+          "pr_auc": 0.3899962067975511
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_class_balanced": {
+      "seed": 42,
+      "variant_id": "FedMLP_Binary_Focal_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 56.22247659997083,
+      "training_telemetry": {
+        "aggregation_strategy": "class_balanced",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 18.70063650002703,
+            "mean_client_loss": 0.007442241022018574,
+            "client_losses": [
+              0.0005127658010282759,
+              0.010499938623097754,
+              0.011314018641929694
+            ],
+            "param_delta_norm": 2.955952849021826
+          },
+          {
+            "round": 2,
+            "duration_seconds": 19.29934519995004,
+            "mean_client_loss": 0.002350668425858271,
+            "client_losses": [
+              2.6577427203727448e-05,
+              0.0011240864701958894,
+              0.005901341380175197
+            ],
+            "param_delta_norm": 1.6611512674867117
+          },
+          {
+            "round": 3,
+            "duration_seconds": 18.208795300102793,
+            "mean_client_loss": 0.0017510081955107025,
+            "client_losses": [
+              2.5082208867709876e-05,
+              0.0008907425274380578,
+              0.004337199850226341
+            ],
+            "param_delta_norm": 1.5229852286149146
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.348952002074858,
+          0.024400818689086466,
+          0.6266471792360555
+        ],
+        "total_training_duration_seconds": 56.20905900001526
+      },
+      "applied_aggregation_weights": [
+        0.348952002074858,
+        0.024400818689086466,
+        0.6266471792360555
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.9697109187994845,
+          "val_precision": 0.9998101566207879,
+          "val_recall": 0.9413709893645544,
+          "val_fpr": 3.208470361755033e-05,
+          "val_accuracy": 0.9910505413198412
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.29,
+          "val_f1": 0.9761575827799813,
+          "val_precision": 0.9735111111111111,
+          "val_recall": 0.9788184824381089,
+          "val_fpr": 0.004780620839015,
+          "val_accuracy": 0.9927234644469833
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.29,
+          "val_f1": 0.9761575827799813,
+          "val_precision": 0.9735111111111111,
+          "val_recall": 0.9788184824381089,
+          "val_fpr": 0.004780620839015,
+          "val_accuracy": 0.9927234644469833,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104003,
+            "FP": 220,
+            "FN": 916,
+            "TP": 17403
+          },
+          "accuracy": 0.9907297089977314,
+          "precision": 0.9875163139079612,
+          "recall": 0.949997270593373,
+          "f1_score": 0.9683935228980023,
+          "fpr": 0.002110858447751456,
+          "roc_auc": 0.998753831545674,
+          "pr_auc": 0.9931125668546379
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19618,
+            "FP": 216,
+            "FN": 916,
+            "TP": 2548
+          },
+          "accuracy": 0.9514121383809769,
+          "precision": 0.9218523878437048,
+          "recall": 0.7355658198614319,
+          "f1_score": 0.8182402055234426,
+          "fpr": 0.010890390238983564,
+          "roc_auc": 0.9905829673821588,
+          "pr_auc": 0.9575885605077128
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.29,
+        "val_f1": 0.9761575827799813,
+        "chronological_test": {
+          "threshold": 0.29,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103484,
+            "FP": 739,
+            "FN": 364,
+            "TP": 17955
+          },
+          "accuracy": 0.9909990044229734,
+          "precision": 0.960468599550658,
+          "recall": 0.9801299197554452,
+          "f1_score": 0.9701996595790668,
+          "fpr": 0.007090565422219664,
+          "roc_auc": 0.998753831545674,
+          "pr_auc": 0.9931125668546379
+        },
+        "novel_feature_test": {
+          "threshold": 0.29,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19379,
+            "FP": 455,
+            "FN": 364,
+            "TP": 3100
+          },
+          "accuracy": 0.9648467679629152,
+          "precision": 0.8720112517580872,
+          "recall": 0.894919168591224,
+          "f1_score": 0.8833167117823052,
+          "fpr": 0.022940405364525563,
+          "roc_auc": 0.9905829673821588,
+          "pr_auc": 0.9575885605077128
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.29,
+        "val_fpr": 0.004780620839015,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.29,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103484,
+            "FP": 739,
+            "FN": 364,
+            "TP": 17955
+          },
+          "accuracy": 0.9909990044229734,
+          "precision": 0.960468599550658,
+          "recall": 0.9801299197554452,
+          "f1_score": 0.9701996595790668,
+          "fpr": 0.007090565422219664,
+          "roc_auc": 0.998753831545674,
+          "pr_auc": 0.9931125668546379
+        },
+        "novel_feature_test": {
+          "threshold": 0.29,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19379,
+            "FP": 455,
+            "FN": 364,
+            "TP": 3100
+          },
+          "accuracy": 0.9648467679629152,
+          "precision": 0.8720112517580872,
+          "recall": 0.894919168591224,
+          "f1_score": 0.8833167117823052,
+          "fpr": 0.022940405364525563,
+          "roc_auc": 0.9905829673821588,
+          "pr_auc": 0.9575885605077128
+        }
+      }
+    },
+    "LinearSGD_equal": {
+      "seed": 42,
+      "variant_id": "LinearSGD_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 1.0263500000583008,
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.01,
+          "val_f1": 0.6944491887275832,
+          "val_precision": 0.956555834378921,
+          "val_recall": 0.5450889266243633,
+          "val_fpr": 0.004443731451030721,
+          "val_accuracy": 0.9270034274522605
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.01,
+          "val_f1": 0.6944491887275832,
+          "val_precision": 0.956555834378921,
+          "val_recall": 0.5450889266243633,
+          "val_fpr": 0.004443731451030721,
+          "val_accuracy": 0.9270034274522605,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18313,
+            "TP": 6
+          },
+          "accuracy": 0.8505573599255766,
+          "precision": 1.0,
+          "recall": 0.0003275287952399148,
+          "f1_score": 0.0006548431105047749,
+          "fpr": 0.0,
+          "roc_auc": 0.8498229155543744,
+          "pr_auc": 0.7272705817151095
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3458,
+            "TP": 6
+          },
+          "accuracy": 0.8515752425100866,
+          "precision": 1.0,
+          "recall": 0.0017321016166281756,
+          "f1_score": 0.00345821325648415,
+          "fpr": 0.0,
+          "roc_auc": 0.3794759349017166,
+          "pr_auc": 0.15900830034232333
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.01,
+        "val_f1": 0.6944491887275832,
+        "chronological_test": {
+          "threshold": 0.01,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103521,
+            "FP": 702,
+            "FN": 8027,
+            "TP": 10292
+          },
+          "accuracy": 0.9287672797897863,
+          "precision": 0.9361469892668728,
+          "recall": 0.5618210601015339,
+          "f1_score": 0.7022140347286187,
+          "fpr": 0.006735557410552373,
+          "roc_auc": 0.8498229155543744,
+          "pr_auc": 0.7272705817151095
+        },
+        "novel_feature_test": {
+          "threshold": 0.01,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19260,
+            "FP": 574,
+            "FN": 3262,
+            "TP": 202
+          },
+          "accuracy": 0.8353506738775861,
+          "precision": 0.2603092783505155,
+          "recall": 0.05831408775981524,
+          "f1_score": 0.09528301886792453,
+          "fpr": 0.028940203690632247,
+          "roc_auc": 0.3794759349017166,
+          "pr_auc": 0.15900830034232333
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.01,
+        "val_fpr": 0.004443731451030721,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.01,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103521,
+            "FP": 702,
+            "FN": 8027,
+            "TP": 10292
+          },
+          "accuracy": 0.9287672797897863,
+          "precision": 0.9361469892668728,
+          "recall": 0.5618210601015339,
+          "f1_score": 0.7022140347286187,
+          "fpr": 0.006735557410552373,
+          "roc_auc": 0.8498229155543744,
+          "pr_auc": 0.7272705817151095
+        },
+        "novel_feature_test": {
+          "threshold": 0.01,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19260,
+            "FP": 574,
+            "FN": 3262,
+            "TP": 202
+          },
+          "accuracy": 0.8353506738775861,
+          "precision": 0.2603092783505155,
+          "recall": 0.05831408775981524,
+          "f1_score": 0.09528301886792453,
+          "fpr": 0.028940203690632247,
+          "roc_auc": 0.3794759349017166,
+          "pr_auc": 0.15900830034232333
+        }
+      }
+    },
+    "LinearSGD_sample_weighted": {
+      "seed": 42,
+      "variant_id": "LinearSGD_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.8303183000534773,
+      "applied_aggregation_weights": [
+        0.5916712670715023,
+        0.04045315987806927,
+        0.36787557305042845
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8531602243575128,
+          "pr_auc": 0.6951626995222964
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.4235076946973972,
+          "pr_auc": 0.1910867160173744
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.5,
+        "val_f1": 0.0,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8531602243575128,
+          "pr_auc": 0.6951626995222964
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.4235076946973972,
+          "pr_auc": 0.1910867160173744
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.5,
+        "val_fpr": 0.0,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8531602243575128,
+          "pr_auc": 0.6951626995222964
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.4235076946973972,
+          "pr_auc": 0.1910867160173744
+        }
+      }
+    },
+    "LinearSGD_class_balanced": {
+      "seed": 42,
+      "variant_id": "LinearSGD_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.8395983000518754,
+      "applied_aggregation_weights": [
+        0.348952002074858,
+        0.024400818689086466,
+        0.6266471792360555
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.03,
+          "val_f1": 0.6001965096149348,
+          "val_precision": 0.6298114689709348,
+          "val_recall": 0.5732415765483957,
+          "val_fpr": 0.06047966631908238,
+          "val_accuracy": 0.8837794461672379
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.04,
+          "val_f1": 0.41952506596306066,
+          "val_precision": 0.8008058423570888,
+          "val_recall": 0.28420770399499506,
+          "val_fpr": 0.012689500280741157,
+          "val_accuracy": 0.8803111909036505,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18318,
+            "TP": 1
+          },
+          "accuracy": 0.8505165575884187,
+          "precision": 1.0,
+          "recall": 5.458813253998581e-05,
+          "f1_score": 0.0001091703056768559,
+          "fpr": 0.0,
+          "roc_auc": 0.8493356087203485,
+          "pr_auc": 0.6389747163342112
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3463,
+            "TP": 1
+          },
+          "accuracy": 0.8513606318138897,
+          "precision": 1.0,
+          "recall": 0.0002886836027713626,
+          "f1_score": 0.0005772005772005772,
+          "fpr": 0.0,
+          "roc_auc": 0.4676124768604824,
+          "pr_auc": 0.22084684597686385
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.03,
+        "val_f1": 0.6001965096149348,
+        "chronological_test": {
+          "threshold": 0.03,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 97423,
+            "FP": 6800,
+            "FN": 7595,
+            "TP": 10724
+          },
+          "accuracy": 0.8825300713224854,
+          "precision": 0.6119607395571788,
+          "recall": 0.5854031333588078,
+          "f1_score": 0.5983874117679882,
+          "fpr": 0.06524471565777228,
+          "roc_auc": 0.8493356087203485,
+          "pr_auc": 0.6389747163342112
+        },
+        "novel_feature_test": {
+          "threshold": 0.03,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 16697,
+            "FP": 3137,
+            "FN": 2830,
+            "TP": 634
+          },
+          "accuracy": 0.7438835951583826,
+          "precision": 0.1681251657385309,
+          "recall": 0.18302540415704388,
+          "f1_score": 0.17525915687629579,
+          "fpr": 0.1581627508319048,
+          "roc_auc": 0.4676124768604824,
+          "pr_auc": 0.22084684597686385
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.04,
+        "val_fpr": 0.012689500280741157,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.04,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102551,
+            "FP": 1672,
+            "FN": 13097,
+            "TP": 5222
+          },
+          "accuracy": 0.8794780565030765,
+          "precision": 0.7574702639976791,
+          "recall": 0.2850592281238059,
+          "f1_score": 0.4142307539761234,
+          "fpr": 0.016042524202911065,
+          "roc_auc": 0.8493356087203485,
+          "pr_auc": 0.6389747163342112
+        },
+        "novel_feature_test": {
+          "threshold": 0.04,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18457,
+            "FP": 1377,
+            "FN": 2985,
+            "TP": 479
+          },
+          "accuracy": 0.8127736286376513,
+          "precision": 0.25808189655172414,
+          "recall": 0.13827944572748269,
+          "f1_score": 0.1800751879699248,
+          "fpr": 0.06942623777352022,
+          "roc_auc": 0.4676124768604824,
+          "pr_auc": 0.22084684597686385
+        }
+      }
+    }
+  },
+  "100": {
+    "FedMLP_Binary_Focal_equal": {
+      "seed": 100,
+      "variant_id": "FedMLP_Binary_Focal_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 53.64376590005122,
+      "training_telemetry": {
+        "aggregation_strategy": "equal",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 19.203767300001346,
+            "mean_client_loss": 0.011968733513485456,
+            "client_losses": [
+              0.007948342987713089,
+              0.0007484787738088007,
+              0.02720937877893448
+            ],
+            "param_delta_norm": 1.1546477127926669
+          },
+          {
+            "round": 2,
+            "duration_seconds": 17.783456600038335,
+            "mean_client_loss": 0.0033272398074397445,
+            "client_losses": [
+              0.0007118752333235278,
+              0.0008671622635468487,
+              0.008402681925448857
+            ],
+            "param_delta_norm": 0.8278309610229971
+          },
+          {
+            "round": 3,
+            "duration_seconds": 16.63466919993516,
+            "mean_client_loss": 0.0018209212467936208,
+            "client_losses": [
+              0.00019069151755250608,
+              0.0006164627621149379,
+              0.004655609460713419
+            ],
+            "param_delta_norm": 0.649286417804395
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "total_training_duration_seconds": 53.622190200025216
+      },
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.48822232409893684,
+          "val_precision": 0.32301115026864635,
+          "val_recall": 0.9993743855572437,
+          "val_fpr": 0.3759685569904548,
+          "val_accuracy": 0.6811517327675317
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.85,
+          "val_f1": 0.9407026180353547,
+          "val_precision": 0.9420939404804589,
+          "val_recall": 0.9393153990526409,
+          "val_fpr": 0.010363359268468757,
+          "val_accuracy": 0.9819786736303792
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.85,
+          "val_f1": 0.9407026180353547,
+          "val_precision": 0.9420939404804589,
+          "val_recall": 0.9393153990526409,
+          "val_fpr": 0.010363359268468757,
+          "val_accuracy": 0.9819786736303792,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 66010,
+            "FP": 38213,
+            "FN": 26,
+            "TP": 18293
+          },
+          "accuracy": 0.6879518858840235,
+          "precision": 0.32373553250982195,
+          "recall": 0.9985807085539604,
+          "f1_score": 0.4889542265285667,
+          "fpr": 0.36664651756330174,
+          "roc_auc": 0.9905766646314972,
+          "pr_auc": 0.9504194993745383
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 8738,
+            "FP": 11096,
+            "FN": 26,
+            "TP": 3438
+          },
+          "accuracy": 0.5226199673791742,
+          "precision": 0.23654878216595568,
+          "recall": 0.9924942263279446,
+          "f1_score": 0.38204244916101787,
+          "fpr": 0.5594433800544519,
+          "roc_auc": 0.9404626747850112,
+          "pr_auc": 0.7453019948660773
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.85,
+        "val_f1": 0.9407026180353547,
+        "chronological_test": {
+          "threshold": 0.85,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102913,
+            "FP": 1310,
+            "FN": 1050,
+            "TP": 17269
+          },
+          "accuracy": 0.9807412968614843,
+          "precision": 0.9294902847300716,
+          "recall": 0.9426824608330149,
+          "f1_score": 0.9360398937611795,
+          "fpr": 0.012569202575247306,
+          "roc_auc": 0.9905766646314972,
+          "pr_auc": 0.9504194993745383
+        },
+        "novel_feature_test": {
+          "threshold": 0.85,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18795,
+            "FP": 1039,
+            "FN": 1050,
+            "TP": 2414
+          },
+          "accuracy": 0.9103356511288523,
+          "precision": 0.6991022299449754,
+          "recall": 0.6968822170900693,
+          "f1_score": 0.6979904582911667,
+          "fpr": 0.05238479378844409,
+          "roc_auc": 0.9404626747850112,
+          "pr_auc": 0.7453019948660773
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.85,
+        "val_fpr": 0.010363359268468757,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.85,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102913,
+            "FP": 1310,
+            "FN": 1050,
+            "TP": 17269
+          },
+          "accuracy": 0.9807412968614843,
+          "precision": 0.9294902847300716,
+          "recall": 0.9426824608330149,
+          "f1_score": 0.9360398937611795,
+          "fpr": 0.012569202575247306,
+          "roc_auc": 0.9905766646314972,
+          "pr_auc": 0.9504194993745383
+        },
+        "novel_feature_test": {
+          "threshold": 0.85,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18795,
+            "FP": 1039,
+            "FN": 1050,
+            "TP": 2414
+          },
+          "accuracy": 0.9103356511288523,
+          "precision": 0.6991022299449754,
+          "recall": 0.6968822170900693,
+          "f1_score": 0.6979904582911667,
+          "fpr": 0.05238479378844409,
+          "roc_auc": 0.9404626747850112,
+          "pr_auc": 0.7453019948660773
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_sample_weighted": {
+      "seed": 100,
+      "variant_id": "FedMLP_Binary_Focal_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 50.72517610003706,
+      "training_telemetry": {
+        "aggregation_strategy": "sample_weighted",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 16.039352499996312,
+            "mean_client_loss": 0.011968733513485456,
+            "client_losses": [
+              0.007948342987713089,
+              0.0007484787738088007,
+              0.02720937877893448
+            ],
+            "param_delta_norm": 2.219591359677113
+          },
+          {
+            "round": 2,
+            "duration_seconds": 17.61100399994757,
+            "mean_client_loss": 0.02107593192553822,
+            "client_losses": [
+              0.01770157181380131,
+              0.00024972854525886736,
+              0.04527649541755449
+            ],
+            "param_delta_norm": 2.1621216528748812
+          },
+          {
+            "round": 3,
+            "duration_seconds": 17.056051700026728,
+            "mean_client_loss": 0.013845788949936677,
+            "client_losses": [
+              0.011970989909958644,
+              0.0002210752582577176,
+              0.029345301681593675
+            ],
+            "param_delta_norm": 1.588590625000366
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.10868396418884863,
+          0.8466001008088712,
+          0.0447159350022802
+        ],
+        "total_training_duration_seconds": 50.70674749999307
+      },
+      "applied_aggregation_weights": [
+        0.10868396418884863,
+        0.8466001008088712,
+        0.0447159350022802
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.5834862385321101,
+          "val_precision": 0.9989168110918544,
+          "val_recall": 0.4121011707927429,
+          "val_fpr": 8.021175904387583e-05,
+          "val_accuracy": 0.9104646101953103
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.32,
+          "val_f1": 0.9611166500498505,
+          "val_precision": 0.9749011676013607,
+          "val_recall": 0.9477165072839396,
+          "val_fpr": 0.004379562043795621,
+          "val_accuracy": 0.9883303411131059
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.32,
+          "val_f1": 0.9611166500498505,
+          "val_precision": 0.9749011676013607,
+          "val_recall": 0.9477165072839396,
+          "val_fpr": 0.004379562043795621,
+          "val_accuracy": 0.9883303411131059,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104218,
+            "FP": 5,
+            "FN": 10927,
+            "TP": 7392
+          },
+          "accuracy": 0.9107897700380277,
+          "precision": 0.9993240502906584,
+          "recall": 0.4035154757355751,
+          "f1_score": 0.5748950069995333,
+          "fpr": 4.797405563071491e-05,
+          "roc_auc": 0.9956212817943091,
+          "pr_auc": 0.9808192826959446
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19833,
+            "FP": 1,
+            "FN": 1419,
+            "TP": 2045
+          },
+          "accuracy": 0.939050562280024,
+          "precision": 0.9995112414467253,
+          "recall": 0.5903579676674365,
+          "f1_score": 0.7422867513611615,
+          "fpr": 5.041847332862761e-05,
+          "roc_auc": 0.9709247187569063,
+          "pr_auc": 0.900165582616607
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.32,
+        "val_f1": 0.9611166500498505,
+        "chronological_test": {
+          "threshold": 0.32,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103505,
+            "FP": 718,
+            "FN": 934,
+            "TP": 17385
+          },
+          "accuracy": 0.986518907803039,
+          "precision": 0.9603380655140032,
+          "recall": 0.9490146842076532,
+          "f1_score": 0.9546427983087146,
+          "fpr": 0.006889074388570661,
+          "roc_auc": 0.9956212817943091,
+          "pr_auc": 0.9808192826959446
+        },
+        "novel_feature_test": {
+          "threshold": 0.32,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19244,
+            "FP": 590,
+            "FN": 934,
+            "TP": 2530
+          },
+          "accuracy": 0.9345866597991244,
+          "precision": 0.8108974358974359,
+          "recall": 0.7303695150115473,
+          "f1_score": 0.7685297691373025,
+          "fpr": 0.02974689926389029,
+          "roc_auc": 0.9709247187569063,
+          "pr_auc": 0.900165582616607
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.32,
+        "val_fpr": 0.004379562043795621,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.32,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 103505,
+            "FP": 718,
+            "FN": 934,
+            "TP": 17385
+          },
+          "accuracy": 0.986518907803039,
+          "precision": 0.9603380655140032,
+          "recall": 0.9490146842076532,
+          "f1_score": 0.9546427983087146,
+          "fpr": 0.006889074388570661,
+          "roc_auc": 0.9956212817943091,
+          "pr_auc": 0.9808192826959446
+        },
+        "novel_feature_test": {
+          "threshold": 0.32,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19244,
+            "FP": 590,
+            "FN": 934,
+            "TP": 2530
+          },
+          "accuracy": 0.9345866597991244,
+          "precision": 0.8108974358974359,
+          "recall": 0.7303695150115473,
+          "f1_score": 0.7685297691373025,
+          "fpr": 0.02974689926389029,
+          "roc_auc": 0.9709247187569063,
+          "pr_auc": 0.900165582616607
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_class_balanced": {
+      "seed": 100,
+      "variant_id": "FedMLP_Binary_Focal_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 58.1592405999545,
+      "training_telemetry": {
+        "aggregation_strategy": "class_balanced",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 20.30511070007924,
+            "mean_client_loss": 0.011968733513485456,
+            "client_losses": [
+              0.007948342987713089,
+              0.0007484787738088007,
+              0.02720937877893448
+            ],
+            "param_delta_norm": 1.3777600533861138
+          },
+          {
+            "round": 2,
+            "duration_seconds": 20.87282269995194,
+            "mean_client_loss": 0.005091704294963137,
+            "client_losses": [
+              0.0024858323631839073,
+              0.00041996142044577943,
+              0.012369319101259725
+            ],
+            "param_delta_norm": 0.8840573140166802
+          },
+          {
+            "round": 3,
+            "duration_seconds": 16.961610800004564,
+            "mean_client_loss": 0.0023624194792624285,
+            "client_losses": [
+              0.0007370202197847193,
+              0.00033960444908051667,
+              0.00601063376892205
+            ],
+            "param_delta_norm": 0.6657330109538278
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.3570645769757835,
+          0.5002089934227717,
+          0.14272642960144483
+        ],
+        "total_training_duration_seconds": 58.13983619993087
+      },
+      "applied_aggregation_weights": [
+        0.3570645769757835,
+        0.5002089934227717,
+        0.14272642960144483
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.807352188847475,
+          "val_precision": 0.6828831056438153,
+          "val_recall": 0.9873089641612298,
+          "val_fpr": 0.08229726477901661,
+          "val_accuracy": 0.9282955225504597
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.69,
+          "val_f1": 0.9465439419417647,
+          "val_precision": 0.9374178280305022,
+          "val_recall": 0.9558494950397712,
+          "val_fpr": 0.011454239191465468,
+          "val_accuracy": 0.9835699907513193
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.69,
+          "val_f1": 0.9465439419417647,
+          "val_precision": 0.9374178280305022,
+          "val_recall": 0.9558494950397712,
+          "val_fpr": 0.011454239191465468,
+          "val_accuracy": 0.9835699907513193,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 95934,
+            "FP": 8289,
+            "FN": 237,
+            "TP": 18082
+          },
+          "accuracy": 0.930423854678396,
+          "precision": 0.685677448712601,
+          "recall": 0.9870626125880234,
+          "f1_score": 0.8092190646677109,
+          "fpr": 0.07953138942459918,
+          "roc_auc": 0.9916501940509568,
+          "pr_auc": 0.9589279643561848
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 16615,
+            "FP": 3219,
+            "FN": 237,
+            "TP": 3227
+          },
+          "accuracy": 0.8516610867885656,
+          "precision": 0.5006205398696866,
+          "recall": 0.9315819861431871,
+          "f1_score": 0.6512613521695257,
+          "fpr": 0.16229706564485227,
+          "roc_auc": 0.9545998313135282,
+          "pr_auc": 0.8408898839423513
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.69,
+        "val_f1": 0.9465439419417647,
+        "chronological_test": {
+          "threshold": 0.69,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102904,
+            "FP": 1319,
+            "FN": 760,
+            "TP": 17559
+          },
+          "accuracy": 0.9830343882097566,
+          "precision": 0.9301303104142388,
+          "recall": 0.9585130192696107,
+          "f1_score": 0.944108395838374,
+          "fpr": 0.012655555875382593,
+          "roc_auc": 0.9916501940509568,
+          "pr_auc": 0.9589279643561848
+        },
+        "novel_feature_test": {
+          "threshold": 0.69,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18802,
+            "FP": 1032,
+            "FN": 760,
+            "TP": 2704
+          },
+          "accuracy": 0.9230835264829599,
+          "precision": 0.7237687366167024,
+          "recall": 0.7806004618937644,
+          "f1_score": 0.7511111111111111,
+          "fpr": 0.05203186447514369,
+          "roc_auc": 0.9545998313135282,
+          "pr_auc": 0.8408898839423513
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.69,
+        "val_fpr": 0.011454239191465468,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.69,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102904,
+            "FP": 1319,
+            "FN": 760,
+            "TP": 17559
+          },
+          "accuracy": 0.9830343882097566,
+          "precision": 0.9301303104142388,
+          "recall": 0.9585130192696107,
+          "f1_score": 0.944108395838374,
+          "fpr": 0.012655555875382593,
+          "roc_auc": 0.9916501940509568,
+          "pr_auc": 0.9589279643561848
+        },
+        "novel_feature_test": {
+          "threshold": 0.69,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18802,
+            "FP": 1032,
+            "FN": 760,
+            "TP": 2704
+          },
+          "accuracy": 0.9230835264829599,
+          "precision": 0.7237687366167024,
+          "recall": 0.7806004618937644,
+          "f1_score": 0.7511111111111111,
+          "fpr": 0.05203186447514369,
+          "roc_auc": 0.9545998313135282,
+          "pr_auc": 0.8408898839423513
+        }
+      }
+    },
+    "LinearSGD_equal": {
+      "seed": 100,
+      "variant_id": "LinearSGD_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.6307867999421433,
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.2808871706686415,
+          "val_precision": 0.1633907710280374,
+          "val_recall": 1.0,
+          "val_fpr": 0.9190823774765381,
+          "val_accuracy": 0.2207850497796638
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.99,
+          "val_f1": 0.3633743777835997,
+          "val_precision": 0.24041600462227358,
+          "val_recall": 0.7437661989453928,
+          "val_fpr": 0.4218015561081255,
+          "val_accuracy": 0.6033948098580055
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.99,
+          "val_f1": 0.3633743777835997,
+          "val_precision": 0.24041600462227358,
+          "val_recall": 0.7437661989453928,
+          "val_fpr": 0.4218015561081255,
+          "val_accuracy": 0.6033948098580055,
+          "FPR_CONSTRAINT_INFEASIBLE": true,
+          "feasibility_note": "INFEASIBLE: No threshold achieved FPR <= 5.0% on validation; fallback to argmin FPR."
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 7689,
+            "FP": 96534,
+            "FN": 1,
+            "TP": 18318
+          },
+          "accuracy": 0.21222927649295753,
+          "precision": 0.15949221606937625,
+          "recall": 0.99994541186746,
+          "f1_score": 0.27510494026477234,
+          "fpr": 0.9262254972510866,
+          "roc_auc": 0.7348038934079031,
+          "pr_auc": 0.396859051954932
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 1358,
+            "FP": 18476,
+            "FN": 1,
+            "TP": 3463
+          },
+          "accuracy": 0.20692763327324235,
+          "precision": 0.15784675691690597,
+          "recall": 0.9997113163972287,
+          "f1_score": 0.2726449631933236,
+          "fpr": 0.9315317132197237,
+          "roc_auc": 0.838218835852588,
+          "pr_auc": 0.6165313034267199
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.99,
+        "val_f1": 0.3633743777835997,
+        "chronological_test": {
+          "threshold": 0.99,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 60778,
+            "FP": 43445,
+            "FN": 4880,
+            "TP": 13439
+          },
+          "accuracy": 0.6056454113691633,
+          "precision": 0.23625272484354123,
+          "recall": 0.7336099132048692,
+          "f1_score": 0.35740595454968555,
+          "fpr": 0.41684656937528186,
+          "roc_auc": 0.7348038934079031,
+          "pr_auc": 0.396859051954932
+        },
+        "novel_feature_test": {
+          "threshold": 0.99,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 4936,
+            "FP": 14898,
+            "FN": 115,
+            "TP": 3349
+          },
+          "accuracy": 0.35560992359859217,
+          "precision": 0.1835370197840741,
+          "recall": 0.9668013856812933,
+          "f1_score": 0.3085072083275759,
+          "fpr": 0.7511344156498941,
+          "roc_auc": 0.838218835852588,
+          "pr_auc": 0.6165313034267199
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.99,
+        "val_fpr": 0.4218015561081255,
+        "FPR_CONSTRAINT_INFEASIBLE": true,
+        "feasibility_note": "INFEASIBLE: No threshold achieved FPR <= 5.0% on validation; fallback to argmin FPR.",
+        "chronological_test": {
+          "threshold": 0.99,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 60778,
+            "FP": 43445,
+            "FN": 4880,
+            "TP": 13439
+          },
+          "accuracy": 0.6056454113691633,
+          "precision": 0.23625272484354123,
+          "recall": 0.7336099132048692,
+          "f1_score": 0.35740595454968555,
+          "fpr": 0.41684656937528186,
+          "roc_auc": 0.7348038934079031,
+          "pr_auc": 0.396859051954932
+        },
+        "novel_feature_test": {
+          "threshold": 0.99,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 4936,
+            "FP": 14898,
+            "FN": 115,
+            "TP": 3349
+          },
+          "accuracy": 0.35560992359859217,
+          "precision": 0.1835370197840741,
+          "recall": 0.9668013856812933,
+          "f1_score": 0.3085072083275759,
+          "fpr": 0.7511344156498941,
+          "roc_auc": 0.838218835852588,
+          "pr_auc": 0.6165313034267199
+        }
+      }
+    },
+    "LinearSGD_sample_weighted": {
+      "seed": 100,
+      "variant_id": "LinearSGD_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.7727080000331625,
+      "applied_aggregation_weights": [
+        0.10868396418884863,
+        0.8466001008088712,
+        0.0447159350022802
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.6548996827382815,
+          "val_precision": 0.6548704200178731,
+          "val_recall": 0.6549289480740013,
+          "val_fpr": 0.06195556268548969,
+          "val_accuracy": 0.8949594690169197
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.64,
+          "val_f1": 0.6778131382700803,
+          "val_precision": 0.7233373884833739,
+          "val_recall": 0.6376798641522924,
+          "val_fpr": 0.04377957808614743,
+          "val_accuracy": 0.9077444099885752
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.64,
+          "val_f1": 0.6778131382700803,
+          "val_precision": 0.7233373884833739,
+          "val_recall": 0.6376798641522924,
+          "val_fpr": 0.04377957808614743,
+          "val_accuracy": 0.9077444099885752,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 97285,
+            "FP": 6938,
+            "FN": 6315,
+            "TP": 12004
+          },
+          "accuracy": 0.8918493251293435,
+          "precision": 0.6337239995776581,
+          "recall": 0.6552759430099896,
+          "f1_score": 0.6443197981804031,
+          "fpr": 0.06656879959318,
+          "roc_auc": 0.7422744587085784,
+          "pr_auc": 0.6435074614717802
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 16776,
+            "FP": 3058,
+            "FN": 1550,
+            "TP": 1914
+          },
+          "accuracy": 0.8022147823847541,
+          "precision": 0.38495575221238937,
+          "recall": 0.5525404157043879,
+          "f1_score": 0.45376955903271693,
+          "fpr": 0.15417969143894322,
+          "roc_auc": 0.7977432231400532,
+          "pr_auc": 0.523895026392201
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.64,
+        "val_f1": 0.6778131382700803,
+        "chronological_test": {
+          "threshold": 0.64,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 99615,
+            "FP": 4608,
+            "FN": 6609,
+            "TP": 11710
+          },
+          "accuracy": 0.9084640368200291,
+          "precision": 0.7176124525064346,
+          "recall": 0.6392270320432338,
+          "f1_score": 0.6761555561971302,
+          "fpr": 0.04421288966926686,
+          "roc_auc": 0.7422744587085784,
+          "pr_auc": 0.6435074614717802
+        },
+        "novel_feature_test": {
+          "threshold": 0.64,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18161,
+            "FP": 1673,
+            "FN": 1844,
+            "TP": 1620
+          },
+          "accuracy": 0.8490428362949609,
+          "precision": 0.49195262678408747,
+          "recall": 0.4676674364896074,
+          "f1_score": 0.47950273790143555,
+          "fpr": 0.08435010587879399,
+          "roc_auc": 0.7977432231400532,
+          "pr_auc": 0.523895026392201
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.64,
+        "val_fpr": 0.04377957808614743,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.64,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 99615,
+            "FP": 4608,
+            "FN": 6609,
+            "TP": 11710
+          },
+          "accuracy": 0.9084640368200291,
+          "precision": 0.7176124525064346,
+          "recall": 0.6392270320432338,
+          "f1_score": 0.6761555561971302,
+          "fpr": 0.04421288966926686,
+          "roc_auc": 0.7422744587085784,
+          "pr_auc": 0.6435074614717802
+        },
+        "novel_feature_test": {
+          "threshold": 0.64,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 18161,
+            "FP": 1673,
+            "FN": 1844,
+            "TP": 1620
+          },
+          "accuracy": 0.8490428362949609,
+          "precision": 0.49195262678408747,
+          "recall": 0.4676674364896074,
+          "f1_score": 0.47950273790143555,
+          "fpr": 0.08435010587879399,
+          "roc_auc": 0.7977432231400532,
+          "pr_auc": 0.523895026392201
+        }
+      }
+    },
+    "LinearSGD_class_balanced": {
+      "seed": 100,
+      "variant_id": "LinearSGD_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.7496555999387056,
+      "applied_aggregation_weights": [
+        0.3570645769757835,
+        0.5002089934227717,
+        0.14272642960144483
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.024538794244858327,
+          "val_precision": 0.9928571428571429,
+          "val_recall": 0.012422915363303245,
+          "val_fpr": 1.6042351808775166e-05,
+          "val_accuracy": 0.8496953375768457
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.03,
+          "val_f1": 0.49217691265245783,
+          "val_precision": 0.7918731417244796,
+          "val_recall": 0.35704709983019034,
+          "val_fpr": 0.016844469399213923,
+          "val_accuracy": 0.8878733474783744
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.03,
+          "val_f1": 0.49217691265245783,
+          "val_precision": 0.7918731417244796,
+          "val_recall": 0.35704709983019034,
+          "val_fpr": 0.016844469399213923,
+          "val_accuracy": 0.8878733474783744,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104222,
+            "FP": 1,
+            "FN": 18109,
+            "TP": 210
+          },
+          "accuracy": 0.8522139348141862,
+          "precision": 0.995260663507109,
+          "recall": 0.01146350783339702,
+          "f1_score": 0.02266594711279007,
+          "fpr": 9.594811126142982e-06,
+          "roc_auc": 0.752687526158974,
+          "pr_auc": 0.5571742521184
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19833,
+            "FP": 1,
+            "FN": 3254,
+            "TP": 210
+          },
+          "accuracy": 0.8602884367756889,
+          "precision": 0.995260663507109,
+          "recall": 0.06062355658198614,
+          "f1_score": 0.11428571428571428,
+          "fpr": 5.041847332862761e-05,
+          "roc_auc": 0.8229810166879323,
+          "pr_auc": 0.5667641453167703
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.03,
+        "val_f1": 0.49217691265245783,
+        "chronological_test": {
+          "threshold": 0.03,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102338,
+            "FP": 1885,
+            "FN": 11744,
+            "TP": 6575
+          },
+          "accuracy": 0.8887809893750714,
+          "precision": 0.7771867612293144,
+          "recall": 0.3589169714504067,
+          "f1_score": 0.49105642481048584,
+          "fpr": 0.01808621897277952,
+          "roc_auc": 0.752687526158974,
+          "pr_auc": 0.5571742521184
+        },
+        "novel_feature_test": {
+          "threshold": 0.03,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19311,
+            "FP": 523,
+            "FN": 2236,
+            "TP": 1228
+          },
+          "accuracy": 0.881577817838441,
+          "precision": 0.7013135351227869,
+          "recall": 0.35450346420323325,
+          "f1_score": 0.47094918504314476,
+          "fpr": 0.02636886155087224,
+          "roc_auc": 0.8229810166879323,
+          "pr_auc": 0.5667641453167703
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.03,
+        "val_fpr": 0.016844469399213923,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.03,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 102338,
+            "FP": 1885,
+            "FN": 11744,
+            "TP": 6575
+          },
+          "accuracy": 0.8887809893750714,
+          "precision": 0.7771867612293144,
+          "recall": 0.3589169714504067,
+          "f1_score": 0.49105642481048584,
+          "fpr": 0.01808621897277952,
+          "roc_auc": 0.752687526158974,
+          "pr_auc": 0.5571742521184
+        },
+        "novel_feature_test": {
+          "threshold": 0.03,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19311,
+            "FP": 523,
+            "FN": 2236,
+            "TP": 1228
+          },
+          "accuracy": 0.881577817838441,
+          "precision": 0.7013135351227869,
+          "recall": 0.35450346420323325,
+          "f1_score": 0.47094918504314476,
+          "fpr": 0.02636886155087224,
+          "roc_auc": 0.8229810166879323,
+          "pr_auc": 0.5667641453167703
+        }
+      }
+    }
+  },
+  "2024": {
+    "FedMLP_Binary_Focal_equal": {
+      "seed": 2024,
+      "variant_id": "FedMLP_Binary_Focal_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 49.093882699962705,
+      "training_telemetry": {
+        "aggregation_strategy": "equal",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 15.186558699933812,
+            "mean_client_loss": 0.00330331804288843,
+            "client_losses": [
+              0.007842416176689796,
+              0.0017608329573349471,
+              0.00030670499464054683
+            ],
+            "param_delta_norm": 1.2916405884570321
+          },
+          {
+            "round": 2,
+            "duration_seconds": 21.27184629999101,
+            "mean_client_loss": 0.00993865766754517,
+            "client_losses": [
+              0.029766092118793056,
+              4.226360005271467e-05,
+              7.6172837897428516e-06
+            ],
+            "param_delta_norm": 0.6387699668436075
+          },
+          {
+            "round": 3,
+            "duration_seconds": 12.620706500019878,
+            "mean_client_loss": 0.016058982047777778,
+            "client_losses": [
+              0.04817242023085372,
+              3.810514691788673e-06,
+              7.153977878226723e-07
+            ],
+            "param_delta_norm": 0.441759122417185
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "total_training_duration_seconds": 49.07938889996149
+      },
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.05,
+          "val_f1": 0.4770604583352317,
+          "val_precision": 0.32012595921611786,
+          "val_recall": 0.9358298328715703,
+          "val_fpr": 0.3567498195235422,
+          "val_accuracy": 0.687775420270932
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.06,
+          "val_f1": 0.1399033297529538,
+          "val_precision": 0.2810898300512544,
+          "val_recall": 0.09312717847886316,
+          "val_fpr": 0.04275286757038582,
+          "val_accuracy": 0.825743974756542,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.87997406768564,
+          "pr_auc": 0.510512299496717
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.7836729758845997,
+          "pr_auc": 0.5704446348713941
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.05,
+        "val_f1": 0.4770604583352317,
+        "chronological_test": {
+          "threshold": 0.05,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 66401,
+            "FP": 37822,
+            "FN": 985,
+            "TP": 17334
+          },
+          "accuracy": 0.6833167403828891,
+          "precision": 0.314272245993183,
+          "recall": 0.946230689448114,
+          "f1_score": 0.4718339571282749,
+          "fpr": 0.36289494641297987,
+          "roc_auc": 0.87997406768564,
+          "pr_auc": 0.510512299496717
+        },
+        "novel_feature_test": {
+          "threshold": 0.05,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 13500,
+            "FP": 6334,
+            "FN": 985,
+            "TP": 2479
+          },
+          "accuracy": 0.6858528629066872,
+          "precision": 0.2812890048791558,
+          "recall": 0.7156466512702079,
+          "f1_score": 0.40384458743992835,
+          "fpr": 0.3193506100635273,
+          "roc_auc": 0.7836729758845997,
+          "pr_auc": 0.5704446348713941
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.06,
+        "val_fpr": 0.04275286757038582,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.06,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 99968,
+            "FP": 4255,
+            "FN": 16840,
+            "TP": 1479
+          },
+          "accuracy": 0.8278549395309364,
+          "precision": 0.2579351238228113,
+          "recall": 0.08073584802663901,
+          "f1_score": 0.1229784226499813,
+          "fpr": 0.04082592134173839,
+          "roc_auc": 0.87997406768564,
+          "pr_auc": 0.510512299496717
+        },
+        "novel_feature_test": {
+          "threshold": 0.06,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19298,
+            "FP": 536,
+            "FN": 1985,
+            "TP": 1479
+          },
+          "accuracy": 0.891793286977423,
+          "precision": 0.7339950372208437,
+          "recall": 0.42696304849884525,
+          "f1_score": 0.5398795400620551,
+          "fpr": 0.0270243017041444,
+          "roc_auc": 0.7836729758845997,
+          "pr_auc": 0.5704446348713941
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_sample_weighted": {
+      "seed": 2024,
+      "variant_id": "FedMLP_Binary_Focal_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 22.56226529995911,
+      "training_telemetry": {
+        "aggregation_strategy": "sample_weighted",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 8.840233399998397,
+            "mean_client_loss": 0.00330331804288843,
+            "client_losses": [
+              0.007842416176689796,
+              0.0017608329573349471,
+              0.00030670499464054683
+            ],
+            "param_delta_norm": 1.8315971651269018
+          },
+          {
+            "round": 2,
+            "duration_seconds": 6.849459900055081,
+            "mean_client_loss": 0.04147153804729931,
+            "client_losses": [
+              0.12441405864522112,
+              4.724745754354599e-07,
+              8.302210138650337e-08
+            ],
+            "param_delta_norm": 0.8724468907322661
+          },
+          {
+            "round": 3,
+            "duration_seconds": 6.863433300051838,
+            "mean_client_loss": 0.08748790006556735,
+            "client_losses": [
+              0.2624636973789987,
+              2.3420638973935023e-09,
+              4.756394496931908e-10
+            ],
+            "param_delta_norm": 0.3351152834217588
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.15218779252574227,
+          0.12549504356383362,
+          0.7223171639104241
+        ],
+        "total_training_duration_seconds": 22.553338600089774
+      },
+      "applied_aggregation_weights": [
+        0.15218779252574227,
+        0.12549504356383362,
+        0.7223171639104241
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.930163446520726,
+          "pr_auc": 0.7112365452615885
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8714713108989369,
+          "pr_auc": 0.7330336277495282
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.5,
+        "val_f1": 0.0,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.930163446520726,
+          "pr_auc": 0.7112365452615885
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8714713108989369,
+          "pr_auc": 0.7330336277495282
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.5,
+        "val_fpr": 0.0,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.930163446520726,
+          "pr_auc": 0.7112365452615885
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.8714713108989369,
+          "pr_auc": 0.7330336277495282
+        }
+      }
+    },
+    "FedMLP_Binary_Focal_class_balanced": {
+      "seed": 2024,
+      "variant_id": "FedMLP_Binary_Focal_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "FedMLP",
+      "loss": "BinaryFocalLoss(gamma=2.0, alpha=0.75)",
+      "training_duration_seconds": 22.676962099969387,
+      "training_telemetry": {
+        "aggregation_strategy": "class_balanced",
+        "rounds": [
+          {
+            "round": 1,
+            "duration_seconds": 7.145540000055917,
+            "mean_client_loss": 0.00330331804288843,
+            "client_losses": [
+              0.007842416176689796,
+              0.0017608329573349471,
+              0.00030670499464054683
+            ],
+            "param_delta_norm": 1.177779084706934
+          },
+          {
+            "round": 2,
+            "duration_seconds": 7.743628500029445,
+            "mean_client_loss": 0.002162954954473611,
+            "client_losses": [
+              0.0058153082548327096,
+              0.0005702268385836605,
+              0.00010332977000446352
+            ],
+            "param_delta_norm": 0.6131928078376955
+          },
+          {
+            "round": 3,
+            "duration_seconds": 7.781926200026646,
+            "mean_client_loss": 0.0017980527405190296,
+            "client_losses": [
+              0.005018572291749391,
+              0.00031581863847194897,
+              5.976729133574962e-05
+            ],
+            "param_delta_norm": 0.4534141128773292
+          }
+        ],
+        "aggregation_weights_applied": [
+          0.500001415528346,
+          0.07401089956826386,
+          0.4259876849033902
+        ],
+        "total_training_duration_seconds": 22.671333600068465
+      },
+      "applied_aggregation_weights": [
+        0.500001415528346,
+        0.07401089956826386,
+        0.4259876849033902
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.004102747056724938,
+          "val_precision": 1.0,
+          "val_recall": 0.0020555903119134863,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8481312224579729
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.37,
+          "val_f1": 0.48843721334427653,
+          "val_precision": 0.33459007176637895,
+          "val_recall": 0.9041916167664671,
+          "val_fpr": 0.3227721183925564,
+          "val_accuracy": 0.7117675860943365
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.4,
+          "val_f1": 0.4313348416289593,
+          "val_precision": 0.5874287474965336,
+          "val_recall": 0.34078112431852714,
+          "val_fpr": 0.04296141814389989,
+          "val_accuracy": 0.8632555356074207,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104222,
+            "FP": 1,
+            "FN": 18273,
+            "TP": 46
+          },
+          "accuracy": 0.8508756181554079,
+          "precision": 0.9787234042553191,
+          "recall": 0.0025110540968393473,
+          "f1_score": 0.005009256234346074,
+          "fpr": 9.594811126142982e-06,
+          "roc_auc": 0.8195774701404819,
+          "pr_auc": 0.448610905737465
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19833,
+            "FP": 1,
+            "FN": 3418,
+            "TP": 46
+          },
+          "accuracy": 0.8532492059404241,
+          "precision": 0.9787234042553191,
+          "recall": 0.013279445727482679,
+          "f1_score": 0.026203360865850185,
+          "fpr": 5.041847332862761e-05,
+          "roc_auc": 0.7682134406101824,
+          "pr_auc": 0.5529049041999954
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.37,
+        "val_f1": 0.48843721334427653,
+        "chronological_test": {
+          "threshold": 0.37,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 70451,
+            "FP": 33772,
+            "FN": 1490,
+            "TP": 16829
+          },
+          "accuracy": 0.7122455974278207,
+          "precision": 0.33258236003241043,
+          "recall": 0.9186636825154212,
+          "f1_score": 0.4883633197910621,
+          "fpr": 0.3240359613521008,
+          "roc_auc": 0.8195774701404819,
+          "pr_auc": 0.448610905737465
+        },
+        "novel_feature_test": {
+          "threshold": 0.37,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 15727,
+            "FP": 4107,
+            "FN": 1490,
+            "TP": 1974
+          },
+          "accuracy": 0.759764786676968,
+          "precision": 0.32461766156882094,
+          "recall": 0.5698614318706697,
+          "f1_score": 0.41361969617600836,
+          "fpr": 0.20706866996067358,
+          "roc_auc": 0.7682134406101824,
+          "pr_auc": 0.5529049041999954
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.4,
+        "val_fpr": 0.04296141814389989,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.4,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 100142,
+            "FP": 4081,
+            "FN": 12276,
+            "TP": 6043
+          },
+          "accuracy": 0.8665192342217363,
+          "precision": 0.5968984591070723,
+          "recall": 0.32987608493913423,
+          "f1_score": 0.42492001546953556,
+          "fpr": 0.039156424205789506,
+          "roc_auc": 0.8195774701404819,
+          "pr_auc": 0.448610905737465
+        },
+        "novel_feature_test": {
+          "threshold": 0.4,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19517,
+            "FP": 317,
+            "FN": 2164,
+            "TP": 1300
+          },
+          "accuracy": 0.8935101725469997,
+          "precision": 0.8039579468150897,
+          "recall": 0.37528868360277134,
+          "f1_score": 0.5117102932493603,
+          "fpr": 0.015982656045174952,
+          "roc_auc": 0.7682134406101824,
+          "pr_auc": 0.5529049041999954
+        }
+      }
+    },
+    "LinearSGD_equal": {
+      "seed": 2024,
+      "variant_id": "LinearSGD_equal",
+      "aggregation_strategy": "equal",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.5141636000480503,
+      "applied_aggregation_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.690399128990389,
+          "pr_auc": 0.4243372718794902
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.6802422141883873,
+          "pr_auc": 0.3548736152253592
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.5,
+        "val_f1": 0.0,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.690399128990389,
+          "pr_auc": 0.4243372718794902
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.6802422141883873,
+          "pr_auc": 0.3548736152253592
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.5,
+        "val_fpr": 0.0,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.690399128990389,
+          "pr_auc": 0.4243372718794902
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.6802422141883873,
+          "pr_auc": 0.3548736152253592
+        }
+      }
+    },
+    "LinearSGD_sample_weighted": {
+      "seed": 2024,
+      "variant_id": "LinearSGD_sample_weighted",
+      "aggregation_strategy": "sample_weighted",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.4815593999810517,
+      "applied_aggregation_weights": [
+        0.15218779252574227,
+        0.12549504356383362,
+        0.7223171639104241
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5988375512615904,
+          "pr_auc": 0.31213404108195575
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.7978065227764579,
+          "pr_auc": 0.5897031025782412
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.5,
+        "val_f1": 0.0,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5988375512615904,
+          "pr_auc": 0.31213404108195575
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.7978065227764579,
+          "pr_auc": 0.5897031025782412
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.5,
+        "val_fpr": 0.0,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5988375512615904,
+          "pr_auc": 0.31213404108195575
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.7978065227764579,
+          "pr_auc": 0.5897031025782412
+        }
+      }
+    },
+    "LinearSGD_class_balanced": {
+      "seed": 2024,
+      "variant_id": "LinearSGD_class_balanced",
+      "aggregation_strategy": "class_balanced",
+      "model_family": "LinearSGD",
+      "loss": "log_loss",
+      "training_duration_seconds": 0.45583089999854565,
+      "applied_aggregation_weights": [
+        0.500001415528346,
+        0.07401089956826386,
+        0.4259876849033902
+      ],
+      "calibration": {
+        "policy_default_050": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_f1_optimal": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983
+        },
+        "policy_fpr_constrained": {
+          "threshold": 0.5,
+          "val_f1": 0.0,
+          "val_precision": 0.0,
+          "val_recall": 0.0,
+          "val_fpr": 0.0,
+          "val_accuracy": 0.8478183994341983,
+          "FPR_CONSTRAINT_INFEASIBLE": false,
+          "feasibility_note": "Constraint FPR <= 5.0% achieved on validation"
+        }
+      },
+      "threshold_050": {
+        "threshold": 0.5,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5319863272323025,
+          "pr_auc": 0.25658790899480977
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.42354403849875444,
+          "pr_auc": 0.14012325256277325
+        }
+      },
+      "threshold_f1_optimal": {
+        "threshold": 0.5,
+        "val_f1": 0.0,
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5319863272323025,
+          "pr_auc": 0.25658790899480977
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.42354403849875444,
+          "pr_auc": 0.14012325256277325
+        }
+      },
+      "threshold_fpr_constrained": {
+        "threshold": 0.5,
+        "val_fpr": 0.0,
+        "FPR_CONSTRAINT_INFEASIBLE": false,
+        "feasibility_note": "Constraint FPR <= 5.0% achieved on validation",
+        "chronological_test": {
+          "threshold": 0.5,
+          "total_samples": 122542,
+          "confusion_matrix": {
+            "TN": 104223,
+            "FP": 0,
+            "FN": 18319,
+            "TP": 0
+          },
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.5319863272323025,
+          "pr_auc": 0.25658790899480977
+        },
+        "novel_feature_test": {
+          "threshold": 0.5,
+          "total_samples": 23298,
+          "confusion_matrix": {
+            "TN": 19834,
+            "FP": 0,
+            "FN": 3464,
+            "TP": 0
+          },
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "fpr": 0.0,
+          "roc_auc": 0.42354403849875444,
+          "pr_auc": 0.14012325256277325
+        }
+      }
+    }
+  }
+}

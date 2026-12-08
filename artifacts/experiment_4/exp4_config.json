@@ -1,0 +1,31 @@
+{
+  "experiment_id": "EXP-04-EXTREME-NON-IID-AGGREGATION",
+  "timestamp": "2026-10-24T13:21:16.933534+00:00",
+  "seeds": [
+    42,
+    100,
+    2024
+  ],
+  "dirichlet_alpha": 0.1,
+  "aggregation_strategies_evaluated": [
+    "equal",
+    "sample_weighted",
+    "class_balanced"
+  ],
+  "variants_evaluated": [
+    "FedMLP_Binary_Focal_equal",
+    "FedMLP_Binary_Focal_sample_weighted",
+    "FedMLP_Binary_Focal_class_balanced",
+    "LinearSGD_equal",
+    "LinearSGD_sample_weighted",
+    "LinearSGD_class_balanced"
+  ],
+  "total_training_runs": 18,
+  "total_test_evaluations": 108,
+  "hardware_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.13.3",
+    "torch_version": "2.11.0+cpu"
+  }
+}

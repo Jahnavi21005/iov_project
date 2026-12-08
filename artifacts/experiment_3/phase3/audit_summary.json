@@ -1,0 +1,55 @@
+{
+  "actual_runs": 108,
+  "expected_runs": 108,
+  "missing_runs": [],
+  "duplicate_runs": [],
+  "non_finite_values_count": 0,
+  "discrepancies_count": 0,
+  "val_rankings": [
+    {
+      "variant": "FedMLP_Binary_Focal_Equal",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.9140594322790832
+    },
+    {
+      "variant": "FedMLP_Equal_Client_FedAvg",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.8940087316781662
+    },
+    {
+      "variant": "FedMLP_Combined_Weighted_Equal",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.8927916394902294
+    },
+    {
+      "variant": "FedMLP_Class_Weighted_FedAvg",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.8549897428489621
+    },
+    {
+      "variant": "FedMLP_Standard_FedAvg",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.8210833543142825
+    },
+    {
+      "variant": "LinearSGD_Standard_FedAvg",
+      "infeasible_seeds": 0,
+      "avg_val_f1": 0.5838865152127828
+    },
+    {
+      "variant": "LinearSGD_Equal_Client_FedAvg",
+      "infeasible_seeds": 1,
+      "avg_val_f1": 0.5886663202444169
+    },
+    {
+      "variant": "LinearSGD_Class_Weighted_FedAvg",
+      "infeasible_seeds": 1,
+      "avg_val_f1": 0.4112710804853196
+    },
+    {
+      "variant": "LinearSGD_Combined_Weighted_Equal",
+      "infeasible_seeds": 3,
+      "avg_val_f1": 0.427470244151224
+    }
+  ]
+}

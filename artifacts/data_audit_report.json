@@ -1,0 +1,277 @@
+{
+  "status": "SUCCESS",
+  "archive_status": {
+    "archive_file": "normal_run_data.7z",
+    "archive_size_bytes": 7510943,
+    "extracted_file": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\normal_run_data\\normal_run_data.txt",
+    "extracted_size_bytes": 87371776,
+    "is_completely_extracted": true,
+    "duplicate_extraction_needed": false,
+    "notes": "normal_run_data.7z is already completely extracted (87,371,776 bytes). No duplicate extraction needed."
+  },
+  "total_attack_csvs": 4,
+  "total_attack_csv_frames": 16569475,
+  "total_normal_frames": 14237958,
+  "total_attack_frames": 2331517,
+  "overall_normal_percentage": 85.93,
+  "overall_attack_percentage": 14.07,
+  "canonical_schema": [
+    "Timestamp",
+    "CAN_ID",
+    "DLC",
+    "DATA_0",
+    "DATA_1",
+    "DATA_2",
+    "DATA_3",
+    "DATA_4",
+    "DATA_5",
+    "DATA_6",
+    "DATA_7",
+    "Flag"
+  ],
+  "binary_label_mapping": {
+    "R": 0,
+    "T": 1
+  },
+  "csv_datasets": [
+    {
+      "file_name": "DoS_dataset.csv",
+      "file_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\DoS_dataset.csv",
+      "file_size_bytes": 190058708,
+      "file_size_mb": 181.25,
+      "total_rows": 3665771,
+      "has_header_row": false,
+      "column_length_distribution": {
+        "12": 3634583,
+        "6": 31188
+      },
+      "dlc_distribution": {
+        "8": 3634583,
+        "2": 31188
+      },
+      "empty_fields_count": 0,
+      "sample_checked_for_duplicates": 500000,
+      "exact_duplicate_rows_in_sample": 0,
+      "payload_duplicates_in_sample_excluding_time": 470206,
+      "payload_duplicate_rate_pct": 94.04,
+      "class_distribution": {
+        "counts": {
+          "R": 3078250,
+          "T": 587521
+        },
+        "percentages": {
+          "R": 83.97,
+          "T": 16.03
+        },
+        "binary_mapping": {
+          "R": 0,
+          "T": 1
+        },
+        "normal_label": "R",
+        "attack_label": "T"
+      },
+      "sample_row": [
+        "1478198376.389427",
+        "0316",
+        "8",
+        "05",
+        "21",
+        "68",
+        "09",
+        "21",
+        "21",
+        "00",
+        "6f",
+        "R"
+      ],
+      "leakage_checks": [
+        "Filename is NOT used as an input feature (prevents synthetic target leakage).",
+        "Raw sequential timestamp is flagged for removal (prevents temporal interval overfitting).",
+        "Model features restricted strictly to CAN bus telemetry: CAN_ID, DLC, DATA_0..DATA_7."
+      ]
+    },
+    {
+      "file_name": "Fuzzy_dataset.csv",
+      "file_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\Fuzzy_dataset.csv",
+      "file_size_bytes": 198520767,
+      "file_size_mb": 189.32,
+      "total_rows": 3838860,
+      "has_header_row": false,
+      "column_length_distribution": {
+        "12": 3751024,
+        "9": 53451,
+        "6": 34382,
+        "10": 3
+      },
+      "dlc_distribution": {
+        "8": 3751024,
+        "5": 53451,
+        "2": 34382,
+        "6": 3
+      },
+      "empty_fields_count": 0,
+      "sample_checked_for_duplicates": 500000,
+      "exact_duplicate_rows_in_sample": 0,
+      "payload_duplicates_in_sample_excluding_time": 387161,
+      "payload_duplicate_rate_pct": 77.43,
+      "class_distribution": {
+        "counts": {
+          "R": 3347013,
+          "T": 491847
+        },
+        "percentages": {
+          "R": 87.19,
+          "T": 12.81
+        },
+        "binary_mapping": {
+          "R": 0,
+          "T": 1
+        },
+        "normal_label": "R",
+        "attack_label": "T"
+      },
+      "sample_row": [
+        "1478195721.903877",
+        "0545",
+        "8",
+        "d8",
+        "00",
+        "00",
+        "8a",
+        "00",
+        "00",
+        "00",
+        "00",
+        "R"
+      ],
+      "leakage_checks": [
+        "Filename is NOT used as an input feature (prevents synthetic target leakage).",
+        "Raw sequential timestamp is flagged for removal (prevents temporal interval overfitting).",
+        "Model features restricted strictly to CAN bus telemetry: CAN_ID, DLC, DATA_0..DATA_7."
+      ]
+    },
+    {
+      "file_name": "gear_dataset.csv",
+      "file_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\gear_dataset.csv",
+      "file_size_bytes": 230320414,
+      "file_size_mb": 219.65,
+      "total_rows": 4443142,
+      "has_header_row": false,
+      "column_length_distribution": {
+        "12": 4402977,
+        "6": 40165
+      },
+      "dlc_distribution": {
+        "8": 4402977,
+        "2": 40165
+      },
+      "empty_fields_count": 0,
+      "sample_checked_for_duplicates": 500000,
+      "exact_duplicate_rows_in_sample": 0,
+      "payload_duplicates_in_sample_excluding_time": 451613,
+      "payload_duplicate_rate_pct": 90.32,
+      "class_distribution": {
+        "counts": {
+          "R": 3845890,
+          "T": 597252
+        },
+        "percentages": {
+          "R": 86.56,
+          "T": 13.44
+        },
+        "binary_mapping": {
+          "R": 0,
+          "T": 1
+        },
+        "normal_label": "R",
+        "attack_label": "T"
+      },
+      "sample_row": [
+        "1478193190.056566",
+        "0140",
+        "8",
+        "00",
+        "00",
+        "00",
+        "00",
+        "10",
+        "29",
+        "2a",
+        "24",
+        "R"
+      ],
+      "leakage_checks": [
+        "Filename is NOT used as an input feature (prevents synthetic target leakage).",
+        "Raw sequential timestamp is flagged for removal (prevents temporal interval overfitting).",
+        "Model features restricted strictly to CAN bus telemetry: CAN_ID, DLC, DATA_0..DATA_7."
+      ]
+    },
+    {
+      "file_name": "RPM_dataset.csv",
+      "file_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\RPM_dataset.csv",
+      "file_size_bytes": 239581936,
+      "file_size_mb": 228.48,
+      "total_rows": 4621702,
+      "has_header_row": false,
+      "column_length_distribution": {
+        "12": 4580226,
+        "6": 41476
+      },
+      "dlc_distribution": {
+        "8": 4580226,
+        "2": 41476
+      },
+      "empty_fields_count": 0,
+      "sample_checked_for_duplicates": 500000,
+      "exact_duplicate_rows_in_sample": 0,
+      "payload_duplicates_in_sample_excluding_time": 472654,
+      "payload_duplicate_rate_pct": 94.53,
+      "class_distribution": {
+        "counts": {
+          "R": 3966805,
+          "T": 654897
+        },
+        "percentages": {
+          "R": 85.83,
+          "T": 14.17
+        },
+        "binary_mapping": {
+          "R": 0,
+          "T": 1
+        },
+        "normal_label": "R",
+        "attack_label": "T"
+      },
+      "sample_row": [
+        "1478191030.045114",
+        "0316",
+        "8",
+        "05",
+        "22",
+        "68",
+        "09",
+        "22",
+        "20",
+        "00",
+        "75",
+        "R"
+      ],
+      "leakage_checks": [
+        "Filename is NOT used as an input feature (prevents synthetic target leakage).",
+        "Raw sequential timestamp is flagged for removal (prevents temporal interval overfitting).",
+        "Model features restricted strictly to CAN bus telemetry: CAN_ID, DLC, DATA_0..DATA_7."
+      ]
+    }
+  ],
+  "normal_run_data": {
+    "file_name": "normal_run_data.txt",
+    "file_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\data\\raw\\normal_run_data\\normal_run_data.txt",
+    "file_size_bytes": 87371776,
+    "file_size_mb": 83.32,
+    "total_rows": 988872,
+    "valid_parsed_rows": 988871,
+    "malformed_rows": 1,
+    "format": "Space-delimited text log with Timestamp, ID, DLC, DATA bytes",
+    "implied_label": "R (Normal traffic only, 100% Benign)"
+  }
+}

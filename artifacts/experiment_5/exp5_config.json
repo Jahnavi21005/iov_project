@@ -1,0 +1,47 @@
+{
+  "experiment_id": "EXP-05-FEDPROX-CB-SCALING",
+  "timestamp": "2026-10-24T14:59:06.665441+00:00",
+  "seeds": [
+    42,
+    100,
+    2024
+  ],
+  "dirichlet_alpha": 0.1,
+  "round_scaling_settings": [
+    3,
+    5,
+    10,
+    20
+  ],
+  "fedprox_mu_settings": [
+    0.0,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "fedprox_base_rounds": 5,
+  "variants_evaluated": [
+    "CB_FedAvg_R3",
+    "CB_FedAvg_R5",
+    "CB_FedAvg_R10",
+    "CB_FedAvg_R20",
+    "FedProx_CB_R5_mu0.001",
+    "FedProx_CB_R5_mu0.01",
+    "FedProx_CB_R5_mu0.1"
+  ],
+  "total_training_runs": 21,
+  "total_test_evaluations": 126,
+  "dataset_samples": {
+    "train_subset": 416630,
+    "val_calibration": 73524,
+    "chronological_test": 122542,
+    "novel_feature_test": 23298
+  },
+  "hardware_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.13.3",
+    "torch_version": "2.11.0+cpu",
+    "onnxruntime_version": "1.31.0"
+  }
+}

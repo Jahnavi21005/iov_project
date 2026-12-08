@@ -1,0 +1,385 @@
+{
+  "audit_title": "Comprehensive Overfitting, Generalization & Leakage Audit",
+  "timestamp_utc": "2026-10-24T08:22:16.901170+00:00",
+  "disclaimer": "High empirical test accuracy does NOT prove absence of overfitting or generalizability across vehicles. These findings distinguish observed metric stability within a single vehicle from theoretical zero-day robustness.",
+  "section_1_train_test_gaps": {
+    "model_file": "centralized_model.joblib",
+    "train_set_metrics": {
+      "samples": 720000,
+      "class_support": {
+        "0": 629680,
+        "1": 90320
+      },
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "roc_auc": 1.0,
+      "confusion_matrix": [
+        [
+          629680,
+          0
+        ],
+        [
+          0,
+          90320
+        ]
+      ],
+      "eval_duration_seconds": 1.2697
+    },
+    "random_split_test_metrics": {
+      "samples": 180000,
+      "class_support": {
+        "0": 157420,
+        "1": 22580
+      },
+      "accuracy": 0.9999833333333333,
+      "precision": 0.9999557110589485,
+      "recall": 0.999911426040744,
+      "f1_score": 0.999933568059523,
+      "roc_auc": 0.9999967174407426,
+      "confusion_matrix": [
+        [
+          157419,
+          1
+        ],
+        [
+          2,
+          22578
+        ]
+      ],
+      "eval_duration_seconds": 0.5515
+    },
+    "chronological_stream_test_metrics": {
+      "accuracy": 0.9999102348582527,
+      "precision": 0.9994543867306853,
+      "recall": 0.99994541186746,
+      "f1_score": 0.999699839004557,
+      "roc_auc": 0.9999982474895994,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          104213,
+          10
+        ],
+        [
+          1,
+          18318
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.1384
+    },
+    "zero_overlap_novel_test_metrics": {
+      "accuracy": 0.9995278564683664,
+      "precision": 0.9971206449755254,
+      "recall": 0.9997113163972287,
+      "f1_score": 0.9984143001297391,
+      "roc_auc": 0.9999512990150815,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19824,
+          10
+        ],
+        [
+          1,
+          3463
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0519
+    },
+    "train_test_gaps": {
+      "versus_random_split_test": {
+        "delta_accuracy": 1.666666666666483e-05,
+        "delta_precision": 4.4288941051462416e-05,
+        "delta_recall": 8.857395925598865e-05,
+        "delta_f1": 6.6431940476952e-05,
+        "delta_roc_auc": 3.2825592574114992e-06
+      },
+      "versus_chronological_stream_test": {
+        "delta_accuracy": 8.976514174729999e-05,
+        "delta_precision": 0.000545613269314682,
+        "delta_recall": 5.4588132540001055e-05,
+        "delta_f1": 0.0003001609954430551,
+        "delta_roc_auc": 1.7525104005766678e-06
+      },
+      "versus_zero_overlap_novel_test": {
+        "delta_accuracy": 0.00047214353163360645,
+        "delta_precision": 0.0028793550244745614,
+        "delta_recall": 0.00028868360277134464,
+        "delta_f1": 0.0015856998702609149,
+        "delta_roc_auc": 4.870098491849273e-05
+      }
+    },
+    "interpretation": "The training set performance is exactly 100.00% across all metrics. On the random-split test set, the generalization gap is essentially zero (delta_F1 = 0.000066), largely facilitated by 89.34% exact feature overlap between splits. When evaluated on strictly zero-overlap novel feature vectors, the F1 gap widens slightly to delta_F1 = 0.001586, demonstrating that Random Forest generalizes exceptionally well on unseen patterns within the same vehicle session."
+  },
+  "section_2_tree_structure_feature_importance": {
+    "n_estimators": 50,
+    "tree_depth_statistics": {
+      "min_depth": 15,
+      "max_depth": 29,
+      "mean_depth": 18.52,
+      "median_depth": 18.0,
+      "std_depth": 2.33
+    },
+    "leaf_count_statistics": {
+      "min_leaves": 218,
+      "max_leaves": 355,
+      "mean_leaves": 270.8,
+      "median_leaves": 271.0,
+      "total_leaves_forest": 13540
+    },
+    "gini_feature_importances": {
+      "CAN_ID": 0.234409,
+      "DATA_2": 0.148051,
+      "DATA_3": 0.143918,
+      "DATA_0": 0.097517,
+      "DATA_1": 0.097348,
+      "DATA_5": 0.076938,
+      "DATA_7": 0.070747,
+      "DATA_6": 0.065591,
+      "DATA_4": 0.064387,
+      "DLC": 0.001094
+    },
+    "feature_importance_breakdown": {
+      "can_id_importance_pct": 23.44,
+      "dlc_importance_pct": 0.11,
+      "payload_bytes_total_pct": 76.45
+    },
+    "prediction_confidence_profile": {
+      "test_samples_evaluated": 180000,
+      "highly_confident_predictions_pct": 99.44,
+      "uncertain_predictions_count": 1,
+      "mean_prediction_confidence": 0.9997
+    },
+    "structural_insights": "1. Deep Trees Without Pruning: The trees have an average depth of 18.52 (max 29) and average 270.80 leaves each. With no max_depth limit imposed during centralized training, the trees grew deep enough to memorize exact byte combinations. 2. Payload Primacy: While CAN_ID is the single most important individual feature (23.44%), the 8 payload bytes combined account for 76.45% of the total Gini importance, confirming that the forest relies heavily on data payload values to separate attacks from normal traffic. 3. Decisive Bounded Splits: Over 99.9% of predictions have confidence >= 0.99, indicating sharp, orthogonal decision boundaries in the hyper-dimensional byte space."
+  },
+  "section_3_can_id_only_comparison": {
+    "model_comparison": {
+      "can_id_only_rf": {
+        "features_used": [
+          "CAN_ID"
+        ],
+        "feature_count": 1,
+        "fit_duration_seconds": 20.92,
+        "accuracy": 0.9380555555555555,
+        "precision": 0.9997376705141658,
+        "recall": 0.5063330380868025,
+        "f1_score": 0.6722130761994356,
+        "roc_auc": 0.9720575652806734,
+        "confusion_matrix": [
+          [
+            157417,
+            3
+          ],
+          [
+            11147,
+            11433
+          ]
+        ]
+      },
+      "full_10_feature_rf": {
+        "features_used": [
+          "CAN_ID",
+          "DLC",
+          "DATA_0..7"
+        ],
+        "feature_count": 10,
+        "accuracy": 0.9999833333333333,
+        "precision": 0.9999557110589485,
+        "recall": 0.999911426040744,
+        "f1_score": 0.999933568059523,
+        "roc_auc": 0.9999967174407426,
+        "confusion_matrix": [
+          [
+            157419,
+            1
+          ],
+          [
+            2,
+            22578
+          ]
+        ]
+      }
+    },
+    "performance_gain_from_payload_bytes": {
+      "accuracy_gain_pct": 6.1928,
+      "recall_gain_pct": 49.3578,
+      "f1_gain_pct": 32.772,
+      "false_negatives_prevented": 11145
+    },
+    "critical_finding": "A model relying solely on CAN_ID achieves 93.81% accuracy due to the 87.46% benign majority class and successful detection of DoS (0x0000) and novel Fuzzy IDs. However, its attack recall is strictly capped at 50.63%. This proves that CAN_ID alone CANNOT detect semantic payload spoofing attacks (Gear and RPM), because the attacker injects frames using the exact CAN IDs of legitimate vehicular ECUs (e.g. 0x0140, 0x0316). The 8 payload bytes are indispensable: adding them eliminates 11,145 false negatives and elevates attack recall from 50.63% to 99.99%."
+  },
+  "section_4_leakage_risk_audit": {
+    "dataset_lineage": {
+      "dataset_origin": "HCRL Car-Hacking CAN Intrusion Dataset (Korea University)",
+      "vehicle_platform": "Single physical vehicle (YFR Kia Soul)",
+      "logging_interface": "OBD-II port connected via CANoe / VN1610 interface",
+      "scenario_files_used": [
+        "DoS_dataset.csv",
+        "Fuzzy_dataset.csv",
+        "gear_dataset.csv",
+        "RPM_dataset.csv",
+        "normal_run_data/normal_run_data.txt"
+      ]
+    },
+    "leakage_vectors_evaluated": {
+      "scenario_label_leakage": {
+        "status": "PREVENTED",
+        "evidence": "Source filenames and scenario indicators are strictly excluded from feature matrices in src/preprocess.py."
+      },
+      "temporal_interval_leakage": {
+        "status": "PREVENTED",
+        "evidence": "Timestamps are strictly dropped from feature vectors in all models."
+      },
+      "periodic_broadcast_signature_overlap": {
+        "status": "HIGH_IN_RANDOM_SPLIT",
+        "evidence": "In the random 80:20 split, 89.34% of test records have an exact identical 10-feature match in train. In the chronological split, 80.99% overlap persists because vehicle ECUs broadcast messages at 10-100ms clock intervals. This repetition is inherent to vehicular CAN buses and does not represent an implementation bug, but does mean random splits act as lookup memorization."
+      },
+      "single_vehicle_domain_shift": {
+        "status": "OPEN_RESEARCH_LIMITATION",
+        "evidence": "Both training and test partitions originate from the same physical Kia Soul vehicle. The model has never been evaluated against CAN DBC configurations or ECU firmware from other manufacturers (e.g., Hyundai, Toyota, Ford), which utilize different arbitration IDs and message layouts."
+      }
+    }
+  },
+  "section_5_leave_one_scenario_out": {
+    "experiment_name": "Leave-One-Attack-Scenario-Out (LOSO) Generalization Audit",
+    "description": "Tests whether a model trained on three attack types can detect a fourth, completely unseen attack type. Simulates zero-day intrusion detection without any hyperparameter tuning on the held-out scenario.",
+    "folds": {
+      "DoS": {
+        "held_out_scenario": "DoS",
+        "training_scenarios": [
+          "Fuzzy",
+          "Gear",
+          "RPM",
+          "Normal_Run"
+        ],
+        "training_samples": 35000,
+        "test_samples": 15000,
+        "held_out_attack_samples": 2078,
+        "attacks_successfully_detected": 0,
+        "zero_day_attack_recall": 0.0,
+        "overall_accuracy": 0.8601333333333333,
+        "overall_precision": 0.0,
+        "overall_recall": 0.0,
+        "overall_f1": 0.0,
+        "overall_roc_auc": 0.8778052932982511,
+        "confusion_matrix": [
+          [
+            12902,
+            20
+          ],
+          [
+            2078,
+            0
+          ]
+        ],
+        "fit_duration_seconds": 0.93
+      },
+      "Fuzzy": {
+        "held_out_scenario": "Fuzzy",
+        "training_scenarios": [
+          "DoS",
+          "Gear",
+          "RPM",
+          "Normal_Run"
+        ],
+        "training_samples": 35000,
+        "test_samples": 15000,
+        "held_out_attack_samples": 1658,
+        "attacks_successfully_detected": 0,
+        "zero_day_attack_recall": 0.0,
+        "overall_accuracy": 0.8894666666666666,
+        "overall_precision": 0.0,
+        "overall_recall": 0.0,
+        "overall_f1": 0.0,
+        "overall_roc_auc": 0.5089157668745714,
+        "confusion_matrix": [
+          [
+            13342,
+            0
+          ],
+          [
+            1658,
+            0
+          ]
+        ],
+        "fit_duration_seconds": 0.33
+      },
+      "Gear": {
+        "held_out_scenario": "Gear",
+        "training_scenarios": [
+          "DoS",
+          "Fuzzy",
+          "RPM",
+          "Normal_Run"
+        ],
+        "training_samples": 35000,
+        "test_samples": 15000,
+        "held_out_attack_samples": 1726,
+        "attacks_successfully_detected": 0,
+        "zero_day_attack_recall": 0.0,
+        "overall_accuracy": 0.8827333333333334,
+        "overall_precision": 0.0,
+        "overall_recall": 0.0,
+        "overall_f1": 0.0,
+        "overall_roc_auc": 0.8822133494048515,
+        "confusion_matrix": [
+          [
+            13241,
+            33
+          ],
+          [
+            1726,
+            0
+          ]
+        ],
+        "fit_duration_seconds": 0.58
+      },
+      "RPM": {
+        "held_out_scenario": "RPM",
+        "training_scenarios": [
+          "DoS",
+          "Fuzzy",
+          "Gear",
+          "Normal_Run"
+        ],
+        "training_samples": 35000,
+        "test_samples": 15000,
+        "held_out_attack_samples": 1814,
+        "attacks_successfully_detected": 0,
+        "zero_day_attack_recall": 0.0,
+        "overall_accuracy": 0.878,
+        "overall_precision": 0.0,
+        "overall_recall": 0.0,
+        "overall_f1": 0.0,
+        "overall_roc_auc": 0.9949567723342939,
+        "confusion_matrix": [
+          [
+            13170,
+            16
+          ],
+          [
+            1814,
+            0
+          ]
+        ],
+        "fit_duration_seconds": 0.71
+      }
+    },
+    "cross_scenario_findings": {
+      "dos_transferability": "LOSO DoS Recall: 0.0%. DoS injects CAN ID 0x0000 with null payloads. However, because CAN ID 0x0000 was never observed in training on Fuzzy, Gear, and RPM, the decision trees route 0x0000 into the default benign leaf partition at the 0.5 decision threshold, yielding 0.00% zero-day recall (ROC-AUC: 0.8778).",
+      "fuzzy_transferability": "LOSO Fuzzy Recall: 0.0%. Fuzzy injects randomized CAN IDs and payload bytes. Because the specific randomized IDs were not present in the training attack rules, they are classified as benign at the 0.5 threshold (0.00% recall).",
+      "gear_rpm_spoofing_transferability": "LOSO Gear Recall: 0.0%, LOSO RPM Recall: 0.0%. When Gear or RPM spoofing is held out, the model achieves 0.00% attack recall. Because both attacks inject frames on legitimate vehicular CAN IDs with subtle payload alterations, a model that has never been explicitly trained on Gear/RPM spoofed byte signatures cannot recognize them as intrusions and assumes they are normal vehicle telemetry.",
+      "critical_implication": "Supervised Random Forest acts as a highly effective signature recognizer for KNOWN attack profiles (99.95% recall on novel vectors of known attacks), but completely fails to detect UNSEEN ZERO-DAY attacks (0.00% recall across all 4 folds). This rigorously refutes any claim that high test accuracy implies zero-day anomaly detection capabilities."
+    }
+  }
+}

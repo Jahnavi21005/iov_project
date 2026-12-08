@@ -1,0 +1,584 @@
+{
+  "audit_title": "Audit of Experiment 2: Non-IID Federated Learning Evaluation",
+  "audit_id": "AUDIT-EXP-02-V2",
+  "timestamp_utc": "2026-10-24T09:04:05.520423+00:00",
+  "hardware_and_environment": {
+    "os_name": "nt",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count_logical": 16,
+    "python_version": "3.13.3 (tags/v3.13.3:6280bb5, Apr  8 2025, 14:47:33) [MSC v.1943 64 bit (AMD64)]",
+    "machine_architecture": "AMD64"
+  },
+  "audit_checklist": {
+    "CHECK_01_SAMPLE_COUNTS_SUM_TO_490154": true,
+    "CHECK_02_INTERNAL_CLIENT_SUMS_VALID": true,
+    "CHECK_03_PAIRWISE_DISJOINT_PARTITIONS": true,
+    "CHECK_04_COMPLETE_TRAINING_COVERAGE": true,
+    "CHECK_05_NO_TEST_CONTAMINATION": true,
+    "CHECK_06_PREPROCESSING_ISOLATION": true,
+    "CHECK_07_CONFUSION_MATRIX_CONSISTENCY": true,
+    "CHECK_08_CONTINUOUS_ROC_AUC_VERIFIED": true,
+    "CHECK_09_ALPHA_0_1_ALL_NORMAL_PREDICTION_VERIFIED": true,
+    "CHECK_10_NARRATIVE_DISCREPANCIES_IDENTIFIED_AND_DOCUMENTED": true,
+    "CHECK_11_PREVIOUS_ARTIFACTS_PRESERVED": true
+  },
+  "partition_audit": {
+    "alpha_0.1": {
+      "alpha": 0.1,
+      "total_samples_sum": 490154,
+      "expected_samples": 490154,
+      "samples_sum_valid": true,
+      "normal_samples_sum": 415560,
+      "expected_normal": 415560,
+      "normal_sum_valid": true,
+      "attack_samples_sum": 74594,
+      "expected_attack": 74594,
+      "attack_sum_valid": true,
+      "is_pairwise_disjoint": true,
+      "is_complete_coverage": true,
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 93027,
+          "normal_count": 18788,
+          "attack_count": 74239,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 79.8037,
+          "stated_local_attack_pct": 79.8,
+          "recalculated_global_attack_share_pct": 99.5241,
+          "recalculated_local_normal_pct": 20.1963,
+          "stated_local_normal_pct": 20.2,
+          "recalculated_global_normal_share_pct": 4.5211
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 396010,
+          "normal_count": 395856,
+          "attack_count": 154,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 0.0389,
+          "stated_local_attack_pct": 0.04,
+          "recalculated_global_attack_share_pct": 0.2065,
+          "recalculated_local_normal_pct": 99.9611,
+          "stated_local_normal_pct": 99.96,
+          "recalculated_global_normal_share_pct": 95.2584
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 1117,
+          "normal_count": 916,
+          "attack_count": 201,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 17.9946,
+          "stated_local_attack_pct": 17.99,
+          "recalculated_global_attack_share_pct": 0.2695,
+          "recalculated_local_normal_pct": 82.0054,
+          "stated_local_normal_pct": 82.01,
+          "recalculated_global_normal_share_pct": 0.2204
+        }
+      }
+    },
+    "alpha_0.5": {
+      "alpha": 0.5,
+      "total_samples_sum": 490154,
+      "expected_samples": 490154,
+      "samples_sum_valid": true,
+      "normal_samples_sum": 415560,
+      "expected_normal": 415560,
+      "normal_sum_valid": true,
+      "attack_samples_sum": 74594,
+      "expected_attack": 74594,
+      "attack_sum_valid": true,
+      "is_pairwise_disjoint": true,
+      "is_complete_coverage": true,
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 306052,
+          "normal_count": 233171,
+          "attack_count": 72881,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 23.8133,
+          "stated_local_attack_pct": 23.81,
+          "recalculated_global_attack_share_pct": 97.7036,
+          "recalculated_local_normal_pct": 76.1867,
+          "stated_local_normal_pct": 76.19,
+          "recalculated_global_normal_share_pct": 56.1101
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 170296,
+          "normal_count": 169364,
+          "attack_count": 932,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 0.5473,
+          "stated_local_attack_pct": 0.55,
+          "recalculated_global_attack_share_pct": 1.2494,
+          "recalculated_local_normal_pct": 99.4527,
+          "stated_local_normal_pct": 99.45,
+          "recalculated_global_normal_share_pct": 40.7556
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 13806,
+          "normal_count": 13025,
+          "attack_count": 781,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 5.657,
+          "stated_local_attack_pct": 5.66,
+          "recalculated_global_attack_share_pct": 1.047,
+          "recalculated_local_normal_pct": 94.343,
+          "stated_local_normal_pct": 94.34,
+          "recalculated_global_normal_share_pct": 3.1343
+        }
+      }
+    },
+    "alpha_1.0": {
+      "alpha": 1.0,
+      "total_samples_sum": 490154,
+      "expected_samples": 490154,
+      "samples_sum_valid": true,
+      "normal_samples_sum": 415560,
+      "expected_normal": 415560,
+      "normal_sum_valid": true,
+      "attack_samples_sum": 74594,
+      "expected_attack": 74594,
+      "attack_sum_valid": true,
+      "is_pairwise_disjoint": true,
+      "is_complete_coverage": true,
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 235639,
+          "normal_count": 167264,
+          "attack_count": 68375,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 29.0168,
+          "stated_local_attack_pct": 29.02,
+          "recalculated_global_attack_share_pct": 91.6629,
+          "recalculated_local_normal_pct": 70.9832,
+          "stated_local_normal_pct": 70.98,
+          "recalculated_global_normal_share_pct": 40.2503
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 117114,
+          "normal_count": 112865,
+          "attack_count": 4249,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 3.6281,
+          "stated_local_attack_pct": 3.63,
+          "recalculated_global_attack_share_pct": 5.6962,
+          "recalculated_local_normal_pct": 96.3719,
+          "stated_local_normal_pct": 96.37,
+          "recalculated_global_normal_share_pct": 27.1597
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 137401,
+          "normal_count": 135431,
+          "attack_count": 1970,
+          "internal_sum_valid": true,
+          "recalculated_local_attack_pct": 1.4338,
+          "stated_local_attack_pct": 1.43,
+          "recalculated_global_attack_share_pct": 2.641,
+          "recalculated_local_normal_pct": 98.5662,
+          "stated_local_normal_pct": 98.57,
+          "recalculated_global_normal_share_pct": 32.59
+        }
+      }
+    },
+    "IID": {
+      "alpha": "IID",
+      "total_samples_sum": 490154,
+      "expected_samples": 490154,
+      "samples_sum_valid": true,
+      "is_pairwise_disjoint": true,
+      "is_complete_coverage": true,
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 163385,
+          "normal_count": 130783,
+          "attack_count": 32602,
+          "internal_sum_valid": true,
+          "local_attack_pct": 19.9541,
+          "global_attack_share_pct": 43.7059,
+          "local_normal_pct": 80.0459,
+          "global_normal_share_pct": 31.4715
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 163385,
+          "normal_count": 136234,
+          "attack_count": 27151,
+          "internal_sum_valid": true,
+          "local_attack_pct": 16.6178,
+          "global_attack_share_pct": 36.3984,
+          "local_normal_pct": 83.3822,
+          "global_normal_share_pct": 32.7832
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 163384,
+          "normal_count": 148543,
+          "attack_count": 14841,
+          "internal_sum_valid": true,
+          "local_attack_pct": 9.0835,
+          "global_attack_share_pct": 19.8957,
+          "local_normal_pct": 90.9165,
+          "global_normal_share_pct": 35.7453
+        }
+      }
+    }
+  },
+  "metrics_recomputation_audit": {
+    "Centralized_SGD": {
+      "chronological_stream_test": {
+        "confusion_matrix": {
+          "TN": 102103,
+          "FP": 2120,
+          "FN": 7750,
+          "TP": 10569
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.9194561864503599,
+          "precision": 0.8329261565135156,
+          "recall": 0.57694197281511,
+          "f1_score": 0.6816950464396285
+        },
+        "saved_metrics": {
+          "accuracy": 0.9194561864503599,
+          "precision": 0.8329261565135156,
+          "recall": 0.57694197281511,
+          "f1_score": 0.6816950464396285,
+          "roc_auc": 0.8451780464853196
+        },
+        "is_consistent": true
+      },
+      "zero_overlap_novel_test": {
+        "confusion_matrix": {
+          "TN": 18203,
+          "FP": 1631,
+          "FN": 2985,
+          "TP": 479
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8018714052708387,
+          "precision": 0.22701421800947869,
+          "recall": 0.13827944572748269,
+          "f1_score": 0.1718693936132042
+        },
+        "saved_metrics": {
+          "accuracy": 0.8018714052708387,
+          "precision": 0.22701421800947869,
+          "recall": 0.13827944572748269,
+          "f1_score": 0.17186939361320416,
+          "roc_auc": 0.4878520589251061
+        },
+        "is_consistent": true
+      }
+    },
+    "FedAvg_IID": {
+      "chronological_stream_test": {
+        "confusion_matrix": {
+          "TN": 104205,
+          "FP": 18,
+          "FN": 12868,
+          "TP": 5451
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8948442166767312,
+          "precision": 0.9967087218869994,
+          "recall": 0.29755991047546265,
+          "f1_score": 0.4582983016647049
+        },
+        "saved_metrics": {
+          "accuracy": 0.8948442166767312,
+          "precision": 0.9967087218869994,
+          "recall": 0.29755991047546265,
+          "f1_score": 0.45829830166470487,
+          "roc_auc": 0.7096603847124764
+        },
+        "is_consistent": true
+      },
+      "zero_overlap_novel_test": {
+        "confusion_matrix": {
+          "TN": 19816,
+          "FP": 18,
+          "FN": 3360,
+          "TP": 104
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8550090136492403,
+          "precision": 0.8524590163934426,
+          "recall": 0.03002309468822171,
+          "f1_score": 0.05800334634690463
+        },
+        "saved_metrics": {
+          "accuracy": 0.8550090136492403,
+          "precision": 0.8524590163934426,
+          "recall": 0.03002309468822171,
+          "f1_score": 0.05800334634690463,
+          "roc_auc": 0.777322358718239
+        },
+        "is_consistent": true
+      }
+    },
+    "FedAvg_Alpha_1.0": {
+      "chronological_stream_test": {
+        "confusion_matrix": {
+          "TN": 103475,
+          "FP": 748,
+          "FN": 7952,
+          "TP": 10367
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.9290039333453021,
+          "precision": 0.9327035537561853,
+          "recall": 0.5659151700420328,
+          "f1_score": 0.7044234558673641
+        },
+        "saved_metrics": {
+          "accuracy": 0.9290039333453021,
+          "precision": 0.9327035537561853,
+          "recall": 0.5659151700420328,
+          "f1_score": 0.7044234558673643,
+          "roc_auc": 0.8327725925948076
+        },
+        "is_consistent": true
+      },
+      "zero_overlap_novel_test": {
+        "confusion_matrix": {
+          "TN": 19175,
+          "FP": 659,
+          "FN": 3187,
+          "TP": 277
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8349214524851919,
+          "precision": 0.29594017094017094,
+          "recall": 0.07996535796766743,
+          "f1_score": 0.12590909090909091
+        },
+        "saved_metrics": {
+          "accuracy": 0.8349214524851919,
+          "precision": 0.29594017094017094,
+          "recall": 0.07996535796766743,
+          "f1_score": 0.12590909090909091,
+          "roc_auc": 0.4798913982591304
+        },
+        "is_consistent": true
+      }
+    },
+    "FedAvg_Alpha_0.5": {
+      "chronological_stream_test": {
+        "confusion_matrix": {
+          "TN": 103614,
+          "FP": 609,
+          "FN": 8015,
+          "TP": 10304
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.9296241288701017,
+          "precision": 0.9441949967928159,
+          "recall": 0.5624761176920138,
+          "f1_score": 0.7049808429118775
+        },
+        "saved_metrics": {
+          "accuracy": 0.9296241288701017,
+          "precision": 0.9441949967928159,
+          "recall": 0.5624761176920138,
+          "f1_score": 0.7049808429118773,
+          "roc_auc": 0.8350727279272118
+        },
+        "is_consistent": true
+      },
+      "zero_overlap_novel_test": {
+        "confusion_matrix": {
+          "TN": 19309,
+          "FP": 525,
+          "FN": 3250,
+          "TP": 214
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8379689243711906,
+          "precision": 0.2895805142083897,
+          "recall": 0.0617782909930716,
+          "f1_score": 0.10183202474423032
+        },
+        "saved_metrics": {
+          "accuracy": 0.8379689243711906,
+          "precision": 0.2895805142083897,
+          "recall": 0.0617782909930716,
+          "f1_score": 0.10183202474423031,
+          "roc_auc": 0.4555465676896532
+        },
+        "is_consistent": true
+      }
+    },
+    "FedAvg_Alpha_0.1": {
+      "chronological_stream_test": {
+        "confusion_matrix": {
+          "TN": 104223,
+          "FP": 0,
+          "FN": 18319,
+          "TP": 0
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0
+        },
+        "saved_metrics": {
+          "accuracy": 0.8505083971209871,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "roc_auc": 0.8282735961853919
+        },
+        "is_consistent": true
+      },
+      "zero_overlap_novel_test": {
+        "confusion_matrix": {
+          "TN": 19834,
+          "FP": 0,
+          "FN": 3464,
+          "TP": 0
+        },
+        "recomputed_metrics": {
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0
+        },
+        "saved_metrics": {
+          "accuracy": 0.8513177096746501,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1_score": 0.0,
+          "roc_auc": 0.5020968641339748
+        },
+        "is_consistent": true
+      }
+    }
+  },
+  "alpha_0_1_model_verification": {
+    "model_weights": {
+      "coef": [
+        [
+          -0.33259121407103415,
+          0.5005831883492542,
+          -0.18229075461927619,
+          0.08274473341735275,
+          -0.05003331222114794,
+          1.1362518360474667,
+          -0.08834750628317704,
+          -1.104049263409314,
+          0.29566068996618045,
+          0.43061566083627295
+        ]
+      ],
+      "coef_norm": 1.7872950988479839,
+      "intercept": -6.642278788086986
+    },
+    "chronological_test": {
+      "max_decision_score": -1.899459473862585,
+      "min_probability": 3.3822554618045495e-06,
+      "max_probability": 0.1301696634837889,
+      "mean_probability": 0.003723094145494062,
+      "unique_predictions": [
+        0
+      ],
+      "strictly_all_predicted_normal": true,
+      "probability_is_continuous": true,
+      "unique_probability_levels": 25490,
+      "recomputed_roc_auc": 0.8282735961853919,
+      "threshold_used": 0.5,
+      "explanation": "Because max decision score is -1.8995 < 0, the maximum predicted sigmoid probability is 0.1302 < 0.5. Therefore, at threshold 0.5, every single test instance is predicted as class 0 (Normal). However, because predict_proba outputs continuous ranking values (25490 distinct levels), ROC-AUC evaluates to 0.8283."
+    },
+    "zero_overlap_novel_test": {
+      "max_decision_score": -1.899459473862585,
+      "min_probability": 8.80819823081655e-06,
+      "max_probability": 0.1301696634837889,
+      "mean_probability": 0.0032581672126471995,
+      "unique_predictions": [
+        0
+      ],
+      "strictly_all_predicted_normal": true,
+      "probability_is_continuous": true,
+      "unique_probability_levels": 15843,
+      "recomputed_roc_auc": 0.5020968641339748,
+      "threshold_used": 0.5
+    }
+  },
+  "narrative_discrepancy_log": [
+    {
+      "id": "DISCREPANCY-01",
+      "category": "Narrative Attack Distribution Claim",
+      "location": "consolidated_report.json (line 475)",
+      "claimed_statement": "At alpha=0.1, Client 0 receives 99.27% of all attack frames while Clients 1 and 2 observe 0.00% attacks.",
+      "empirical_ground_truth": "Client 0 received 74,239 attacks (99.524% of total). Client 1 received 154 attacks (0.206% of total). Client 2 received 201 attacks (0.269% of total). Neither Client 1 nor Client 2 had 0.00% attacks (though their attack counts were very low: 154 and 201).",
+      "severity": "LOW",
+      "impact_on_conclusions": "Minimal. Client 0 still contains >99.5% of all attacks, confirming extreme label skew."
+    },
+    {
+      "id": "DISCREPANCY-02",
+      "category": "Narrative Model Metric Attribution Error",
+      "location": "consolidated_report.json (line 475)",
+      "claimed_statement": "Despite this extreme label skew, FedAvg aggregates parameters effectively using sample weighting, achieving 91.95% accuracy and 57.69% attack recall on the chronological stream.",
+      "empirical_ground_truth": "FedAvg (Alpha=0.1) achieved 85.05% accuracy and 0.00% attack recall (predicting all normal). The 91.95% accuracy and 57.69% recall belongs to Centralized SGD, NOT FedAvg (Alpha=0.1). At alpha=0.1, FedAvg suffered from client weighting bias where Client 1 (80.79% of sample weight, 99.96% normal) overwhelmed Client 0's updates during aggregation, causing complete recall collapse.",
+      "severity": "HIGH",
+      "impact_on_conclusions": "Substantial narrative contradiction: the narrative claim suggested FedAvg survived extreme skew, whereas the actual data demonstrates that FedAvg collapsed to 0.00% recall under extreme skew. Correcting this narrative reinforces the core scientific conclusion that extreme non-IID label skew degrades FedAvg."
+    },
+    {
+      "id": "DISCREPANCY-03",
+      "category": "Narrative Template Carryover",
+      "location": "consolidated_report.json (line 474)",
+      "claimed_statement": "FedAvg maintains high accuracy (89.65% to 92.20%) across all alphas, but attack recall varies from 30.97% (IID) to 58.74% (Alpha=0.5).",
+      "empirical_ground_truth": "Actual measured stream test accuracies were: FedAvg (IID) = 89.48%, Alpha=1.0 = 92.90%, Alpha=0.5 = 92.96%, Alpha=0.1 = 85.05%. Actual measured stream test recalls were: FedAvg (IID) = 29.76%, Alpha=1.0 = 56.59%, Alpha=0.5 = 56.25%, Alpha=0.1 = 0.00%. The numbers in line 474 were placeholder bounds from an early draft and did not reflect the final exact metrics.",
+      "severity": "MEDIUM",
+      "impact_on_conclusions": "Numerical narrative cleanup. The actual metrics are fully documented in non_iid_metrics.json."
+    }
+  ],
+  "detailed_runtime_profile": {
+    "preprocessing": {
+      "fit_and_transform_train_seconds": 0.7517,
+      "transform_test_partitions_seconds": 0.0216,
+      "methodology": "StandardScaler() fit strictly on designated training partition (490,154 records), applied to test sets."
+    },
+    "centralized_sgd": {
+      "fit_time_seconds": 4.3593,
+      "samples_processed": 490154
+    },
+    "federated_training": {
+      "alpha_1.0": {
+        "total_fl_training_seconds": 1.1457,
+        "client_local_fit_seconds": 0.9216,
+        "fedavg_aggregation_seconds": 0.000261
+      },
+      "alpha_0.5": {
+        "total_fl_training_seconds": 1.1332,
+        "client_local_fit_seconds": 0.9174,
+        "fedavg_aggregation_seconds": 0.000199
+      },
+      "alpha_0.1": {
+        "total_fl_training_seconds": 1.56,
+        "client_local_fit_seconds": 1.3509,
+        "fedavg_aggregation_seconds": 0.001735
+      }
+    },
+    "inference_latency": {
+      "chronological_test_samples": 122542,
+      "chronological_eval_seconds": 0.009407,
+      "chronological_latency_per_sample_us": 0.08,
+      "novel_test_samples": 23298,
+      "novel_eval_seconds": 0.002298,
+      "novel_latency_per_sample_us": 0.1,
+      "measurement_timer": "time.perf_counter() high-resolution monotonic timer"
+    },
+    "total_audit_runtime_seconds": 10.04
+  }
+}

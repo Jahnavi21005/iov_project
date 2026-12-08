@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-10-24T15:55:33.183437+00:00",
+  "audit_scope": "Experiments 1 to 5 Comprehensive Post-Training Verification",
+  "recommended_model": {
+    "variant_id": "CB_FedAvg_R10",
+    "model_architecture": "FedMLP (10 -> 64 -> 32 -> 1, ReLU, Dropout 0.1)",
+    "aggregation_strategy": "Class-Balanced Federated Averaging (CB-FedAvg)",
+    "communication_rounds": 10,
+    "fedprox_mu": 0.0,
+    "loss_function": "Binary Focal Loss (alpha=0.75, gamma=2.0)",
+    "operating_threshold_policy": "Validation FPR-Constrained (<= 5.0%)",
+    "operating_threshold_value": 0.483,
+    "parameter_count": 2817,
+    "raw_payload_bytes": 11268,
+    "per_seed_chrono_recall": {
+      "42": 98.56,
+      "100": 96.52,
+      "2024": 91.57
+    },
+    "per_seed_novel_recall": {
+      "42": 92.38,
+      "100": 81.58,
+      "2024": 55.43
+    },
+    "aggregate_chrono_metrics": {
+      "recall": "95.55 \u00b1 3.59%",
+      "fpr": "0.74 \u00b1 0.56%",
+      "f1_score": "95.67 \u00b1 3.37%",
+      "precision": "95.79 \u00b1 3.20%",
+      "roc_auc": "99.26 \u00b1 0.85%"
+    },
+    "aggregate_novel_metrics": {
+      "recall": "76.46 \u00b1 19.00%",
+      "fpr": "2.91 \u00b1 1.40%",
+      "f1_score": "78.59 \u00b1 15.44%",
+      "precision": "81.23 \u00b1 11.36%",
+      "roc_auc": "96.39 \u00b1 4.34%"
+    },
+    "zero_test_fpr_violations": true,
+    "tradeoff_notes": "Optimal balance: R=10 eliminates Seed 2024 starvation (91.57% recall) while strictly guaranteeing <5% FPR on all seeds for both stream and novel tests without the OOD FPR violations caused by FedProx."
+  },
+  "alternative_candidates": [
+    {
+      "variant_id": "CB_FedAvg_R5",
+      "rounds": 5,
+      "notes": "Low communication footprint (56.3 KB upload), 94.56% chrono recall, 89.37% Seed 2024 recall, 0 FPR violations."
+    },
+    {
+      "variant_id": "FedProx_CB_R5_mu0.001",
+      "rounds": 5,
+      "fedprox_mu": 0.001,
+      "notes": "Highest Seed 2024 recall (93.95%), but exhibits out-of-distribution novel test FPR violations (7.13% on Seed 2024 and 5.59% on Seed 100)."
+    }
+  ],
+  "test_fpr_violations_count": 12,
+  "missing_artifacts_count": 0,
+  "missing_artifacts_list": [],
+  "historical_integrity_verified": true
+}

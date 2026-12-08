@@ -1,0 +1,182 @@
+{
+  "42": {
+    "random_seed": 42,
+    "alpha": 0.1,
+    "num_clients": 3,
+    "network_total_samples": 416630,
+    "network_normal_samples": 353225,
+    "network_attack_samples": 63405,
+    "network_attack_rate_pct": 15.22,
+    "zero_attack_clients": [],
+    "zero_normal_clients": [],
+    "has_single_class_clients": false,
+    "client_breakdown": [
+      {
+        "client_id": 0,
+        "total_samples": 246508,
+        "sample_share_pct": 59.17,
+        "normal_samples": 246506,
+        "attack_samples": 2,
+        "attack_proportion_pct": 0.0008,
+        "normal_proportion_pct": 99.9992,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.5916712670715023,
+        "cb_score": 0.697904004149716,
+        "class_balanced_weight": 0.348952002074858
+      },
+      {
+        "client_id": 1,
+        "total_samples": 16854,
+        "sample_share_pct": 4.05,
+        "normal_samples": 16770,
+        "attack_samples": 84,
+        "attack_proportion_pct": 0.4984,
+        "normal_proportion_pct": 99.5016,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.04045315987806927,
+        "cb_score": 0.04880163737817293,
+        "class_balanced_weight": 0.024400818689086466
+      },
+      {
+        "client_id": 2,
+        "total_samples": 153268,
+        "sample_share_pct": 36.79,
+        "normal_samples": 89949,
+        "attack_samples": 63319,
+        "attack_proportion_pct": 41.3126,
+        "normal_proportion_pct": 58.6874,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.36787557305042845,
+        "cb_score": 1.253294358472111,
+        "class_balanced_weight": 0.6266471792360555
+      }
+    ]
+  },
+  "100": {
+    "random_seed": 100,
+    "alpha": 0.1,
+    "num_clients": 3,
+    "network_total_samples": 416630,
+    "network_normal_samples": 353225,
+    "network_attack_samples": 63405,
+    "network_attack_rate_pct": 15.22,
+    "zero_attack_clients": [],
+    "zero_normal_clients": [],
+    "has_single_class_clients": false,
+    "client_breakdown": [
+      {
+        "client_id": 0,
+        "total_samples": 45281,
+        "sample_share_pct": 10.87,
+        "normal_samples": 2,
+        "attack_samples": 45279,
+        "attack_proportion_pct": 99.9956,
+        "normal_proportion_pct": 0.0044,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.10868396418884863,
+        "cb_score": 0.714129153951567,
+        "class_balanced_weight": 0.3570645769757835
+      },
+      {
+        "client_id": 1,
+        "total_samples": 352719,
+        "sample_share_pct": 84.66,
+        "normal_samples": 352576,
+        "attack_samples": 143,
+        "attack_proportion_pct": 0.0405,
+        "normal_proportion_pct": 99.9595,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.8466001008088712,
+        "cb_score": 1.0004179868455434,
+        "class_balanced_weight": 0.5002089934227717
+      },
+      {
+        "client_id": 2,
+        "total_samples": 18630,
+        "sample_share_pct": 4.47,
+        "normal_samples": 647,
+        "attack_samples": 17983,
+        "attack_proportion_pct": 96.5271,
+        "normal_proportion_pct": 3.4729,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.0447159350022802,
+        "cb_score": 0.28545285920288965,
+        "class_balanced_weight": 0.14272642960144483
+      }
+    ]
+  },
+  "2024": {
+    "random_seed": 2024,
+    "alpha": 0.1,
+    "num_clients": 3,
+    "network_total_samples": 416630,
+    "network_normal_samples": 353225,
+    "network_attack_samples": 63405,
+    "network_attack_rate_pct": 15.22,
+    "zero_attack_clients": [
+      1,
+      2
+    ],
+    "zero_normal_clients": [],
+    "has_single_class_clients": true,
+    "client_breakdown": [
+      {
+        "client_id": 0,
+        "total_samples": 63406,
+        "sample_share_pct": 15.22,
+        "normal_samples": 1,
+        "attack_samples": 63405,
+        "attack_proportion_pct": 99.9984,
+        "normal_proportion_pct": 0.0016,
+        "zero_attack_samples": false,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.15218779252574227,
+        "cb_score": 1.000002831056692,
+        "class_balanced_weight": 0.500001415528346
+      },
+      {
+        "client_id": 1,
+        "total_samples": 52285,
+        "sample_share_pct": 12.55,
+        "normal_samples": 52285,
+        "attack_samples": 0,
+        "attack_proportion_pct": 0.0,
+        "normal_proportion_pct": 100.0,
+        "zero_attack_samples": true,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.12549504356383362,
+        "cb_score": 0.14802179913652772,
+        "class_balanced_weight": 0.07401089956826386
+      },
+      {
+        "client_id": 2,
+        "total_samples": 300939,
+        "sample_share_pct": 72.23,
+        "normal_samples": 300939,
+        "attack_samples": 0,
+        "attack_proportion_pct": 0.0,
+        "normal_proportion_pct": 100.0,
+        "zero_attack_samples": true,
+        "zero_normal_samples": false,
+        "equal_weight": 0.3333333333333333,
+        "sample_weight": 0.7223171639104241,
+        "cb_score": 0.8519753698067803,
+        "class_balanced_weight": 0.4259876849033902
+      }
+    ]
+  }
+}

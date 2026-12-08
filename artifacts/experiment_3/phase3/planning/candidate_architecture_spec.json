@@ -1,0 +1,80 @@
+{
+  "candidate_name": "Fed-MLP (Federated Multi-Layer Perceptron)",
+  "framework": "PyTorch (CPU/CUDA compatible)",
+  "model_family": "Feedforward Artificial Neural Network",
+  "input_dimension": 10,
+  "canonical_features": [
+    "CAN_ID", "DLC", "DATA_0", "DATA_1", "DATA_2",
+    "DATA_3", "DATA_4", "DATA_5", "DATA_6", "DATA_7"
+  ],
+  "topology": [
+    {
+      "layer": 1,
+      "type": "Linear",
+      "in_features": 10,
+      "out_features": 64,
+      "weights_count": 640,
+      "biases_count": 64,
+      "activation": "ReLU",
+      "normalization": "LayerNorm(64)",
+      "dropout": 0.1
+    },
+    {
+      "layer": 2,
+      "type": "Linear",
+      "in_features": 64,
+      "out_features": 32,
+      "weights_count": 2048,
+      "biases_count": 32,
+      "activation": "ReLU",
+      "normalization": "None",
+      "dropout": 0.0
+    },
+    {
+      "layer": 3,
+      "type": "Linear",
+      "in_features": 32,
+      "out_features": 1,
+      "weights_count": 32,
+      "biases_count": 1,
+      "activation": "Sigmoid (evaluation) / Identity (training with BCEWithLogitsLoss)",
+      "normalization": "None",
+      "dropout": 0.0
+    }
+  ],
+  "parameter_summary": {
+    "total_trainable_parameters": 2881,
+    "floating_point_precision": "float32 (4 bytes per parameter)",
+    "model_state_dict_size_bytes": 11524,
+    "model_state_dict_size_kb": 11.25,
+    "compressed_payload_estimate_kb": 8.5
+  },
+  "complexity_comparison_against_baseline": {
+    "baseline_model": "SGDClassifier (Linear Hyperplane)",
+    "baseline_parameters": 11,
+    "baseline_size_bytes": 88,
+    "parameter_ratio_fed_mlp_to_baseline": 261.9,
+    "communication_per_client_round_fed_mlp_kb": 11.25,
+    "communication_per_client_round_baseline_kb": 0.086,
+    "total_fl_exchange_3_clients_3_rounds_fed_mlp_kb": 101.25,
+    "total_fl_exchange_3_clients_3_rounds_baseline_kb": 0.774,
+    "automotive_v2x_bandwidth_feasibility": "FEASIBLE (<0.01% of DSRC / C-V2X 6-27 Mbps channel capacity)"
+  },
+  "loss_functions_investigated": [
+    {
+      "name": "Class-Weighted BCEWithLogitsLoss",
+      "formula": "L = - [pos_weight * y * log(sigma(z)) + (1 - y) * log(1 - sigma(z))]",
+      "pos_weight_value": 5.571,
+      "rationale": "Directly counteracts 84.78% normal vs 15.22% attack class imbalance without heuristic sample-weight hacks."
+    },
+    {
+      "name": "Binary Focal Loss",
+      "formula": "FL(p_t) = - alpha_t * (1 - p_t)^gamma * log(p_t)",
+      "hyperparameters": {
+        "gamma": 2.0,
+        "alpha": 0.75
+      },
+      "rationale": "Suppresses loss from routine normal frames (p_t -> 1), concentrating gradient updates on hard, ambiguous CAN bit transitions."
+    }
+  ]
+}

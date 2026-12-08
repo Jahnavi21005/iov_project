@@ -1,0 +1,32 @@
+{
+  "experiment_id": "EXP-02-NON-IID-FEDERATED-EVALUATION",
+  "random_seed": 42,
+  "features": [
+    "CAN_ID",
+    "DLC",
+    "DATA_0",
+    "DATA_1",
+    "DATA_2",
+    "DATA_3",
+    "DATA_4",
+    "DATA_5",
+    "DATA_6",
+    "DATA_7"
+  ],
+  "feature_count": 10,
+  "model_architecture": "SGDClassifier",
+  "loss": "log_loss",
+  "penalty": "l2",
+  "alpha_regularization": 0.0001,
+  "num_clients": 3,
+  "num_communication_rounds": 3,
+  "local_epochs_per_round": 1,
+  "alphas_evaluated": [
+    0.1,
+    0.5,
+    1.0
+  ],
+  "training_samples_total": 490154,
+  "test_chronological_samples": 122542,
+  "test_zero_overlap_samples": 23298
+}

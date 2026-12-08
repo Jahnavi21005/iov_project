@@ -1,0 +1,538 @@
+{
+  "FedAvg_IID": [
+    {
+      "round": 1,
+      "round_duration_seconds": 0.353,
+      "delta_coef_norm": 10.035243864355206,
+      "delta_intercept": 26.79842945032173,
+      "global_coef_norm": 10.035243864355206,
+      "global_intercept": -26.79842945032173,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1268,
+          "coef_norm": 1.999246851763135,
+          "intercept": -2.118314997441908
+        },
+        {
+          "client_id": 1,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1174,
+          "coef_norm": 13.941204134671704,
+          "intercept": -18.72876886287264
+        },
+        {
+          "client_id": 2,
+          "samples": 163384,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1084,
+          "coef_norm": 20.79358106654779,
+          "intercept": -59.54840493729805
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "round_duration_seconds": 0.3379,
+      "delta_coef_norm": 1.5899949449394697,
+      "delta_intercept": 5.101584465218664,
+      "global_coef_norm": 8.568873123923154,
+      "global_intercept": -21.696844985103066,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1171,
+          "coef_norm": 1.5970433584027508,
+          "intercept": -1.6985153211454758
+        },
+        {
+          "client_id": 1,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1117,
+          "coef_norm": 13.194708180283612,
+          "intercept": -17.703663530330036
+        },
+        {
+          "client_id": 2,
+          "samples": 163384,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1079,
+          "coef_norm": 16.513945638002202,
+          "intercept": -45.688502945085695
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "round_duration_seconds": 0.4719,
+      "delta_coef_norm": 1.2421327541280567,
+      "delta_intercept": 4.100998691408343,
+      "global_coef_norm": 9.543833977135709,
+      "global_intercept": -25.79784367651141,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.13,
+          "coef_norm": 1.846043779178068,
+          "intercept": -1.9065537221710303
+        },
+        {
+          "client_id": 1,
+          "samples": 163385,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.2393,
+          "coef_norm": 12.793457270416596,
+          "intercept": -17.69177601657658
+        },
+        {
+          "client_id": 2,
+          "samples": 163384,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1021,
+          "coef_norm": 20.32148561594039,
+          "intercept": -57.795397132225276
+        }
+      ]
+    }
+  ],
+  "FedAvg_Alpha_1.0": [
+    {
+      "round": 1,
+      "round_duration_seconds": 0.3594,
+      "delta_coef_norm": 3.0981305508293664,
+      "delta_intercept": 3.8158466010950765,
+      "global_coef_norm": 3.0981305508293664,
+      "global_intercept": -3.8158466010950765,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 235639,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1771,
+          "coef_norm": 2.7445356446224975,
+          "intercept": -1.8605169998667277
+        },
+        {
+          "client_id": 1,
+          "samples": 117114,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0848,
+          "coef_norm": 3.243554138327571,
+          "intercept": -4.966534056634507
+        },
+        {
+          "client_id": 2,
+          "samples": 137401,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0972,
+          "coef_norm": 3.8403042493021493,
+          "intercept": -6.188393389224725
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "round_duration_seconds": 0.3651,
+      "delta_coef_norm": 0.5494042027675688,
+      "delta_intercept": 0.021751704011091277,
+      "global_coef_norm": 3.024207461290334,
+      "global_intercept": -3.8375983051061677,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 235639,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1842,
+          "coef_norm": 2.317671783013326,
+          "intercept": -2.012448514618487
+        },
+        {
+          "client_id": 1,
+          "samples": 117114,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0808,
+          "coef_norm": 4.036818286860884,
+          "intercept": -4.874109964172118
+        },
+        {
+          "client_id": 2,
+          "samples": 137401,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0998,
+          "coef_norm": 3.576880067185506,
+          "intercept": -6.084208191794597
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "round_duration_seconds": 0.3704,
+      "delta_coef_norm": 0.4068393341823721,
+      "delta_intercept": 0.14979755927263927,
+      "global_coef_norm": 3.079280701632245,
+      "global_intercept": -3.6878007458335285,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 235639,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1869,
+          "coef_norm": 2.5268014634357274,
+          "intercept": -1.7818922372317454
+        },
+        {
+          "client_id": 1,
+          "samples": 117114,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0832,
+          "coef_norm": 3.4444780945493356,
+          "intercept": -5.283269527959921
+        },
+        {
+          "client_id": 2,
+          "samples": 137401,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0999,
+          "coef_norm": 3.9037695079769215,
+          "intercept": -5.596481498582526
+        }
+      ]
+    }
+  ],
+  "FedAvg_Alpha_0.5": [
+    {
+      "round": 1,
+      "round_duration_seconds": 0.3736,
+      "delta_coef_norm": 2.7568568169182606,
+      "delta_intercept": 3.851184424970014,
+      "global_coef_norm": 2.7568568169182606,
+      "global_intercept": -3.851184424970014,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 306052,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.2373,
+          "coef_norm": 2.249407334312154,
+          "intercept": -2.0683716160889705
+        },
+        {
+          "client_id": 1,
+          "samples": 170296,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.125,
+          "coef_norm": 3.4720229350941163,
+          "intercept": -6.501406932769373
+        },
+        {
+          "client_id": 2,
+          "samples": 13806,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0111,
+          "coef_norm": 9.638752420310377,
+          "intercept": -10.682354466651985
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "round_duration_seconds": 0.366,
+      "delta_coef_norm": 0.4998370183024805,
+      "delta_intercept": 0.04233653889249567,
+      "global_coef_norm": 3.0012800611512045,
+      "global_intercept": -3.808847886077518,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 306052,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.227,
+          "coef_norm": 2.454748329481561,
+          "intercept": -2.1438976161922962
+        },
+        {
+          "client_id": 1,
+          "samples": 170296,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1274,
+          "coef_norm": 3.68612456690481,
+          "intercept": -6.465556176957219
+        },
+        {
+          "client_id": 2,
+          "samples": 13806,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0113,
+          "coef_norm": 8.676090565659818,
+          "intercept": -7.947234449547181
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "round_duration_seconds": 0.3643,
+      "delta_coef_norm": 0.730663050598977,
+      "delta_intercept": 0.08585715111605019,
+      "global_coef_norm": 3.0573198941905675,
+      "global_intercept": -3.8947050371935683,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 306052,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.2294,
+          "coef_norm": 2.5787836446347816,
+          "intercept": -2.216263995118562
+        },
+        {
+          "client_id": 1,
+          "samples": 170296,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.1215,
+          "coef_norm": 3.921903556088744,
+          "intercept": -6.68497772394899
+        },
+        {
+          "client_id": 2,
+          "samples": 13806,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.013,
+          "coef_norm": 7.969648859363714,
+          "intercept": -6.68464856503933
+        }
+      ]
+    }
+  ],
+  "FedAvg_Alpha_0.1": [
+    {
+      "round": 1,
+      "round_duration_seconds": 0.3372,
+      "delta_coef_norm": 3.51226126642854,
+      "delta_intercept": 47.50018004965669,
+      "global_coef_norm": 3.51226126642854,
+      "global_intercept": -47.50018004965669,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 93027,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0728,
+          "coef_norm": 3.031145442930983,
+          "intercept": 0.4334926675691845
+        },
+        {
+          "client_id": 1,
+          "samples": 396010,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.2587,
+          "coef_norm": 3.738810786715339,
+          "intercept": -58.77953558055185
+        },
+        {
+          "client_id": 2,
+          "samples": 1117,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0054,
+          "coef_norm": 58.288001349562364,
+          "intercept": -40.68566624086773
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "round_duration_seconds": 0.3555,
+      "delta_coef_norm": 0.32519348917012175,
+      "delta_intercept": 25.748002035349252,
+      "global_coef_norm": 3.382912598343291,
+      "global_intercept": -21.75217801430744,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 93027,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0611,
+          "coef_norm": 2.7252319154992795,
+          "intercept": 0.16799647632524015
+        },
+        {
+          "client_id": 1,
+          "samples": 396010,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.2868,
+          "coef_norm": 3.675975767968402,
+          "intercept": -26.844094913588094
+        },
+        {
+          "client_id": 2,
+          "samples": 1117,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0073,
+          "coef_norm": 43.877226958571406,
+          "intercept": -42.09063912080117
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "round_duration_seconds": 0.3702,
+      "delta_coef_norm": 1.9332662922550006,
+      "delta_intercept": 15.109899226220453,
+      "global_coef_norm": 1.7872950988479839,
+      "global_intercept": -6.642278788086986,
+      "participating_clients": 3,
+      "client_details": [
+        {
+          "client_id": 0,
+          "samples": 93027,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0615,
+          "coef_norm": 2.590561341282137,
+          "intercept": 0.7369834384260702
+        },
+        {
+          "client_id": 1,
+          "samples": 396010,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.3028,
+          "coef_norm": 1.6414569959402336,
+          "intercept": -8.317955849409964
+        },
+        {
+          "client_id": 2,
+          "samples": 1117,
+          "classes_present": [
+            0,
+            1
+          ],
+          "duration_seconds": 0.0056,
+          "coef_norm": 39.072841487599604,
+          "intercept": -27.130867947726884
+        }
+      ]
+    }
+  ]
+}

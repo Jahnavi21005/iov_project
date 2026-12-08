@@ -1,0 +1,167 @@
+{
+  "alpha_0.1": {
+    "alpha": 0.1,
+    "num_clients": 3,
+    "random_seed": 42,
+    "total_training_samples": 490154,
+    "dirichlet_proportions": {
+      "0": [
+        0.04520856639477987,
+        0.9525868061838045,
+        0.0022046274214155967
+      ],
+      "1": [
+        0.9952176369275914,
+        0.0020773551461018137,
+        0.0027050079263067173
+      ]
+    },
+    "clients": {
+      "client_0": {
+        "client_id": 0,
+        "sample_count": 93027,
+        "normal_count": 18788,
+        "attack_count": 74239,
+        "attack_proportion_pct": 79.8,
+        "normal_proportion_pct": 20.2,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_1": {
+        "client_id": 1,
+        "sample_count": 396010,
+        "normal_count": 395856,
+        "attack_count": 154,
+        "attack_proportion_pct": 0.04,
+        "normal_proportion_pct": 99.96,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_2": {
+        "client_id": 2,
+        "sample_count": 1117,
+        "normal_count": 916,
+        "attack_count": 201,
+        "attack_proportion_pct": 17.99,
+        "normal_proportion_pct": 82.01,
+        "has_missing_class": false,
+        "missing_classes": []
+      }
+    },
+    "validation": {
+      "disjoint_partitions": true,
+      "complete_coverage": true,
+      "assigned_equals_total": true
+    }
+  },
+  "alpha_0.5": {
+    "alpha": 0.5,
+    "num_clients": 3,
+    "random_seed": 42,
+    "total_training_samples": 490154,
+    "dirichlet_proportions": {
+      "0": [
+        0.5610973087966873,
+        0.40755714180514785,
+        0.03134554939816473
+      ],
+      "1": [
+        0.9770198865133353,
+        0.012498229294577886,
+        0.010481884192086849
+      ]
+    },
+    "clients": {
+      "client_0": {
+        "client_id": 0,
+        "sample_count": 306052,
+        "normal_count": 233171,
+        "attack_count": 72881,
+        "attack_proportion_pct": 23.81,
+        "normal_proportion_pct": 76.19,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_1": {
+        "client_id": 1,
+        "sample_count": 170296,
+        "normal_count": 169364,
+        "attack_count": 932,
+        "attack_proportion_pct": 0.55,
+        "normal_proportion_pct": 99.45,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_2": {
+        "client_id": 2,
+        "sample_count": 13806,
+        "normal_count": 13025,
+        "attack_count": 781,
+        "attack_proportion_pct": 5.66,
+        "normal_proportion_pct": 94.34,
+        "has_missing_class": false,
+        "missing_classes": []
+      }
+    },
+    "validation": {
+      "disjoint_partitions": true,
+      "complete_coverage": true,
+      "assigned_equals_total": true
+    }
+  },
+  "alpha_1.0": {
+    "alpha": 1.0,
+    "num_clients": 3,
+    "random_seed": 42,
+    "total_training_samples": 490154,
+    "dirichlet_proportions": {
+      "0": [
+        0.40250044968559584,
+        0.2715980762802153,
+        0.32590147403418884
+      ],
+      "1": [
+        0.9166094345343029,
+        0.05697443589500259,
+        0.026416129570694523
+      ]
+    },
+    "clients": {
+      "client_0": {
+        "client_id": 0,
+        "sample_count": 235639,
+        "normal_count": 167264,
+        "attack_count": 68375,
+        "attack_proportion_pct": 29.02,
+        "normal_proportion_pct": 70.98,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_1": {
+        "client_id": 1,
+        "sample_count": 117114,
+        "normal_count": 112865,
+        "attack_count": 4249,
+        "attack_proportion_pct": 3.63,
+        "normal_proportion_pct": 96.37,
+        "has_missing_class": false,
+        "missing_classes": []
+      },
+      "client_2": {
+        "client_id": 2,
+        "sample_count": 137401,
+        "normal_count": 135431,
+        "attack_count": 1970,
+        "attack_proportion_pct": 1.43,
+        "normal_proportion_pct": 98.57,
+        "has_missing_class": false,
+        "missing_classes": []
+      }
+    },
+    "validation": {
+      "disjoint_partitions": true,
+      "complete_coverage": true,
+      "assigned_equals_total": true
+    }
+  }
+}

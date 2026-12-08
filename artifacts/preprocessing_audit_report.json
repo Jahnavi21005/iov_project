@@ -1,0 +1,116 @@
+{
+  "status": "PREPROCESSED_SUCCESSFULLY",
+  "scenarios_included": [
+    "DoS",
+    "Fuzzy",
+    "Gear",
+    "RPM",
+    "Normal_Run"
+  ],
+  "sampling_methodology": "Reproducible stratified reservoir sampling per file",
+  "random_seed": 42,
+  "sample_sources": [
+    {
+      "file_name": "DoS_dataset.csv",
+      "sampled_normal": 167940,
+      "sampled_attack": 32060,
+      "total_sampled": 200000,
+      "seen_normal": 3078250,
+      "seen_attack": 587521,
+      "malformed_rows": 0
+    },
+    {
+      "file_name": "Fuzzy_dataset.csv",
+      "sampled_normal": 174380,
+      "sampled_attack": 25620,
+      "total_sampled": 200000,
+      "seen_normal": 3347013,
+      "seen_attack": 491847,
+      "malformed_rows": 0
+    },
+    {
+      "file_name": "gear_dataset.csv",
+      "sampled_normal": 173120,
+      "sampled_attack": 26880,
+      "total_sampled": 200000,
+      "seen_normal": 3845890,
+      "seen_attack": 597252,
+      "malformed_rows": 0
+    },
+    {
+      "file_name": "RPM_dataset.csv",
+      "sampled_normal": 171660,
+      "sampled_attack": 28340,
+      "total_sampled": 200000,
+      "seen_normal": 3966805,
+      "seen_attack": 654897,
+      "malformed_rows": 0
+    },
+    {
+      "file_name": "normal_run_data.txt",
+      "sampled_normal": 100000,
+      "sampled_attack": 0,
+      "total_sampled": 100000,
+      "seen_normal": 988871,
+      "malformed_rows_count": 1,
+      "malformed_records": [
+        {
+          "line_number": 988872,
+          "content": "Timestamp: 1479121941.287013",
+          "reason": "Missing ID, DLC, or payload fields (truncated line at EOF)"
+        }
+      ]
+    }
+  ],
+  "total_records": 900000,
+  "train_samples": 720000,
+  "test_samples": 180000,
+  "split_ratio": "80:20 (Stratified)",
+  "features": [
+    "CAN_ID",
+    "DLC",
+    "DATA_0",
+    "DATA_1",
+    "DATA_2",
+    "DATA_3",
+    "DATA_4",
+    "DATA_5",
+    "DATA_6",
+    "DATA_7"
+  ],
+  "feature_count": 10,
+  "excluded_features": [
+    "Timestamp",
+    "scenario_filename",
+    "attack_type"
+  ],
+  "target_mapping": {
+    "R": 0,
+    "normal_run": 0,
+    "T": 1
+  },
+  "train_class_distribution": {
+    "0": 629680,
+    "1": 90320
+  },
+  "test_class_distribution": {
+    "0": 157420,
+    "1": 22580
+  },
+  "leakage_audit": {
+    "temporal_leakage": "PREVENTED (Raw sequential timestamps dropped)",
+    "scenario_target_leakage": "PREVENTED (Filenames excluded from features)",
+    "near_duplicate_analysis": {
+      "train_unique_signatures": 104207,
+      "test_unique_signatures": 36675,
+      "shared_signatures_between_splits": 18112,
+      "unseen_signatures_in_test": 18563,
+      "shared_signature_rate_pct": 49.39,
+      "novel_signature_rate_pct": 50.61,
+      "attack_signatures_overlap_count": 3,
+      "novel_attack_signatures_in_test": 5134
+    }
+  },
+  "preprocessing_pipeline": "SimpleImputer(fill_value=0.0) -> StandardScaler() (fit ONLY on train)",
+  "elapsed_seconds": 92.41
+}

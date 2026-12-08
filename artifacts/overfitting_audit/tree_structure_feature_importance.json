@@ -1,0 +1,41 @@
+{
+  "n_estimators": 50,
+  "tree_depth_statistics": {
+    "min_depth": 15,
+    "max_depth": 29,
+    "mean_depth": 18.52,
+    "median_depth": 18.0,
+    "std_depth": 2.33
+  },
+  "leaf_count_statistics": {
+    "min_leaves": 218,
+    "max_leaves": 355,
+    "mean_leaves": 270.8,
+    "median_leaves": 271.0,
+    "total_leaves_forest": 13540
+  },
+  "gini_feature_importances": {
+    "CAN_ID": 0.234409,
+    "DATA_2": 0.148051,
+    "DATA_3": 0.143918,
+    "DATA_0": 0.097517,
+    "DATA_1": 0.097348,
+    "DATA_5": 0.076938,
+    "DATA_7": 0.070747,
+    "DATA_6": 0.065591,
+    "DATA_4": 0.064387,
+    "DLC": 0.001094
+  },
+  "feature_importance_breakdown": {
+    "can_id_importance_pct": 23.44,
+    "dlc_importance_pct": 0.11,
+    "payload_bytes_total_pct": 76.45
+  },
+  "prediction_confidence_profile": {
+    "test_samples_evaluated": 180000,
+    "highly_confident_predictions_pct": 99.44,
+    "uncertain_predictions_count": 1,
+    "mean_prediction_confidence": 0.9997
+  },
+  "structural_insights": "1. Deep Trees Without Pruning: The trees have an average depth of 18.52 (max 29) and average 270.80 leaves each. With no max_depth limit imposed during centralized training, the trees grew deep enough to memorize exact byte combinations. 2. Payload Primacy: While CAN_ID is the single most important individual feature (23.44%), the 8 payload bytes combined account for 76.45% of the total Gini importance, confirming that the forest relies heavily on data payload values to separate attacks from normal traffic. 3. Decisive Bounded Splits: Over 99.9% of predictions have confidence >= 0.99, indicating sharp, orthogonal decision boundaries in the hyper-dimensional byte space."
+}

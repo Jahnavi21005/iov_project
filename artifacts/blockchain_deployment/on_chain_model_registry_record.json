@@ -1,0 +1,19 @@
+{
+  "registered_models": {
+    "federated_fedavg_v1": {
+      "model_id": "federated_fedavg_v1",
+      "artifact_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\federated_model.joblib",
+      "artifact_filename": "federated_model.joblib",
+      "sha256_hash": "c474959b8c495282ffc153bfbfbc55375eea50577e85537f6439447fa2ce6ef0",
+      "submitter": "IoV_Consortium_Aggregator_Node",
+      "timestamp_utc": "2026-10-24T17:10:32.521688+00:00",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "on_chain_transaction_occurred": false,
+      "metadata": {
+        "description": "Federated Learning SGDClassifier (FedAvg) over 3 vehicular clients",
+        "framework": "scikit-learn / flower",
+        "artifact_size_bytes": 975
+      }
+    }
+  }
+}

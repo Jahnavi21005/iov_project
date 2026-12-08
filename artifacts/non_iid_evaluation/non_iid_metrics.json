@@ -1,0 +1,247 @@
+{
+  "Centralized_SGD": {
+    "chronological_stream_test": {
+      "accuracy": 0.9194561864503599,
+      "precision": 0.8329261565135156,
+      "recall": 0.57694197281511,
+      "f1_score": 0.6816950464396285,
+      "roc_auc": 0.8451780464853196,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          102103,
+          2120
+        ],
+        [
+          7750,
+          10569
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.0112
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.8018714052708387,
+      "precision": 0.22701421800947869,
+      "recall": 0.13827944572748269,
+      "f1_score": 0.17186939361320416,
+      "roc_auc": 0.4878520589251061,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          18203,
+          1631
+        ],
+        [
+          2985,
+          479
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0015
+    },
+    "training_time_seconds": 1.58
+  },
+  "FedAvg_IID": {
+    "chronological_stream_test": {
+      "accuracy": 0.8948442166767312,
+      "precision": 0.9967087218869994,
+      "recall": 0.29755991047546265,
+      "f1_score": 0.45829830166470487,
+      "roc_auc": 0.7096603847124764,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          104205,
+          18
+        ],
+        [
+          12868,
+          5451
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.0054
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.8550090136492403,
+      "precision": 0.8524590163934426,
+      "recall": 0.03002309468822171,
+      "f1_score": 0.05800334634690463,
+      "roc_auc": 0.777322358718239,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19816,
+          18
+        ],
+        [
+          3360,
+          104
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0011
+    },
+    "training_time_seconds": 0.0
+  },
+  "FedAvg_Alpha_1.0": {
+    "chronological_stream_test": {
+      "accuracy": 0.9290039333453021,
+      "precision": 0.9327035537561853,
+      "recall": 0.5659151700420328,
+      "f1_score": 0.7044234558673643,
+      "roc_auc": 0.8327725925948076,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          103475,
+          748
+        ],
+        [
+          7952,
+          10367
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.0064
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.8349214524851919,
+      "precision": 0.29594017094017094,
+      "recall": 0.07996535796766743,
+      "f1_score": 0.12590909090909091,
+      "roc_auc": 0.4798913982591304,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19175,
+          659
+        ],
+        [
+          3187,
+          277
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0018
+    },
+    "training_time_seconds": 0.0
+  },
+  "FedAvg_Alpha_0.5": {
+    "chronological_stream_test": {
+      "accuracy": 0.9296241288701017,
+      "precision": 0.9441949967928159,
+      "recall": 0.5624761176920138,
+      "f1_score": 0.7049808429118773,
+      "roc_auc": 0.8350727279272118,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          103614,
+          609
+        ],
+        [
+          8015,
+          10304
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.0059
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.8379689243711906,
+      "precision": 0.2895805142083897,
+      "recall": 0.0617782909930716,
+      "f1_score": 0.10183202474423031,
+      "roc_auc": 0.4555465676896532,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19309,
+          525
+        ],
+        [
+          3250,
+          214
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0012
+    },
+    "training_time_seconds": 0.0
+  },
+  "FedAvg_Alpha_0.1": {
+    "chronological_stream_test": {
+      "accuracy": 0.8505083971209871,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": 0.8282735961853919,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          104223,
+          0
+        ],
+        [
+          18319,
+          0
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.0053
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.8513177096746501,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": 0.5020968641339748,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19834,
+          0
+        ],
+        [
+          3464,
+          0
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0013
+    },
+    "training_time_seconds": 0.0
+  }
+}

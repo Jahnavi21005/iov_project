@@ -1,0 +1,34 @@
+{
+  "model_type": "Centralized_SGDClassifier",
+  "loss": "log_loss",
+  "penalty": "l2",
+  "alpha": 0.0001,
+  "max_iter": 20,
+  "fit_duration_seconds": 1.37,
+  "eval_duration_seconds": 0.01,
+  "train_samples": 720000,
+  "test_samples": 180000,
+  "train_class_distribution": {
+    "0": 629680,
+    "1": 90320
+  },
+  "test_class_distribution": {
+    "0": 157420,
+    "1": 22580
+  },
+  "accuracy": 0.9358111111111111,
+  "precision": 0.9507767784137368,
+  "recall": 0.5149689991142604,
+  "f1_score": 0.6680838839413962,
+  "roc_auc": 0.8325375488431201,
+  "confusion_matrix": [
+    [
+      156818,
+      602
+    ],
+    [
+      10952,
+      11628
+    ]
+  ]
+}

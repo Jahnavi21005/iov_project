@@ -1,0 +1,410 @@
+{
+  "experiment_name": "Experiment 1: Leakage-Resistant Chronological and Zero-Overlap Evaluation",
+  "timestamp_utc": "2026-10-24T07:54:34.410389+00:00",
+  "disclaimer": "Chronological and zero-overlap evaluations rigorously measure temporal robustness and true generalization on unseen feature patterns. Neither metric proves cross-vehicle generalization or immunity to adversarial poisoning.",
+  "full_session_split_investigation": {
+    "summary": "A strict naive 80/20 chronological split across whole files results in 0.00% attack samples in test sets for DoS, Fuzzy, and Gear, and 0.32% in RPM. This occurs because the Car-Hacking dataset injected attacks exclusively during the first 30-40 minutes and logged benign traffic for hours afterward. Consequently, naive whole-file chronological splitting is mathematically invalid for attack detection.",
+    "scenario_details": {
+      "DoS": {
+        "file_name": "DoS_dataset.csv",
+        "sampled_rows": 122193,
+        "total_span_seconds": 2832.6634850502014,
+        "naive_80_20_split": {
+          "train_normal": 78291,
+          "train_attack": 19463,
+          "train_attack_pct": 19.91,
+          "test_normal": 24439,
+          "test_attack": 0,
+          "test_attack_pct": 0.0
+        },
+        "evaluation_validity": "INVALID_FOR_ATTACK_EVALUATION",
+        "reason": "Attack injection ended early in logging. Naive 80/20 test split has only 0 attack frames (0.0% of test set)."
+      },
+      "Fuzzy": {
+        "file_name": "Fuzzy_dataset.csv",
+        "sampled_rows": 127962,
+        "total_span_seconds": 5487.138300895691,
+        "naive_80_20_split": {
+          "train_normal": 85896,
+          "train_attack": 16473,
+          "train_attack_pct": 16.09,
+          "test_normal": 25593,
+          "test_attack": 0,
+          "test_attack_pct": 0.0
+        },
+        "evaluation_validity": "INVALID_FOR_ATTACK_EVALUATION",
+        "reason": "Attack injection ended early in logging. Naive 80/20 test split has only 0 attack frames (0.0% of test set)."
+      },
+      "Gear": {
+        "file_name": "gear_dataset.csv",
+        "sampled_rows": 148105,
+        "total_span_seconds": 8018.991590976715,
+        "naive_80_20_split": {
+          "train_normal": 98490,
+          "train_attack": 19994,
+          "train_attack_pct": 16.87,
+          "test_normal": 29621,
+          "test_attack": 0,
+          "test_attack_pct": 0.0
+        },
+        "evaluation_validity": "INVALID_FOR_ATTACK_EVALUATION",
+        "reason": "Attack injection ended early in logging. Naive 80/20 test split has only 0 attack frames (0.0% of test set)."
+      },
+      "RPM": {
+        "file_name": "RPM_dataset.csv",
+        "sampled_rows": 154057,
+        "total_span_seconds": 10179.003042936325,
+        "naive_80_20_split": {
+          "train_normal": 101613,
+          "train_attack": 21632,
+          "train_attack_pct": 17.55,
+          "test_normal": 30726,
+          "test_attack": 86,
+          "test_attack_pct": 0.28
+        },
+        "evaluation_validity": "SEVERELY_DEFICIENT",
+        "reason": "Attack injection ended early in logging. Naive 80/20 test split has only 86 attack frames (0.28% of test set)."
+      }
+    }
+  },
+  "active_chronological_split_setup": {
+    "methodology": "Chronological split applied strictly across the active recording campaign. For every scenario: max(t_train) < min(t_test). Later time windows strictly held out. Preprocessing (SimpleImputer + StandardScaler) fit exclusively on the training partition.",
+    "train_samples": 490154,
+    "train_class_distribution": {
+      "0": 415560,
+      "1": 74594
+    },
+    "test_samples": 122542,
+    "test_class_distribution": {
+      "0": 104223,
+      "1": 18319
+    },
+    "scenarios": {
+      "DoS": {
+        "total_active_frames": 107027,
+        "train_samples": 85621,
+        "train_attack": 18692,
+        "train_attack_pct": 21.83,
+        "train_time_range": [
+          1478198376.389427,
+          1478200199.309592
+        ],
+        "test_samples": 21406,
+        "test_attack": 4765,
+        "test_attack_pct": 22.26,
+        "test_time_range": [
+          1478200199.353327,
+          1478200651.386817
+        ],
+        "temporal_gap_seconds": 0.043735
+      },
+      "Fuzzy": {
+        "total_active_frames": 117209,
+        "train_samples": 93767,
+        "train_attack": 16113,
+        "train_attack_pct": 17.18,
+        "train_time_range": [
+          1478195721.903877,
+          1478197615.55621
+        ],
+        "test_samples": 23442,
+        "test_attack": 3464,
+        "test_attack_pct": 14.78,
+        "test_time_range": [
+          1478197615.562949,
+          1478198177.316931
+        ],
+        "temporal_gap_seconds": 0.006739
+      },
+      "Gear": {
+        "total_active_frames": 141146,
+        "train_samples": 112916,
+        "train_attack": 19066,
+        "train_attack_pct": 16.89,
+        "train_time_range": [
+          1478193190.056566,
+          1478194746.764019
+        ],
+        "test_samples": 28230,
+        "test_attack": 4743,
+        "test_attack_pct": 16.8,
+        "test_time_range": [
+          1478194746.781263,
+          1478195126.302374
+        ],
+        "temporal_gap_seconds": 0.017244
+      },
+      "RPM": {
+        "total_active_frames": 148426,
+        "train_samples": 118740,
+        "train_attack": 20723,
+        "train_attack_pct": 17.45,
+        "train_time_range": [
+          1478191030.045114,
+          1478192597.249329
+        ],
+        "test_samples": 29686,
+        "test_attack": 5347,
+        "test_attack_pct": 18.01,
+        "test_time_range": [
+          1478192597.262843,
+          1478192970.794504
+        ],
+        "temporal_gap_seconds": 0.013514
+      },
+      "Normal_Run": {
+        "total_sampled": 98888,
+        "train_samples": 79110,
+        "train_attack": 0,
+        "train_time_range": [
+          1479121434.850202,
+          1479121839.993395
+        ],
+        "test_samples": 19778,
+        "test_attack": 0,
+        "test_time_range": [
+          1479121840.001392,
+          1479121941.286773
+        ]
+      }
+    }
+  },
+  "zero_overlap_deduplication": {
+    "total_test_samples": 122542,
+    "overlapping_samples_removed": 99244,
+    "overlap_rate_pct": 80.99,
+    "removed_overlap_class_distribution": {
+      "0": 84389,
+      "1": 14855
+    },
+    "remaining_novel_test_samples": 23298,
+    "novel_test_rate_pct": 19.01,
+    "novel_class_distribution": {
+      "0": 19834,
+      "1": 3464
+    }
+  },
+  "evaluation_results": {
+    "chronological_full_test_stream": {
+      "Random_Forest": {
+        "accuracy": 0.9999102348582527,
+        "precision": 0.9994543867306853,
+        "recall": 0.99994541186746,
+        "f1_score": 0.999699839004557,
+        "roc_auc": 0.9999982474895994,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            104213,
+            10
+          ],
+          [
+            1,
+            18318
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.1384
+      },
+      "Centralized_SGD": {
+        "accuracy": 0.9194561864503599,
+        "precision": 0.8329261565135156,
+        "recall": 0.57694197281511,
+        "f1_score": 0.6816950464396285,
+        "roc_auc": 0.8451780464853196,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            102103,
+            2120
+          ],
+          [
+            7750,
+            10569
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0029
+      },
+      "Federated_SGD": {
+        "accuracy": 0.8964518287607515,
+        "precision": 0.9923050017488633,
+        "recall": 0.30973306403187945,
+        "f1_score": 0.4721055040146441,
+        "roc_auc": 0.7151676764057027,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            104179,
+            44
+          ],
+          [
+            12645,
+            5674
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0032
+      }
+    },
+    "zero_overlap_novel_patterns": {
+      "Random_Forest": {
+        "accuracy": 0.9995278564683664,
+        "precision": 0.9971206449755254,
+        "recall": 0.9997113163972287,
+        "f1_score": 0.9984143001297391,
+        "roc_auc": 0.9999512990150815,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19824,
+            10
+          ],
+          [
+            1,
+            3463
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0519
+      },
+      "Centralized_SGD": {
+        "accuracy": 0.8018714052708387,
+        "precision": 0.22701421800947869,
+        "recall": 0.13827944572748269,
+        "f1_score": 0.17186939361320416,
+        "roc_auc": 0.4878520589251061,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            18203,
+            1631
+          ],
+          [
+            2985,
+            479
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0006
+      },
+      "Federated_SGD": {
+        "accuracy": 0.8634646750794059,
+        "precision": 0.8814016172506739,
+        "recall": 0.09439953810623557,
+        "f1_score": 0.17053455019556715,
+        "roc_auc": 0.8234880833085509,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19790,
+            44
+          ],
+          [
+            3137,
+            327
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0006
+      }
+    }
+  },
+  "baseline_comparison": {
+    "random_split_baseline": {
+      "centralized_rf": {
+        "model_name": "Centralized_RandomForest",
+        "status": "EVALUATED",
+        "accuracy": 0.9999833333333333,
+        "precision": 0.9999557110589485,
+        "recall": 0.999911426040744,
+        "f1_score": 0.999933568059523,
+        "roc_auc": 0.9999967174407426,
+        "confusion_matrix": [
+          [
+            157419,
+            1
+          ],
+          [
+            2,
+            22578
+          ]
+        ]
+      },
+      "centralized_sgd": {
+        "model_name": "Centralized_SGDClassifier",
+        "status": "EVALUATED",
+        "accuracy": 0.9358111111111111,
+        "precision": 0.9507767784137368,
+        "recall": 0.5149689991142604,
+        "f1_score": 0.6680838839413962,
+        "roc_auc": 0.8325375488431201,
+        "confusion_matrix": [
+          [
+            156818,
+            602
+          ],
+          [
+            10952,
+            11628
+          ]
+        ]
+      },
+      "federated_sgd": {
+        "model_name": "Federated_SGDClassifier",
+        "status": "EVALUATED",
+        "accuracy": 0.9354555555555556,
+        "precision": 0.9637840582162802,
+        "recall": 0.504428697962799,
+        "f1_score": 0.662247805104948,
+        "roc_auc": 0.812862034664591,
+        "confusion_matrix": [
+          [
+            156992,
+            428
+          ],
+          [
+            11190,
+            11390
+          ]
+        ]
+      }
+    }
+  },
+  "model_training_details": {
+    "random_forest": {
+      "fit_time_seconds": 6.83,
+      "trees": 50
+    },
+    "centralized_sgd": {
+      "fit_time_seconds": 1.11,
+      "alpha": 0.0001,
+      "max_iter": 20
+    },
+    "federated_sgd": {
+      "num_clients": 3,
+      "num_rounds": 3,
+      "training_time_seconds": 0.56,
+      "global_intercept": -21.472404620049744,
+      "global_coef_norm": 8.510165666777105
+    }
+  }
+}

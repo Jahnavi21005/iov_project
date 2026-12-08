@@ -1,0 +1,55 @@
+{
+  "pipeline_timestamp_utc": "2026-10-24T07:35:08.939241+00:00",
+  "registry_type": "LOCAL_SIMULATION_OFFLINE",
+  "blockchain_node_connected": false,
+  "disclaimer": "Cryptographic hashing guarantees bit-level tamper detection against unauthorized binary modifications. It does not certify training correctness or adversarial robustness.",
+  "registrations": {
+    "federated_model": {
+      "model_id": "federated_fedavg_v1",
+      "artifact_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\federated_model.joblib",
+      "artifact_filename": "federated_model.joblib",
+      "sha256_hash": "c474959b8c495282ffc153bfbfbc55375eea50577e85537f6439447fa2ce6ef0",
+      "submitter": "OBU_Consortium_Aggregator_Node",
+      "timestamp_utc": "2026-10-24T07:35:08.902320+00:00",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "on_chain_transaction_occurred": false,
+      "contract_address": null,
+      "tx_hash": null,
+      "block_number": null,
+      "disclaimer": "Cryptographic hash registration guarantees bit-level tamper detection against unauthorized file modifications. It does NOT prove model accuracy, safety, or correctness of the training process."
+    },
+    "centralized_model": {
+      "model_id": "centralized_rf_v1",
+      "artifact_path": "C:\\Users\\mohan\\OneDrive\\Desktop\\Projects\\iov_project\\artifacts\\centralized_model.joblib",
+      "artifact_filename": "centralized_model.joblib",
+      "sha256_hash": "898d0a14de952887db9f7ae8f6f189064b6b1d83b6526348b8fc2ed887a60921",
+      "submitter": "Central_Server_Authority",
+      "timestamp_utc": "2026-10-24T07:35:08.922763+00:00",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "on_chain_transaction_occurred": false,
+      "contract_address": null,
+      "tx_hash": null,
+      "block_number": null,
+      "disclaimer": "Cryptographic hash registration guarantees bit-level tamper detection against unauthorized file modifications. It does NOT prove model accuracy, safety, or correctness of the training process."
+    }
+  },
+  "verification_audit": {
+    "model_tested": "federated_fedavg_v1",
+    "test_type": "AUTHENTIC_UNCHANGED_ARTIFACT",
+    "verdict": "VERIFIED",
+    "hash_matches": true,
+    "details": {
+      "status": "VERIFIED",
+      "verified": true,
+      "model_id": "federated_fedavg_v1",
+      "artifact_file": "federated_model.joblib",
+      "current_sha256_hash": "c474959b8c495282ffc153bfbfbc55375eea50577e85537f6439447fa2ce6ef0",
+      "registered_sha256_hash": "c474959b8c495282ffc153bfbfbc55375eea50577e85537f6439447fa2ce6ef0",
+      "registered_timestamp_utc": "2026-10-24T07:35:08.902320+00:00",
+      "registered_submitter": "OBU_Consortium_Aggregator_Node",
+      "registry_mode": "LOCAL_SIMULATION_OFFLINE",
+      "verification_timestamp_utc": "2026-10-24T07:35:08.939204+00:00",
+      "integrity_verdict": "[PASSED] File matches the registered cryptographic hash bit-for-bit."
+    }
+  }
+}

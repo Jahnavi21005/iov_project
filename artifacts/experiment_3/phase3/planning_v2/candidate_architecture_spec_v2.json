@@ -1,0 +1,118 @@
+{
+  "specification_version": "v2.0",
+  "document_id": "SPEC-ARCH-EXP-03-PHASE-3-V2",
+  "candidate_name": "Fed-MLP (Federated Multi-Layer Perceptron)",
+  "framework": "PyTorch (CPU/CUDA compatible)",
+  "model_family": "Feedforward Artificial Neural Network",
+  "input_dimension": 10,
+  "canonical_features": [
+    "CAN_ID", "DLC", "DATA_0", "DATA_1", "DATA_2",
+    "DATA_3", "DATA_4", "DATA_5", "DATA_6", "DATA_7"
+  ],
+  "topology_breakdown": [
+    {
+      "layer_name": "fc1",
+      "module_type": "nn.Linear(10, 64)",
+      "weight_tensor_shape": [64, 10],
+      "weight_parameter_count": 640,
+      "bias_tensor_shape": [64],
+      "bias_parameter_count": 64,
+      "subtotal_parameters": 704
+    },
+    {
+      "layer_name": "ln",
+      "module_type": "nn.LayerNorm(64)",
+      "weight_scale_gamma_shape": [64],
+      "weight_scale_gamma_count": 64,
+      "bias_beta_shape": [64],
+      "bias_beta_count": 64,
+      "subtotal_parameters": 128
+    },
+    {
+      "layer_name": "fc2",
+      "module_type": "nn.Linear(64, 32)",
+      "weight_tensor_shape": [32, 64],
+      "weight_parameter_count": 2048,
+      "bias_tensor_shape": [32],
+      "bias_parameter_count": 32,
+      "subtotal_parameters": 2080
+    },
+    {
+      "layer_name": "fc3",
+      "module_type": "nn.Linear(32, 1)",
+      "weight_tensor_shape": [1, 32],
+      "weight_parameter_count": 32,
+      "bias_tensor_shape": [1],
+      "bias_parameter_count": 1,
+      "subtotal_parameters": 33
+    }
+  ],
+  "parameter_accounting": {
+    "dense_weights_count": 2720,
+    "dense_biases_count": 97,
+    "layernorm_scale_gamma_count": 64,
+    "layernorm_bias_beta_count": 64,
+    "layernorm_total_count": 128,
+    "total_trainable_parameters": 2945,
+    "independent_verification": "Programmatically verified via PyTorch 2.11.0: sum(p.numel() for p in model.parameters()) == 2945"
+  },
+  "payload_and_communication_accounting": {
+    "floating_point_precision": "float32 (4 bytes per parameter)",
+    "raw_parameter_tensor_payload": {
+      "exact_bytes": 11780,
+      "binary_kib": 11.50390625,
+      "decimal_kb": 11.780000,
+      "description": "Contiguous flat float32 array excluding Python runtime and file container metadata."
+    },
+    "framework_serialized_archive_payload": {
+      "exact_bytes": 14925,
+      "binary_kib": 14.5751953125,
+      "decimal_kb": 14.925000,
+      "description": "Standard PyTorch state_dict serialized archive including tensor key strings and container metadata."
+    },
+    "per_round_traffic_accounting_raw_tensors": {
+      "client_upload_per_client_round_bytes": 11780,
+      "client_upload_per_client_round_kib": 11.50,
+      "client_upload_per_client_round_kb": 11.78,
+      "server_broadcast_per_client_round_bytes": 11780,
+      "server_broadcast_per_client_round_kib": 11.50,
+      "server_broadcast_per_client_round_kb": 11.78,
+      "round_upload_3_clients_bytes": 35340,
+      "round_upload_3_clients_kib": 34.51,
+      "round_upload_3_clients_kb": 35.34,
+      "round_download_3_clients_bytes": 35340,
+      "round_download_3_clients_kib": 34.51,
+      "round_download_3_clients_kb": 35.34,
+      "round_total_traffic_bytes": 70680,
+      "round_total_traffic_kib": 69.02,
+      "round_total_traffic_kb": 70.68
+    },
+    "multi_round_aggregate_accounting_3_clients_3_rounds": {
+      "total_client_upload_traffic_bytes": 106020,
+      "total_client_upload_traffic_kib": 103.54,
+      "total_client_upload_traffic_kb": 106.02,
+      "total_server_download_traffic_bytes": 106020,
+      "total_server_download_traffic_kib": 103.54,
+      "total_server_download_traffic_kb": 106.02,
+      "aggregate_raw_tensor_traffic_bytes": 212040,
+      "aggregate_raw_tensor_traffic_kib": 207.07,
+      "aggregate_raw_tensor_traffic_kb": 212.04
+    },
+    "additional_initialization_and_metadata_overhead": {
+      "initial_round_0_model_broadcast_3_clients_bytes": 35340,
+      "metadata_headers_per_message_bytes": 64,
+      "metadata_total_18_messages_bytes": 1152,
+      "aggregate_traffic_including_init_and_metadata_bytes": 248532,
+      "aggregate_traffic_including_init_and_metadata_kib": 242.71,
+      "aggregate_traffic_including_init_and_metadata_kb": 248.53
+    }
+  },
+  "complexity_comparison_against_baseline": {
+    "baseline_model": "SGDClassifier (Linear Hyperplane)",
+    "baseline_parameters": 11,
+    "baseline_raw_bytes": 88,
+    "parameter_ratio_fed_mlp_to_baseline": 267.727,
+    "client_upload_ratio_fed_mlp_to_baseline": 133.864,
+    "automotive_v2x_bandwidth_feasibility": "FEASIBLE (<0.02% of DSRC 6 Mbps or C-V2X 27 Mbps channel capacity per communication round)"
+  }
+}

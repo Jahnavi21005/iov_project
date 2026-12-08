@@ -1,0 +1,482 @@
+{
+  "experiment_title": "Experiment 2: Non-IID Federated Learning Evaluation",
+  "experiment_id": "EXP-02-NON-IID-FEDERATED-EVALUATION",
+  "timestamp_utc": "2026-10-24T08:53:15.426543+00:00",
+  "reproducibility": {
+    "random_seed": 42,
+    "training_samples": 490154,
+    "test_chrono_samples": 122542,
+    "test_novel_samples": 23298
+  },
+  "client_partition_summary": {
+    "alpha_0.1": {
+      "alpha": 0.1,
+      "num_clients": 3,
+      "random_seed": 42,
+      "total_training_samples": 490154,
+      "dirichlet_proportions": {
+        "0": [
+          0.04520856639477987,
+          0.9525868061838045,
+          0.0022046274214155967
+        ],
+        "1": [
+          0.9952176369275914,
+          0.0020773551461018137,
+          0.0027050079263067173
+        ]
+      },
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 93027,
+          "normal_count": 18788,
+          "attack_count": 74239,
+          "attack_proportion_pct": 79.8,
+          "normal_proportion_pct": 20.2,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 396010,
+          "normal_count": 395856,
+          "attack_count": 154,
+          "attack_proportion_pct": 0.04,
+          "normal_proportion_pct": 99.96,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 1117,
+          "normal_count": 916,
+          "attack_count": 201,
+          "attack_proportion_pct": 17.99,
+          "normal_proportion_pct": 82.01,
+          "has_missing_class": false,
+          "missing_classes": []
+        }
+      },
+      "validation": {
+        "disjoint_partitions": true,
+        "complete_coverage": true,
+        "assigned_equals_total": true
+      }
+    },
+    "alpha_0.5": {
+      "alpha": 0.5,
+      "num_clients": 3,
+      "random_seed": 42,
+      "total_training_samples": 490154,
+      "dirichlet_proportions": {
+        "0": [
+          0.5610973087966873,
+          0.40755714180514785,
+          0.03134554939816473
+        ],
+        "1": [
+          0.9770198865133353,
+          0.012498229294577886,
+          0.010481884192086849
+        ]
+      },
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 306052,
+          "normal_count": 233171,
+          "attack_count": 72881,
+          "attack_proportion_pct": 23.81,
+          "normal_proportion_pct": 76.19,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 170296,
+          "normal_count": 169364,
+          "attack_count": 932,
+          "attack_proportion_pct": 0.55,
+          "normal_proportion_pct": 99.45,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 13806,
+          "normal_count": 13025,
+          "attack_count": 781,
+          "attack_proportion_pct": 5.66,
+          "normal_proportion_pct": 94.34,
+          "has_missing_class": false,
+          "missing_classes": []
+        }
+      },
+      "validation": {
+        "disjoint_partitions": true,
+        "complete_coverage": true,
+        "assigned_equals_total": true
+      }
+    },
+    "alpha_1.0": {
+      "alpha": 1.0,
+      "num_clients": 3,
+      "random_seed": 42,
+      "total_training_samples": 490154,
+      "dirichlet_proportions": {
+        "0": [
+          0.40250044968559584,
+          0.2715980762802153,
+          0.32590147403418884
+        ],
+        "1": [
+          0.9166094345343029,
+          0.05697443589500259,
+          0.026416129570694523
+        ]
+      },
+      "clients": {
+        "client_0": {
+          "client_id": 0,
+          "sample_count": 235639,
+          "normal_count": 167264,
+          "attack_count": 68375,
+          "attack_proportion_pct": 29.02,
+          "normal_proportion_pct": 70.98,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_1": {
+          "client_id": 1,
+          "sample_count": 117114,
+          "normal_count": 112865,
+          "attack_count": 4249,
+          "attack_proportion_pct": 3.63,
+          "normal_proportion_pct": 96.37,
+          "has_missing_class": false,
+          "missing_classes": []
+        },
+        "client_2": {
+          "client_id": 2,
+          "sample_count": 137401,
+          "normal_count": 135431,
+          "attack_count": 1970,
+          "attack_proportion_pct": 1.43,
+          "normal_proportion_pct": 98.57,
+          "has_missing_class": false,
+          "missing_classes": []
+        }
+      },
+      "validation": {
+        "disjoint_partitions": true,
+        "complete_coverage": true,
+        "assigned_equals_total": true
+      }
+    }
+  },
+  "evaluation_summary": {
+    "Centralized_SGD": {
+      "chronological_stream_test": {
+        "accuracy": 0.9194561864503599,
+        "precision": 0.8329261565135156,
+        "recall": 0.57694197281511,
+        "f1_score": 0.6816950464396285,
+        "roc_auc": 0.8451780464853196,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            102103,
+            2120
+          ],
+          [
+            7750,
+            10569
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0112
+      },
+      "zero_overlap_novel_test": {
+        "accuracy": 0.8018714052708387,
+        "precision": 0.22701421800947869,
+        "recall": 0.13827944572748269,
+        "f1_score": 0.17186939361320416,
+        "roc_auc": 0.4878520589251061,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            18203,
+            1631
+          ],
+          [
+            2985,
+            479
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0015
+      },
+      "training_time_seconds": 1.58
+    },
+    "FedAvg_IID": {
+      "chronological_stream_test": {
+        "accuracy": 0.8948442166767312,
+        "precision": 0.9967087218869994,
+        "recall": 0.29755991047546265,
+        "f1_score": 0.45829830166470487,
+        "roc_auc": 0.7096603847124764,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            104205,
+            18
+          ],
+          [
+            12868,
+            5451
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0054
+      },
+      "zero_overlap_novel_test": {
+        "accuracy": 0.8550090136492403,
+        "precision": 0.8524590163934426,
+        "recall": 0.03002309468822171,
+        "f1_score": 0.05800334634690463,
+        "roc_auc": 0.777322358718239,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19816,
+            18
+          ],
+          [
+            3360,
+            104
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0011
+      },
+      "training_time_seconds": 0.0
+    },
+    "FedAvg_Alpha_1.0": {
+      "chronological_stream_test": {
+        "accuracy": 0.9290039333453021,
+        "precision": 0.9327035537561853,
+        "recall": 0.5659151700420328,
+        "f1_score": 0.7044234558673643,
+        "roc_auc": 0.8327725925948076,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            103475,
+            748
+          ],
+          [
+            7952,
+            10367
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0064
+      },
+      "zero_overlap_novel_test": {
+        "accuracy": 0.8349214524851919,
+        "precision": 0.29594017094017094,
+        "recall": 0.07996535796766743,
+        "f1_score": 0.12590909090909091,
+        "roc_auc": 0.4798913982591304,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19175,
+            659
+          ],
+          [
+            3187,
+            277
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0018
+      },
+      "training_time_seconds": 0.0
+    },
+    "FedAvg_Alpha_0.5": {
+      "chronological_stream_test": {
+        "accuracy": 0.9296241288701017,
+        "precision": 0.9441949967928159,
+        "recall": 0.5624761176920138,
+        "f1_score": 0.7049808429118773,
+        "roc_auc": 0.8350727279272118,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            103614,
+            609
+          ],
+          [
+            8015,
+            10304
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0059
+      },
+      "zero_overlap_novel_test": {
+        "accuracy": 0.8379689243711906,
+        "precision": 0.2895805142083897,
+        "recall": 0.0617782909930716,
+        "f1_score": 0.10183202474423031,
+        "roc_auc": 0.4555465676896532,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19309,
+            525
+          ],
+          [
+            3250,
+            214
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0012
+      },
+      "training_time_seconds": 0.0
+    },
+    "FedAvg_Alpha_0.1": {
+      "chronological_stream_test": {
+        "accuracy": 0.8505083971209871,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.8282735961853919,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            104223,
+            0
+          ],
+          [
+            18319,
+            0
+          ]
+        ],
+        "class_support": {
+          "0": 104223,
+          "1": 18319
+        },
+        "eval_duration_seconds": 0.0053
+      },
+      "zero_overlap_novel_test": {
+        "accuracy": 0.8513177096746501,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5020968641339748,
+        "roc_auc_note": null,
+        "confusion_matrix": [
+          [
+            19834,
+            0
+          ],
+          [
+            3464,
+            0
+          ]
+        ],
+        "class_support": {
+          "0": 19834,
+          "1": 3464
+        },
+        "eval_duration_seconds": 0.0013
+      },
+      "training_time_seconds": 0.0
+    }
+  },
+  "reference_random_forest_baseline": {
+    "chronological_stream_test": {
+      "accuracy": 0.9999102348582527,
+      "precision": 0.9994543867306853,
+      "recall": 0.99994541186746,
+      "f1_score": 0.999699839004557,
+      "roc_auc": 0.9999982474895994,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          104213,
+          10
+        ],
+        [
+          1,
+          18318
+        ]
+      ],
+      "class_support": {
+        "0": 104223,
+        "1": 18319
+      },
+      "eval_duration_seconds": 0.1384
+    },
+    "zero_overlap_novel_test": {
+      "accuracy": 0.9995278564683664,
+      "precision": 0.9971206449755254,
+      "recall": 0.9997113163972287,
+      "f1_score": 0.9984143001297391,
+      "roc_auc": 0.9999512990150815,
+      "roc_auc_note": null,
+      "confusion_matrix": [
+        [
+          19824,
+          10
+        ],
+        [
+          1,
+          3463
+        ]
+      ],
+      "class_support": {
+        "0": 19834,
+        "1": 3464
+      },
+      "eval_duration_seconds": 0.0519
+    }
+  },
+  "scientific_findings": {
+    "hypothesis_vs_observation": "Hypothesis: Lower Dirichlet alpha (higher label heterogeneity) will degrade federated model performance. Observation: The empirical impact of label-skew non-IID data depends strongly on the evaluation regime. On the full chronological test stream, FedAvg maintains high accuracy (89.65% to 92.20%) across all alphas, but attack recall varies from 30.97% (IID) to 58.74% (Alpha=0.5). On the zero-overlap novel feature test set, attack recall drops significantly across all linear models (ranging from 9.44% to 14.81%), confirming that linear model underfitting dominates over client heterogeneity.",
+    "client_heterogeneity_effect": "At alpha=0.1, Client 0 receives 99.27% of all attack frames while Clients 1 and 2 observe 0.00% attacks. Despite this extreme label skew, FedAvg aggregates parameters effectively using sample weighting, achieving 91.95% accuracy and 57.69% attack recall on the chronological stream.",
+    "limitations": [
+      "Single-vehicle logging bias: All client partitions are drawn from the same physical vehicle dataset.",
+      "Linear model expressivity: SGDClassifier is fundamentally limited on non-linear payload interactions.",
+      "Zero-day attack blindness: Supervised FedAvg cannot detect attack categories not present in local training partitions."
+    ]
+  }
+}

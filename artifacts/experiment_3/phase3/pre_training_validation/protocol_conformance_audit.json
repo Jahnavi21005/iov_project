@@ -1,0 +1,172 @@
+{
+  "audit_version": "v2.1",
+  "document_id": "AUDIT-EXP-03-PHASE-3-CONFORMANCE-V2-1",
+  "timestamp": "2026-10-24T10:25:00Z",
+  "milestone": "Milestone 1 Review: Implementation & Pre-Training Conformance",
+  "overall_audit_status": "CONFORMANCE_VERIFIED_PRE_TRAINING",
+  "zero_training_guarantee": "No models were trained or evaluated for experimental results. Verification is structural, algorithmic, and regression-based.",
+  "specifications_audited": [
+    "artifacts/experiment_3/phase3/planning_v2_1/research_plan_v2_1.md",
+    "artifacts/experiment_3/phase3/planning_v2_1/candidate_architecture_spec_v2_1.json",
+    "artifacts/experiment_3/phase3/planning_v2_1/experimental_protocol_spec_v2_1.json"
+  ],
+  "requirements_conformance_matrix": [
+    {
+      "requirement_id": "REQ-1-ARCHITECTURE-AND-PARAMETERS",
+      "specification": "FedMLP architecture: Linear(10, 64) -> LayerNorm(64) -> ReLU -> Dropout(0.1) -> Linear(64, 32) -> ReLU -> Linear(32, 1). Total 2,945 trainable parameters, 0 buffers, 11,780 B raw FP32 payload.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "FedMLP, get_model_parameter_breakdown",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_exact_model_parameter_count_and_raw_payload_size",
+      "evidence": "Asserted trainable parameters == 2945, total buffers == 0, raw tensor bytes == 11,780. Archive size is 14,925 bytes."
+    },
+    {
+      "requirement_id": "REQ-2-LOSS-AND-AGGREGATION-VARIANTS",
+      "specification": "Support unweighted BCEWithLogitsLoss, class-weighted BCEWithLogitsLoss (pos_weight=5.571), Binary Focal Loss (gamma=2.0, alpha=0.75), sample-weighted FedAvg, and equal-client FedAvg.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "get_loss_function, BinaryFocalLoss, sample_weighted_fedavg, equal_client_fedavg",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_correct_aggregation_and_model_synchronization, test_single_class_client_handling_and_finite_loss",
+      "evidence": "Aggregation formulas verified to machine precision (atol=1e-6); all 3 loss variants verified with finite loss and finite backward gradients."
+    },
+    {
+      "requirement_id": "REQ-3-CLIENT-PARTITIONING",
+      "specification": "IID partitioning via deterministic seed-shuffled indices (sizes [138877, 138877, 138876]); Dirichlet label-skew partitioning across alpha in {1.0, 0.5, 0.1} with min_samples >= 1000 constraint.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "partition_iid_shuffled, partition_dirichlet_labels",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_client_partition_reproducibility_and_disjointness, test_dirichlet_class_distribution_and_min_client_size_constraints",
+      "evidence": "Asserted pairwise disjointness, 100% sample coverage (416,630 samples), deterministic repeatability across seeds, and min_samples >= 1000 across all alpha values."
+    },
+    {
+      "requirement_id": "REQ-4-RANDOM-SEEDS",
+      "specification": "Three fixed seeds: [42, 100, 2024] controlling train/val split, client partitioning, model initialization, and data shuffle.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "SEEDS = [42, 100, 2024], partition_iid_shuffled, partition_dirichlet_labels",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_client_partition_reproducibility_and_disjointness",
+      "evidence": "Tested across seeds 42 and 100; verified different seeds produce distinct valid permutations."
+    },
+    {
+      "requirement_id": "REQ-5-FEDERATED-HYPERPARAMETERS",
+      "specification": "3 communication rounds, full client participation (K=3, C=1.0), 1 local epoch per round, batch size 256, AdamW optimizer (lr=0.001, weight_decay=1e-4, betas=(0.9, 0.999), eps=1e-8).",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "create_fresh_optimizer, NUM_ROUNDS=3, BATCH_SIZE=256, LOCAL_EPOCHS=1",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_fresh_optimizer_lifecycle_resets_momentum",
+      "evidence": "Hyperparameters codified in create_fresh_optimizer; optimizer re-instantiation and momentum buffer clearing verified."
+    },
+    {
+      "requirement_id": "REQ-6-OPTIMIZER-LIFECYCLE-RESET",
+      "specification": "AdamW optimizer must be freshly instantiated for each client at the start of every round to eliminate momentum buffer divergence.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "create_fresh_optimizer",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_fresh_optimizer_lifecycle_resets_momentum",
+      "evidence": "Asserted that populating AdamW momentum buffers via step() and then calling create_fresh_optimizer() leaves len(opt.state) == 0."
+    },
+    {
+      "requirement_id": "REQ-7-VALIDATION-ONLY-THRESHOLD-CALIBRATION",
+      "specification": "Calibrate thresholds strictly on 15% validation split (N=73,524); zero test set access during calibration or model selection; strict scaler isolation.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "calibrate_thresholds",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_validation_only_threshold_selection_and_scaler_isolation",
+      "evidence": "Verified 99-point threshold grid calibration, tie-breaking rules, and that StandardScaler fitted on train data is unmodified by test transforms."
+    },
+    {
+      "requirement_id": "REQ-8-FPR-INFEASIBILITY-HANDLING",
+      "specification": "When no candidate threshold satisfies FPR_val <= 0.05, set FPR_CONSTRAINT_INFEASIBLE = True and report fallback argmin FPR without falsely claiming compliance.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "calibrate_thresholds",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_validation_only_threshold_selection_and_scaler_isolation",
+      "evidence": "Tested on all-positive prediction array (FPR = 1.0 > 0.05 everywhere); verified FPR_CONSTRAINT_INFEASIBLE is True and feasibility_note contains 'INFEASIBLE'."
+    },
+    {
+      "requirement_id": "REQ-9-METRICS-AND-LATENCY-BENCHMARK",
+      "specification": "Compute TN, FP, FN, TP, accuracy, precision, recall, F1, FPR, ROC-AUC; benchmark batch_size=1 latency under torch.set_num_threads(1) and (8), 100 warmups, 1000 repetitions, median and p95 reporting, with automotive ECU disclaimer.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "evaluate_predictions, run_latency_benchmark",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_confusion_matrix_and_metric_calculations",
+      "evidence": "Hand-calculated confusion matrix metrics verified to 1e-6 precision; run_latency_benchmark implements p50, p95, thread control, and ECU disclaimer."
+    },
+    {
+      "requirement_id": "REQ-10-PRESERVATION-OF-HISTORICAL-ARTIFACTS",
+      "specification": "All historical files from Experiments 1, 2, and Experiment 3 Phase 1 & 2 must remain completely intact and non-empty.",
+      "status": "IMPLEMENTED_AND_TESTED",
+      "source_file": "src/exp3_phase3.py",
+      "source_symbol": "verify_historical_artifacts_integrity",
+      "test_file": "tests/test_exp3_phase3.py",
+      "test_function": "test_preservation_of_historical_artifacts",
+      "evidence": "All 14 designated historical report and metric files exist and have non-zero file sizes."
+    }
+  ],
+  "communication_accounting_audit": {
+    "budget_quantity_standard": {
+      "budget_limit_bytes": 15000,
+      "budget_limit_decimal_kb": 15.0,
+      "subject_representation": "Raw contiguous float32 parameter tensor",
+      "subject_size_bytes": 11780,
+      "compliance_status": "COMPLIANT (11,780 bytes <= 15,000 bytes)"
+    },
+    "framework_archive_separation": {
+      "serialized_state_dict_archive_bytes": 14925,
+      "serialized_state_dict_archive_kb": 14.925,
+      "status": "SEPARATE_QUANTITY (Excluded from raw tensor budget check; also satisfies <= 15,000 bytes)"
+    },
+    "tcp_ip_transport_estimate": {
+      "assumptions": {
+        "network_layer": "IPv4 (20 bytes header without options)",
+        "transport_layer": "TCP (20 bytes header without options)",
+        "mtu_bytes": 1500,
+        "tcp_mss_bytes": 1460,
+        "segments_per_transfer": 9
+      },
+      "transport_header_inclusive_estimate_bytes": 12140,
+      "exact_exclusions": [
+        "Data Link / Ethernet MAC framing (14B header + 4B FCS + 8B preamble/SFD + 12B IPG = 38B per frame)",
+        "802.11p / C-V2X MAC/PHY preambles and control headers",
+        "TCP connection establishment (3-way handshake SYN/ACK)",
+        "TCP connection teardown (FIN/ACK)",
+        "TCP acknowledgment packets returned by the receiver",
+        "TCP option headers (timestamps, SACK, window scale)",
+        "Address Resolution Protocol (ARP) / Neighbor Discovery packets",
+        "Wireless link-layer retransmissions"
+      ],
+      "classification": "IP/TCP-header-inclusive transport estimate, NOT complete on-wire traffic"
+    },
+    "wsmp_packetization_status": {
+      "status": "HYPOTHETICAL_UNVERIFIED",
+      "reason": "IEEE 1609.3 WSMP is a single-datagram protocol without native fragmentation. No upper-layer segmentation protocol was implemented or benchmarked on hardware. The 9-frame estimate is hypothetical."
+    },
+    "wireless_transmission_claims": {
+      "status": "NO_MEASURED_V2X_TRANSMISSION_CLAIM",
+      "statement": "No physical wireless RF transmissions (DSRC or C-V2X PC5) were performed or measured. All figures are analytical estimates based on payload sizes and standard protocol headers."
+    }
+  },
+  "remaining_limitations_and_corrective_actions": [
+    {
+      "limitation": "Desktop CPU latency (AMD64) does not directly reflect embedded automotive ECU execution (e.g. ARM Cortex-M/R or AURIX TriCore).",
+      "corrective_action": "Latency is reported strictly under single-thread CPU control with an explicit hardware disclaimer; not presented as production ECU certification."
+    },
+    {
+      "limitation": "V2X wireless channel performance (packet delivery ratio, RF fading, carrier sensing) cannot be measured without physical OBU hardware.",
+      "corrective_action": "Communication accounting is reported strictly as application payload and analytical transport-layer header estimates, with explicit transport exclusions."
+    },
+    {
+      "limitation": "Pre-training validation does not measure model convergence or final detection metrics.",
+      "corrective_action": "Model training will be executed in Milestone 2 only after review and explicit user authorization."
+    }
+  ]
+}
